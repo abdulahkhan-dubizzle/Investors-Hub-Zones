@@ -9,7 +9,7 @@ Single-file interactive prototype (`index.html`) of the Investors Hub mobile app
 Double-click `index.html`, or run a local server (needed so the Unsplash images load over http):
 
 ```bash
-node server.js   # serves on http://127.0.0.1:4173
+node tools/dev-server.js   # serves on http://localhost:4173
 ```
 
 ## Screens & behaviour
