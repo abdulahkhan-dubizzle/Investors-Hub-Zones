@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Bayut Investors Hub — Explore Investment Zones</title>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -267,16 +269,34 @@ ul{list-style:none;}
 .map-canvas{position:absolute;width:190%;height:158%;left:-45%;top:-29%;cursor:grab;touch-action:none;will-change:transform;}
 .map-canvas:active{cursor:grabbing;}
 .map-canvas svg.basemap{position:absolute;inset:0;width:100%;height:100%;}
-/* zone boundary */
-.zone-b{position:absolute;transform:translate(-50%,-50%);z-index:5;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;width:132px;height:118px;}
-.zone-b svg.blob{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-.zone-b .blob path{transition:fill .2s,stroke-width .2s;}
-.zone-b .b-center{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+/* MapLibre real-map container + zone label markers */
+.mbmap{position:absolute;inset:0;width:100%;height:100%;background:var(--map-land);}
+.mbmap .maplibregl-ctrl-attrib{font-size:9px;opacity:.6;}
+.mbmap .maplibregl-ctrl-attrib a{color:var(--grey-400);}
+.zmarker{cursor:pointer;}
+.zmarker .b-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#111827;
+  background:#F3F4F6;padding:5px 12px;border-radius:40px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.55);transition:transform .15s;}
+.zmarker .b-lbl .bi{width:13px;height:13px;flex:0 0 auto;}
+.zmarker.sel .b-lbl{transform:scale(1.07);box-shadow:0 5px 18px rgba(0,0,0,.65);}
+/* zone boundary — organic, coordinate-driven GIS-style polygons */
+.zone-b{position:absolute;transform:translate(-50%,-50%);z-index:5;display:flex;
+  align-items:center;justify-content:center;width:200px;height:170px;
+  background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.zone-b svg.blob{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));transition:filter .25s;}
+.zone-b .blob path{stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  transition:fill .22s,stroke-width .22s;}
+.zone-b.ready .blob path{fill:rgba(53,193,123,.16);stroke:var(--status-ready);}
+.zone-b.soon  .blob path{fill:rgba(232,163,61,.16);stroke:var(--status-soon);}
+.zone-b .b-center{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform;}
 .zone-b .b-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#111827;
   background:#F3F4F6;padding:5px 12px;border-radius:40px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.5);}
 .zone-b .b-lbl .bi{width:13px;height:13px;flex:0 0 auto;}
 .zone-b.selected{z-index:6;}
+.zone-b.ready.selected .blob path{fill:rgba(53,193,123,.32);stroke-width:2.8;}
+.zone-b.soon.selected  .blob path{fill:rgba(232,163,61,.32);stroke-width:2.8;}
+.zone-b.ready.selected .blob{filter:drop-shadow(0 0 9px rgba(53,193,123,.6));}
+.zone-b.soon.selected  .blob{filter:drop-shadow(0 0 9px rgba(232,163,61,.6));}
 .map-topfade{position:absolute;top:0;left:0;right:0;height:96px;z-index:8;pointer-events:none;
   background:linear-gradient(180deg,rgba(14,17,22,.9),transparent);}
 .map-ctrls{position:absolute;inset-inline-end:14px;bottom:180px;z-index:20;display:flex;flex-direction:column;gap:10px;}
@@ -665,7 +685,7 @@ textarea.f-input{resize:none;height:88px;font-weight:400;}
 
       <!-- MAP -->
       <div class="map-wrap" id="map-wrap">
-        <div class="map-canvas" id="map-canvas"></div>
+        <div class="mbmap" id="mbmap"></div>
         <div class="map-topfade"></div>
         <div class="map-ctrls">
           <button class="mbtn" onclick="mapZoom(1)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -873,7 +893,7 @@ const IMG={
 
 /* ============ DATA ============ */
 const ZONES=[
- {id:'kaec',short:'KAEC',shortName:'KAEC',shortAr:'كايك',status:'ready',x:33,y:63,rating:4.9,reviews:128,img:IMG.coast,filters:['ready','jeddah','economic'],
+ {id:'kaec',short:'KAEC',shortName:'KAEC',shortAr:'كايك',status:'ready',x:33,y:67,rating:4.9,reviews:128,img:IMG.coast,filters:['ready','jeddah','economic'],
   name:'King Abdullah Economic City',nameAr:'مدينة الملك عبدالله الاقتصادية',
   region:'Makkah Region',regionAr:'منطقة مكة المكرمة',
   sub:'90 km from Jeddah · Red Sea coast',subAr:'٩٠ كم من جدة · ساحل البحر الأحمر',
@@ -891,7 +911,7 @@ const ZONES=[
    {id:'p-kaec2',name:'Industrial Valley Lofts',type:'Serviced Lofts',loc:'Industrial Valley, KAEC',price:128000,roi:7.4,units:9,offplan:false,handover:'Ready',img:IMG.glass},
    {id:'p-kaec3',name:'Juman Marina Villas',type:'Villas',loc:'Juman District, KAEC',price:306000,roi:5.9,units:2,offplan:true,handover:'Q2 2027',img:IMG.coast}]},
 
- {id:'silz',short:'SILZ',shortName:'SILZ',shortAr:'سيلز',status:'ready',x:64,y:52,rating:4.8,reviews:96,img:IMG.riyadh,filters:['ready','riyadh','economic'],
+ {id:'silz',short:'SILZ',shortName:'SILZ',shortAr:'سيلز',status:'ready',x:63,y:53,rating:4.8,reviews:96,img:IMG.riyadh,filters:['ready','riyadh','economic'],
   name:'Special Integrated Logistics Zone',nameAr:'المنطقة اللوجستية المتكاملة الخاصة',
   region:'Riyadh',regionAr:'منطقة الرياض',
   sub:'Adjacent to King Khalid Int’l Airport',subAr:'ملاصقة لمطار الملك خالد الدولي',
@@ -908,7 +928,7 @@ const ZONES=[
    {id:'p-silz1',name:'AeroLink Warehouses',type:'Grade-A Logistics',loc:'SILZ, Riyadh',price:219000,roi:8.1,units:14,offplan:false,handover:'Ready',img:IMG.port},
    {id:'p-silz2',name:'Cargo Gate Offices',type:'Business Park',loc:'SILZ, Riyadh',price:264000,roi:6.5,units:6,offplan:true,handover:'Q1 2026',img:IMG.glass}]},
 
- {id:'jazan',short:'Jazan',shortName:'Jazan SEZ',shortAr:'جازان',status:'ready',x:42,y:74,rating:4.7,reviews:64,img:IMG.port,filters:['ready','economic'],
+ {id:'jazan',short:'Jazan',shortName:'Jazan SEZ',shortAr:'جازان',status:'ready',x:45,y:80,rating:4.7,reviews:64,img:IMG.port,filters:['ready','economic'],
   name:'Jazan Special Economic Zone',nameAr:'منطقة جازان الاقتصادية الخاصة',
   region:'Jazan Region',regionAr:'منطقة جازان',
   sub:'Red Sea south coast · Port city',subAr:'جنوب ساحل البحر الأحمر · مدينة الميناء',
@@ -925,7 +945,7 @@ const ZONES=[
    {id:'p-jaz1',name:'Harbourside Industrial Park',type:'Industrial Plots',loc:'Jazan SEZ',price:104000,roi:8.6,units:21,offplan:false,handover:'Ready',img:IMG.port},
    {id:'p-jaz2',name:'Farasan View Residences',type:'Managed Housing',loc:'Jazan SEZ',price:139000,roi:7.2,units:12,offplan:true,handover:'Q3 2026',img:IMG.coast}]},
 
- {id:'rak',short:'Ras Al-Khair',shortName:'Ras Al-Khair',shortAr:'رأس الخير',status:'ready',x:69,y:40,rating:4.6,reviews:41,img:IMG.gulf,filters:['ready','economic'],
+ {id:'rak',short:'Ras Al-Khair',shortName:'Ras Al-Khair',shortAr:'رأس الخير',status:'ready',x:66,y:32,rating:4.6,reviews:41,img:IMG.gulf,filters:['ready','economic'],
   name:'Ras Al-Khair SEZ',nameAr:'منطقة رأس الخير الاقتصادية الخاصة',
   region:'Eastern Province',regionAr:'المنطقة الشرقية',
   sub:'Arabian Gulf coast · 80 km from Jubail',subAr:'ساحل الخليج العربي · ٨٠ كم من الجبيل',
@@ -942,7 +962,7 @@ const ZONES=[
    {id:'p-rak1',name:'Maritime Suppliers Park',type:'Industrial Units',loc:'Ras Al-Khair SEZ',price:163000,roi:7.8,units:9,offplan:true,handover:'Q2 2026',img:IMG.glass},
    {id:'p-rak2',name:'Gulf Gate Residences',type:'Staff Apartments',loc:'Ras Al-Khair SEZ',price:120000,roi:6.9,units:16,offplan:true,handover:'Q4 2026',img:IMG.cityDusk}]},
 
- {id:'neom',short:'NEOM · Oxagon',shortName:'NEOM Oxagon',shortAr:'نيوم',status:'soon',x:28,y:31,rating:5.0,reviews:12,img:IMG.futur,filters:['soon','redSeaGiga'],
+ {id:'neom',short:'NEOM · Oxagon',shortName:'NEOM Oxagon',shortAr:'نيوم',status:'soon',x:36,y:27,rating:5.0,reviews:12,img:IMG.futur,filters:['soon','redSeaGiga'],
   name:'NEOM — Oxagon',nameAr:'نيوم — أوكساجون',
   region:'Tabuk Region',regionAr:'منطقة تبوك',
   sub:'North-west coast · Future floating port',subAr:'الساحل الشمالي الغربي · ميناء عائم مستقبلي',
@@ -956,7 +976,7 @@ const ZONES=[
   timelineAr:[['الكشف عن التصميم','٢٠٢١','done'],['أعمال البنية التحتية','٢٠٢٥','current'],['تسجيل المستثمرين','الربع الرابع ٢٠٢٦','next'],['افتتاح الأحياء الأولى','٢٠٢٨','next']],
   projects:[{id:'p-neom1',name:'Oxagon Innovation Docks',type:'R&D Campus — EOI',loc:'Oxagon, NEOM',price:null,roi:null,units:null,offplan:true,handover:'2028',img:IMG.futur}]},
 
- {id:'redsea',short:'Red Sea',shortName:'Red Sea',shortAr:'البحر الأحمر',status:'soon',x:30,y:46,rating:4.9,reviews:18,img:IMG.beach,filters:['soon','redSeaGiga'],
+ {id:'redsea',short:'Red Sea',shortName:'Red Sea',shortAr:'البحر الأحمر',status:'soon',x:30,y:47,rating:4.9,reviews:18,img:IMG.beach,filters:['soon','redSeaGiga'],
   name:'Red Sea Global Zone',nameAr:'مشروع البحر الأحمر',
   region:'Tabuk Region',regionAr:'منطقة تبوك',
   sub:'Umluj coast · 90-island archipelago',subAr:'ساحل أملج · أرخبيل من ٩٠ جزيرة',
@@ -970,7 +990,7 @@ const ZONES=[
   timelineAr:[['افتتاح أولى المنتجعات','٢٠٢٣','done'],['التشغيل الدولي للمطار','٢٠٢٥','done'],['جزر المرحلة الثانية','٢٠٢٦','current'],['إطلاق المنتجات الاستثمارية','الربع الثاني ٢٠٢٦','next']],
   projects:[{id:'p-rs1',name:'Shura Bay Branded Villas',type:'Hospitality — EOI',loc:'Shura Island',price:null,roi:null,units:null,offplan:true,handover:'2027',img:IMG.beach}]},
 
- {id:'diriyah',short:'Diriyah',shortName:'Diriyah',shortAr:'الدرعية',status:'soon',x:59,y:56,rating:4.8,reviews:26,img:IMG.heritage,filters:['soon','riyadh','redSeaGiga'],
+ {id:'diriyah',short:'Diriyah',shortName:'Diriyah',shortAr:'الدرعية',status:'soon',x:52,y:62,rating:4.8,reviews:26,img:IMG.heritage,filters:['soon','riyadh','redSeaGiga'],
   name:'Diriyah Gate District',nameAr:'بوابة الدرعية',
   region:'Riyadh',regionAr:'منطقة الرياض',
   sub:'15 min from Riyadh centre · UNESCO site',subAr:'١٥ دقيقة من وسط الرياض · موقع يونسكو',
@@ -992,13 +1012,35 @@ const SERVICES=[
  {n:'Legal & Escrow',nAr:'القانوني والضمان',premium:false,d:'REGA-compliant contracts, escrow accounts and title transfer handled by vetted partners.',dAr:'عقود متوافقة مع الهيئة وحسابات ضمان ونقل ملكية عبر شركاء موثوقين.',icon:'M12 3v18M8 21h8M5 7l7-4 7 4M5 7l-2 6c0 1.7 1.8 3 4 3s4-1.3 4-3L9 7M15 7l-2 6c0 1.7 1.8 3 4 3s4-1.3 4-3l-2-6'}
 ];
 
-/* jagged irregular boundary polygons (100x90 viewBox) — surveyed zone borders */
-const BLOBS=[
- "M9,46 L24,20 L33,31 L49,12 L61,26 L74,17 L91,37 L82,49 L92,64 L71,72 L74,86 L52,76 L37,88 L22,67 L14,58 Z",
- "M14,30 L30,17 L41,27 L56,13 L71,22 L86,33 L79,45 L90,60 L72,66 L64,84 L47,73 L31,84 L17,62 L23,47 Z",
- "M11,52 L19,27 L34,33 L45,13 L59,23 L73,15 L88,31 L81,44 L91,57 L76,66 L69,83 L50,74 L33,85 L20,66 Z",
- "M16,34 L34,19 L47,29 L61,16 L78,24 L90,41 L80,52 L88,70 L66,74 L58,88 L42,75 L27,83 L13,57 L24,45 Z"
-];
+/* ---- coordinate-driven zone boundaries (GeoJSON on the real map) ----
+   Each zone is an organic polygon around a real Saudi centre. The rings are
+   DUMMY (generated by genRing); to drop in real surveyed data later, replace
+   ZONE_FC.features[i].geometry.coordinates[0] with your [[lng,lat],...] ring. */
+function _rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function genRing(lng,lat,rDeg,seed,n){
+  const rnd=_rng(seed),kx=1/Math.cos(lat*Math.PI/180);
+  const harm=[2,3,5].map(k=>[k,rnd()*6.283,0.10+rnd()*0.16]);
+  const ring=[];
+  for(let i=0;i<n;i++){
+    const a=i/n*6.283;let r=rDeg;
+    harm.forEach(([k,ph,am])=>{r*=1+am*Math.sin(k*a+ph);});
+    ring.push([+(lng+r*kx*Math.cos(a)).toFixed(4),+(lat+r*Math.sin(a)).toFixed(4)]);
+  }
+  ring.push(ring[0].slice());
+  return ring;
+}
+/* zone centres [lng,lat] + rough radius (deg) — dummy, but geographically placed */
+const ZGEO_DEF={
+  kaec:{c:[39.08,22.42],r:0.30}, silz:{c:[46.72,24.96],r:0.20},
+  jazan:{c:[42.56,16.90],r:0.24}, rak:{c:[49.20,27.52],r:0.22},
+  neom:{c:[35.28,27.92],r:0.40}, redsea:{c:[36.98,25.40],r:0.34},
+  diriyah:{c:[46.58,24.73],r:0.15}
+};
+const ZONE_FC={type:'FeatureCollection',features:ZONES.map((z,i)=>{
+  const d=ZGEO_DEF[z.id]||{c:[45,24],r:0.2};
+  return {type:'Feature',id:i,properties:{id:z.id,status:z.status},
+    geometry:{type:'Polygon',coordinates:[genRing(d.c[0],d.c[1],d.r,((i+1)*2654435761)>>>0,26)]}};
+})};
 
 /* ============ BASEMAP ============ */
 function basemap(){
@@ -1119,7 +1161,6 @@ const dotColor=z=>z.status==='ready'?'var(--status-ready)':'var(--status-soon)';
 const zShort=z=>LANG==='ar'?(z.shortAr||z.short):z.shortName;
 
 let FILTER='all', MODE='list', SELECTED=null, SAVED=new Set(), STACK=[{s:'home'}];
-let Z=1, TX=0, TY=0; const ZLEVELS=[0.7,1,1.5,2.1];
 
 /* ============ CHIPS ============ */
 function renderChips(){
@@ -1157,29 +1198,67 @@ function renderZones(){
 function toggleSave(btn,id){SAVED.has(id)?SAVED.delete(id):(SAVED.add(id),showToast(t('toastSaved')));btn.classList.toggle('saved',SAVED.has(id));}
 
 /* ============ MAP ============ */
-function renderMap(){
-  $('#map-canvas').innerHTML=basemap()+ZONES.map((z,i)=>`
-    <button class="zone-b ${z.status}" data-st="${z.status}" data-fz="${z.id}" id="zb-${z.id}" style="left:${z.x}%;top:${z.y}%" onclick="blobTap('${z.id}')">
-      <svg class="blob" viewBox="0 0 100 90"><path d="${BLOBS[i%BLOBS.length]}" fill="${z.status==='ready'?'rgba(53,193,123,.14)':'rgba(232,163,61,.14)'}" stroke="${z.status==='ready'?'var(--status-ready)':'var(--status-soon)'}" stroke-width="1.6" stroke-dasharray="4 3"/></svg>
-      <span class="b-center"><span class="b-lbl">${statusSvg(z,'bi')}${zShort(z)}</span></span>
-    </button>`).join('');
-  updateBlobVis();
+/* --- MapLibre map + GeoJSON zone polygons --- */
+let MAP=null, MAP_READY=false, MARKERS={};
+const Z_COLOR=['match',['get','status'],'ready','#35C17B','soon','#E8A33D','#888888'];
+function ensureMap(){
+  if(MAP||typeof maplibregl==='undefined')return;
+  MAP=new maplibregl.Map({container:'mbmap',
+    style:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+    center:[43.6,23.8],zoom:4.15,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
+  MAP.touchZoomRotate.disableRotation();
+  MAP.on('load',()=>{
+    MAP.addSource('zones',{type:'geojson',data:ZONE_FC});
+    MAP.addLayer({id:'zones-glow',type:'line',source:'zones',layout:{'line-join':'round'},
+      paint:{'line-color':Z_COLOR,'line-width':11,'line-blur':9,
+        'line-opacity':['case',['boolean',['feature-state','selected'],false],0.6,0]}});
+    MAP.addLayer({id:'zones-fill',type:'fill',source:'zones',
+      paint:{'fill-color':Z_COLOR,
+        'fill-opacity':['case',['boolean',['feature-state','selected'],false],0.34,0.16]}});
+    MAP.addLayer({id:'zones-line',type:'line',source:'zones',layout:{'line-join':'round'},
+      paint:{'line-color':Z_COLOR,
+        'line-width':['case',['boolean',['feature-state','selected'],false],2.8,1.6]}});
+    MAP.on('click','zones-fill',e=>{if(e.features&&e.features[0])blobTap(e.features[0].properties.id);});
+    MAP.on('mouseenter','zones-fill',()=>{MAP.getCanvas().style.cursor='pointer';});
+    MAP.on('mouseleave','zones-fill',()=>{MAP.getCanvas().style.cursor='';});
+    MAP_READY=true;buildMarkers();applyZoneFilter();fitAll(false);
+  });
 }
-function updateBlobVis(){ZONES.forEach(z=>{const el=$(`#zb-${z.id}`);if(el)el.style.display=matchFilter(z)?'':'none';});}
-function applyTransform(anim){
-  const c=$('#map-canvas');
-  c.style.transition=anim?'transform .45s cubic-bezier(.25,.8,.3,1)':'none';
-  c.style.transform=`translate(${TX}px,${TY}px) scale(${Z})`;
-  $$('#map-canvas .zone-b .b-center').forEach(el=>{el.style.transform=`scale(${1/Z})`;});
+function buildMarkers(){
+  Object.values(MARKERS).forEach(m=>m.remove());MARKERS={};
+  if(!MAP)return;
+  ZONES.forEach(z=>{const d=ZGEO_DEF[z.id];if(!d)return;
+    const el=document.createElement('div');el.className='zmarker '+z.status;
+    el.innerHTML=`<span class="b-lbl">${statusSvg(z,'bi')}${zShort(z)}</span>`;
+    el.addEventListener('click',ev=>{ev.stopPropagation();blobTap(z.id);});
+    MARKERS[z.id]=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(d.c).addTo(MAP);
+  });
+  applyZoneFilter();if(SELECTED)setSelectedState(SELECTED);
 }
-function clampPan(){const w=$('#map-wrap').clientWidth,h=$('#map-wrap').clientHeight;const mx=(1.9*Z-1)*w/2,my=(1.58*Z-1)*h/2;TX=Math.max(-mx,Math.min(mx,TX));TY=Math.max(-my,Math.min(my,TY));}
-function mapZoom(d){let i=ZLEVELS.indexOf(Z)+d;i=Math.max(0,Math.min(ZLEVELS.length-1,i));Z=ZLEVELS[i];clampPan();applyTransform(true);}
-function mapReset(){Z=1;TX=0;TY=0;SELECTED=null;$('#map-card').classList.remove('show');$('#view-toggle').style.visibility='';hlBlob();applyTransform(true);}
-function centerOn(z){const w=$('#map-wrap').clientWidth,h=$('#map-wrap').clientHeight;TX=-Z*((z.x/100-0.5)*1.9*w);TY=-Z*((z.y/100-0.5)*1.58*h);clampPan();applyTransform(true);}
-function hlBlob(id){ZONES.forEach(z=>{const b=$(`#zb-${z.id}`);if(b)b.classList.toggle('selected',z.id===id);const p=$(`#zb-${z.id} .blob path`);if(!p)return;const on=z.id===id;p.setAttribute('stroke-width',on?'2.6':'1.6');p.setAttribute('stroke-dasharray',on?'0':'4 3');p.setAttribute('fill',on?(z.status==='ready'?'rgba(53,193,123,.3)':'rgba(232,163,61,.3)'):(z.status==='ready'?'rgba(53,193,123,.14)':'rgba(232,163,61,.14)'));});}
+function fcById(id){return ZONE_FC.features.find(f=>f.properties.id===id);}
+function zoneBounds(id){const b=new maplibregl.LngLatBounds();fcById(id).geometry.coordinates[0].forEach(c=>b.extend(c));return b;}
+function fitAll(anim){if(!MAP)return;const b=new maplibregl.LngLatBounds();ZONE_FC.features.forEach(f=>f.geometry.coordinates[0].forEach(c=>b.extend(c)));MAP.fitBounds(b,{padding:{top:64,bottom:150,left:44,right:44},duration:anim?600:0});}
+function applyZoneFilter(){
+  if(!MAP||!MAP.getLayer||!MAP.getLayer('zones-fill'))return;
+  const ids=ZONES.filter(matchFilter).map(z=>z.id);
+  const f=['in',['get','id'],['literal',ids]];
+  ['zones-fill','zones-line','zones-glow'].forEach(l=>{if(MAP.getLayer(l))MAP.setFilter(l,f);});
+  ZONES.forEach(z=>{const mk=MARKERS[z.id];if(mk)mk.getElement().style.display=matchFilter(z)?'':'none';});
+}
+function setSelectedState(id){
+  if(!MAP||!MAP.getSource||!MAP.getSource('zones'))return;
+  ZONE_FC.features.forEach(f=>{try{MAP.setFeatureState({source:'zones',id:f.id},{selected:f.properties.id===id});}catch(e){}});
+  ZONES.forEach(z=>{const mk=MARKERS[z.id];if(mk)mk.getElement().classList.toggle('sel',z.id===id);});
+}
+function renderMap(){if(MAP_READY)buildMarkers();}
+function updateBlobVis(){applyZoneFilter();}
+function hlBlob(id){setSelectedState(id||null);}
+function mapZoom(d){if(MAP)d>0?MAP.zoomIn():MAP.zoomOut();}
+function mapReset(){SELECTED=null;setSelectedState(null);$('#map-card').classList.remove('show');$('#view-toggle').style.visibility='';fitAll(true);}
 function blobTap(id){
-  if(DRAGGED)return;
-  SELECTED=id;const z=zoneById(id);hlBlob(id);centerOn(z);
+  const z=zoneById(id);if(!z)return;
+  SELECTED=id;setSelectedState(id);
+  if(MAP)MAP.fitBounds(zoneBounds(id),{padding:{top:80,bottom:250,left:56,right:56},maxZoom:9.5,duration:650});
   $('#map-card').innerHTML=`
     <div class="mc-thumb" style="background-image:url('${z.img}')"></div>
     <div class="mc-body" onclick="openZone('${z.id}')">
@@ -1194,14 +1273,9 @@ function blobTap(id){
   $('#map-card').classList.add('show');
   $('#view-toggle').style.visibility='hidden';
 }
-function mapCardClose(){$('#map-card').classList.remove('show');SELECTED=null;hlBlob();$('#view-toggle').style.visibility='';}
+function mapCardClose(){$('#map-card').classList.remove('show');SELECTED=null;setSelectedState(null);$('#view-toggle').style.visibility='';}
 
-let DRAGGED=false;
-(function(){let px=0,py=0,down=false;
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#map-canvas')||e.target.closest('.map-ctrls,.map-card,.map-legend,.chipbar'))return;down=true;DRAGGED=false;px=e.clientX;py=e.clientY;});
-  document.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)+Math.abs(dy)>5)DRAGGED=true;if(!DRAGGED)return;TX+=dx;TY+=dy;px=e.clientX;py=e.clientY;clampPan();applyTransform(false);});
-  document.addEventListener('pointerup',()=>{down=false;setTimeout(()=>DRAGGED=false,60);});
-})();
+/* pan / scroll+pinch+double-tap zoom are handled natively by MapLibre */
 
 function setMode(m){
   MODE=m;const isMap=m==='map';
@@ -1212,7 +1286,7 @@ function setMode(m){
   $('#screen-explore').style.overflowY=isMap?'hidden':'auto';
   if(isMap)$('#screen-explore').scrollTop=0;
   renderChips();updateTogglePill();
-  if(isMap)requestAnimationFrame(()=>applyTransform(false));
+  if(isMap){ensureMap();requestAnimationFrame(()=>{if(MAP)MAP.resize();});}
 }
 function toggleView(){setMode(MODE==='list'?'map':'list');}
 function updateTogglePill(){
@@ -1234,7 +1308,7 @@ function switchTab(tab){STACK=[{s:tab}];$$('.nav-item').forEach(n=>n.classList.t
 function openScreen(id){STACK.push({s:id});$$('.nav-item').forEach(n=>n.classList.remove('active'));showScreen(id);}
 function goBack(){STACK.pop();const top=STACK[STACK.length-1]||{s:'home'};if(top.s==='detail')renderDetail(zoneById(top.z));showScreen(top.s);if(['home','explore','projects','services','more'].includes(top.s))$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.tab===top.s));}
 function goExplore(){switchTab('explore');}
-function showMapFor(id){switchTab('explore');setMode('map');requestAnimationFrame(()=>blobTap(id));}
+function showMapFor(id){switchTab('explore');setMode('map');if(MAP_READY)requestAnimationFrame(()=>blobTap(id));else if(MAP)MAP.once('load',()=>blobTap(id));}
 
 /* ============ ZONE DETAIL ============ */
 function openZone(id){const z=zoneById(id);if(!z)return;renderDetail(z);STACK.push({s:'detail',z:id});showScreen('detail');}
@@ -1381,11 +1455,11 @@ function toggleLanguage(){
   $('#lang-value').textContent=LANG==='en'?'EN':'عربي';
   renderChips();renderZones();renderMap();renderProjects();renderServices();renderPortfolio();updateTogglePill();
   const top=STACK[STACK.length-1];if(top&&top.s==='detail')renderDetail(zoneById(top.z));
-  if(MODE==='map'){applyTransform(false);if(SELECTED)blobTap(SELECTED);}
+  if(MODE==='map'&&SELECTED)blobTap(SELECTED);
 }
 
 /* ============ INIT ============ */
-renderChips();renderZones();renderMap();renderProjects();renderServices();renderPortfolio();updateTogglePill();fillQZone();calcROI();applyTransform(false);initBanners();
+renderChips();renderZones();renderProjects();renderServices();renderPortfolio();updateTogglePill();fillQZone();calcROI();initBanners();
 </script>
 </body>
 </html>
