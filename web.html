@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bayut Investors Hub — Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root{
+    --bg:#0B0E12; --panel:#0E1116; --card:#121923; --card-2:#0f1620;
+    --border:#1E2835; --border-2:#2A3747; --hover:#1a2332;
+    --primary:#28B16D; --primary-2:#249F62; --primary-soft:rgba(40,177,109,.12); --primary-line:rgba(40,177,109,.35);
+    --status-ready:#35C17B; --status-soon:#E8A33D; --danger:#CE2929;
+    --g50:#F9FAFB; --g100:#F3F4F6; --g200:#E5E7EB; --g300:#D1D5DB; --g400:#9CA3AF; --g500:#6B7280; --g600:#4B5563;
+    --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font);background:var(--bg);color:var(--g50);-webkit-font-smoothing:antialiased;line-height:1.45;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+  svg{display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(14,17,22,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:28px;}
+  .logo{flex:0 0 auto;display:flex;align-items:center;cursor:pointer;}
+  .logo svg{height:22px;width:auto;}
+  .nav-links{display:flex;align-items:center;gap:4px;}
+  .nav-links a{font-size:14px;font-weight:600;color:var(--g400);padding:8px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;transition:.18s;cursor:pointer;}
+  .nav-links a:hover{color:var(--g100);background:var(--hover);}
+  .nav-links a.active{color:var(--primary);}
+  .nav-links .chev{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:16px;}
+  .nav-right .ghost{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--g300);cursor:pointer;}
+  .nav-right .ghost:hover{color:var(--g50);}
+  .nav-right .ghost svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .divider{width:1px;height:22px;background:var(--border-2);}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#062012;cursor:pointer;}
+  .back-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--g400);padding:6px 12px;border:1px solid var(--border);border-radius:40px;transition:.18s;cursor:pointer;}
+  .back-pill:hover{color:var(--g50);border-color:var(--border-2);}
+  .back-pill svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ---------- SCREENS ---------- */
+  .screen{display:none;}
+  .screen.active{display:block;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  section.blk{padding:44px 0 8px;}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--primary);text-transform:uppercase;margin-bottom:10px;}
+  .h2{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--g50);}
+  .sub{font-size:14.5px;color:var(--g400);margin-top:6px;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;}
+  .view-all{font-size:13.5px;font-weight:700;color:var(--g100);padding:9px 18px;border:1px solid var(--border-2);border-radius:40px;transition:.18s;cursor:pointer;}
+  .view-all:hover{background:var(--hover);border-color:var(--primary-line);}
+
+  /* ---------- QUICK ACTIONS ---------- */
+  .qa-grid{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .qa{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;min-height:150px;display:flex;flex-direction:column;transition:.2s;cursor:pointer;}
+  .qa::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px);}
+  .qa:hover{transform:translateY(-3px);border-color:var(--primary-line);box-shadow:0 16px 40px rgba(0,0,0,.4);}
+  .qa .ic{width:44px;height:44px;border-radius:11px;background:#0e1620;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:auto;}
+  .qa .ic svg{width:22px;height:22px;stroke:var(--g100);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .qa .arrow{position:absolute;top:24px;right:24px;width:20px;height:20px;stroke:var(--g400);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .qa .t{font-size:20px;font-weight:700;color:var(--g50);margin-top:20px;}
+  .qa .d{font-size:13.5px;color:var(--g400);margin-top:5px;}
+
+  /* ---------- ADVISOR ---------- */
+  .advisor{margin-top:26px;position:relative;overflow:hidden;border-radius:18px;padding:30px 32px;display:flex;align-items:center;gap:24px;background:linear-gradient(105deg,rgba(40,177,109,.16),rgba(0,97,105,.10) 60%,rgba(14,17,22,.2));border:1px solid var(--primary-line);}
+  .advisor .sq{width:46px;height:46px;border-radius:12px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .advisor .sq svg{width:22px;height:22px;stroke:#062012;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .advisor .txt{flex:1;min-width:0;}
+  .advisor .txt .a{font-size:19px;font-weight:700;color:var(--g50);}
+  .advisor .txt .b{font-size:14px;color:var(--g300);margin-top:4px;}
+  .btn-primary{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;color:#062012;background:var(--primary);padding:13px 22px;border-radius:12px;transition:.18s;}
+  .btn-primary:hover{background:#2fc47b;transform:translateY(-1px);}
+  .btn-primary svg{width:18px;height:18px;stroke:#062012;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ---------- PROPERTY / ZONE CARDS ---------- */
+  .rail-wrap{position:relative;margin-top:24px;}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:300px;gap:20px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:none;}
+  .rail::-webkit-scrollbar{display:none;}
+  .grid4{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}
+  .pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer;}
+  .pcard:hover{transform:translateY(-3px);border-color:var(--border-2);box-shadow:0 16px 40px rgba(0,0,0,.45);}
+  .pimg{height:180px;background-size:cover;background-position:center;position:relative;}
+  .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.15),transparent 40%);}
+  .badges{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;z-index:1;}
+  .badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:40px;backdrop-filter:blur(6px);}
+  .badge.plan{background:rgba(249,250,251,.92);color:#111827;}
+  .badge.ready{background:rgba(40,177,109,.92);color:#04150c;}
+  .badge.units{background:rgba(17,24,33,.72);color:var(--g100);border:1px solid rgba(255,255,255,.12);margin-left:auto;}
+  .pbody{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1;}
+  .pbody .nm{font-size:18px;font-weight:700;color:var(--g50);}
+  .pbody .ty{font-size:13px;color:var(--g400);}
+  .pbody .loc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g400);margin-top:6px;}
+  .pbody .loc svg{width:14px;height:14px;stroke:var(--g500);fill:none;stroke-width:1.8;flex:0 0 auto;}
+  .pbody .price-l{font-size:12px;color:var(--g500);margin-top:auto;padding-top:12px;}
+  .pbody .price{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--g50);flex-wrap:wrap;}
+  .pbody .price .roi{font-size:12.5px;font-weight:700;color:var(--g400);}
+  .pbody .price .roi b{color:var(--primary);}
+  .pbody .soon{font-size:14px;font-weight:700;color:var(--status-soon);}
+  .pfoot{display:flex;align-items:center;gap:10px;padding:0 16px 16px;}
+  .icon-btn{width:44px;height:44px;flex:0 0 auto;border-radius:11px;background:var(--hover);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:.18s;}
+  .icon-btn:hover{border-color:var(--primary-line);background:#16202c;}
+  .icon-btn svg{width:19px;height:19px;stroke:var(--g200);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .enquire{flex:1;height:44px;border-radius:11px;background:var(--hover);border:1px solid var(--border);font-size:14px;font-weight:700;color:var(--g100);transition:.18s;}
+  .enquire:hover{background:var(--primary);color:#062012;border-color:var(--primary);}
+  .rail-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;}
+  .rail-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-2);background:var(--card);display:flex;align-items:center;justify-content:center;transition:.18s;}
+  .rail-nav button:hover{border-color:var(--primary-line);background:var(--hover);}
+  .rail-nav svg{width:18px;height:18px;stroke:var(--g200);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  /* zone card status badge (top-right) */
+  .zbadge{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(11,14,18,.7);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;z-index:1;}
+  .zbadge svg{width:16px;height:16px;}
+  .region-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g500);}
+
+  /* ---------- EXPLORE ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--g200);background:var(--card);border:1px solid var(--border);padding:9px 16px;border-radius:10px;transition:.16s;}
+  .chip:hover{border-color:var(--border-2);}
+  .chip.active{background:var(--primary-soft);border-color:var(--primary-line);color:#eafaf1;}
+  .chip .cicon{width:15px;height:15px;}
+  .toggle{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:4px;gap:4px;}
+  .toggle button{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--g400);padding:8px 16px;border-radius:7px;transition:.16s;}
+  .toggle button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .toggle button.on{background:var(--primary);color:#062012;}
+  #map-wrap{display:none;margin-top:22px;position:relative;height:620px;border-radius:18px;overflow:hidden;border:1px solid var(--border);}
+  #map-wrap.show{display:block;}
+  #mbmap{position:absolute;inset:0;width:100%;height:100%;background:var(--card);}
+  .map-ctrls{position:absolute;right:16px;bottom:26px;z-index:20;display:flex;flex-direction:column;gap:10px;}
+  .map-ctrls .mbtn{width:40px;height:40px;border-radius:50%;background:rgba(18,25,35,.95);border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+  .map-ctrls .mbtn svg{width:18px;height:18px;stroke:var(--g100);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .map-card{position:absolute;left:20px;bottom:20px;width:360px;max-width:calc(100% - 40px);z-index:30;display:none;background:var(--card);border:1px solid var(--border-2);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);}
+  .map-card.show{display:flex;}
+  .map-card .mc-thumb{flex:0 0 108px;align-self:stretch;background-size:cover;background-position:center;background-color:var(--hover);}
+  .map-card .mc-body{flex:1;min-width:0;padding:14px 14px 14px 16px;display:flex;flex-direction:column;gap:7px;cursor:pointer;}
+  .map-card .mc-top{display:flex;align-items:center;justify-content:space-between;}
+  .map-card .mc-close{width:26px;height:26px;border-radius:50%;background:var(--hover);display:flex;align-items:center;justify-content:center;}
+  .map-card .mc-close svg{width:14px;height:14px;stroke:var(--g300);fill:none;stroke-width:2;stroke-linecap:round;}
+  .map-card .mc-name{font-size:18px;font-weight:700;}
+  .map-card .mc-meta{font-size:12.5px;color:var(--g400);}
+  .map-card .mc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;}
+  .map-card .mc-price{font-size:15px;font-weight:800;}.map-card .mc-price .soon{color:var(--status-soon);font-size:13px;}
+  .map-card .mc-view{font-size:13px;font-weight:700;color:#062012;background:var(--primary);padding:8px 14px;border-radius:9px;}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:40px;}
+  .pill--ready{background:rgba(53,193,123,.14);color:var(--status-ready);}
+  .pill--soon{background:rgba(232,163,61,.14);color:var(--status-soon);}
+  .pill .picon{width:13px;height:13px;}
+  /* map marker label */
+  .zmarker{cursor:pointer;}
+  .zmarker .b-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#111827;background:#F3F4F6;padding:5px 12px;border-radius:40px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.55);transition:transform .15s;}
+  .zmarker .b-lbl .bi{width:13px;height:13px;flex:0 0 auto;}
+  .zmarker.sel .b-lbl{transform:scale(1.07);box-shadow:0 5px 18px rgba(0,0,0,.65);}
+
+  /* ---------- MARKET INSIGHTS ---------- */
+  .mi-grid{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .mi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:.2s;}
+  .mi:hover{transform:translateY(-3px);border-color:var(--border-2);}
+  .mi .k{font-size:12px;font-weight:600;color:var(--g400);}
+  .mi .v{font-size:28px;font-weight:800;color:var(--g50);margin-top:8px;letter-spacing:-.02em;}
+  .mi .trend{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;margin-top:8px;}
+  .mi .trend.up{color:var(--primary);}.mi .trend.down{color:#F26D6D;}
+  .mi .trend svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .mi .spark{margin-top:14px;width:100%;height:40px;}
+
+  /* ---------- SERVICES ---------- */
+  .svc-grid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+  .svc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:.2s;}
+  .svc:hover{border-color:var(--primary-line);transform:translateY(-3px);}
+  .svc .top{display:flex;align-items:center;gap:14px;}
+  .svc .ic{width:48px;height:48px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-line);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .svc .ic svg{width:24px;height:24px;stroke:var(--primary);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .svc .nm{font-size:18px;font-weight:700;}
+  .svc .prem{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--status-soon);text-transform:uppercase;}
+  .svc .d{font-size:13.5px;color:var(--g400);margin-top:14px;line-height:1.6;}
+  .svc .lnk{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--primary);}
+  .svc .lnk svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;}
+
+  /* ---------- DETAIL ---------- */
+  .d-hero{position:relative;height:400px;border-radius:20px;overflow:hidden;background-size:cover;background-position:center;margin-top:26px;}
+  .d-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.1) 0%,transparent 30%,rgba(6,9,12,.85) 100%);}
+  .d-hero .h-in{position:absolute;left:32px;right:32px;bottom:28px;z-index:1;}
+  .d-hero .h-name{font-size:40px;font-weight:800;letter-spacing:-.02em;margin-top:12px;}
+  .d-hero .h-reg{font-size:14px;font-weight:600;color:var(--g200);margin-top:6px;display:flex;align-items:center;gap:7px;}
+  .d-hero .h-reg svg{width:16px;height:16px;stroke:var(--g300);fill:none;stroke-width:1.8;}
+  .d-grid{display:grid;grid-template-columns:1fr 360px;gap:32px;margin-top:32px;align-items:start;}
+  .dsec{padding-bottom:30px;border-bottom:1px solid var(--border);margin-bottom:30px;}
+  .dsec:last-child{border-bottom:0;}
+  .dsec h3{font-size:20px;font-weight:700;margin-bottom:14px;}
+  .dsec p{font-size:15px;color:var(--g300);line-height:1.7;}
+  .dsec p b{color:var(--g100);}
+  .loc-list{display:flex;flex-direction:column;gap:14px;}
+  .loc-row{display:flex;gap:12px;align-items:flex-start;}
+  .loc-row .li{width:38px;height:38px;border-radius:10px;background:var(--hover);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .loc-row .li svg{width:18px;height:18px;stroke:var(--primary);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .loc-row .lk{font-size:12px;color:var(--g500);}
+  .loc-row .lv{font-size:14.5px;font-weight:600;color:var(--g100);margin-top:2px;}
+  .chips-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .tag{font-size:12.5px;font-weight:600;color:var(--g200);background:var(--hover);border:1px solid var(--border);padding:6px 12px;border-radius:40px;}
+  /* horizontal timeline */
+  .tlh{position:relative;margin:26px 6px 8px;}
+  .tlh .track{height:4px;background:var(--border-2);border-radius:4px;position:relative;}
+  .tlh .fill{position:absolute;left:0;top:0;height:4px;background:var(--primary);border-radius:4px;}
+  .tlh .node{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid var(--panel);transform:translateX(-50%);box-shadow:0 0 0 3px rgba(40,177,109,.25);}
+  .tlh .ends{display:flex;justify-content:space-between;margin-top:16px;}
+  .tlh .ends .e{max-width:45%;}
+  .tlh .ends .e:last-child{text-align:right;}
+  .tlh .ey{font-size:12px;color:var(--g500);}
+  .tlh .et{font-size:13.5px;font-weight:600;color:var(--g100);margin-top:2px;}
+  /* detail side card */
+  .d-side{position:sticky;top:86px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;}
+  .dstats{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-bottom:20px;}
+  .dstat .k{font-size:11.5px;color:var(--g500);}
+  .dstat .v{font-size:19px;font-weight:800;margin-top:3px;}
+  .d-side .cta{width:100%;height:50px;border-radius:12px;background:var(--primary);color:#062012;font-size:15px;font-weight:700;transition:.18s;}
+  .d-side .cta:hover{background:#2fc47b;}
+  .d-side .cta2{width:100%;height:48px;border-radius:12px;background:var(--hover);border:1px solid var(--border);color:var(--g100);font-size:14px;font-weight:700;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .d-side .cta2 svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;}
+  .empty{padding:26px;text-align:center;color:var(--g500);font-size:14px;background:var(--card-2);border:1px dashed var(--border-2);border-radius:14px;}
+
+  /* ---------- INVEST / MORE ---------- */
+  .pf-banner{margin-top:24px;border-radius:18px;padding:28px 30px;background:linear-gradient(105deg,rgba(40,177,109,.16),rgba(14,17,22,.2));border:1px solid var(--primary-line);}
+  .pf-banner .a{font-size:20px;font-weight:700;}
+  .pf-banner .b{font-size:14px;color:var(--g300);margin-top:5px;}
+  .inv-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:24px;align-items:start;}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;}
+  .panel h3{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+  .panel h3 .a{color:var(--primary);font-size:13px;font-weight:700;cursor:pointer;}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .stat-box{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:16px;}
+  .stat-box .k{font-size:12px;color:var(--g500);}
+  .stat-box .v{font-size:22px;font-weight:800;margin-top:6px;}
+  .pay-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--border);}
+  .pay-row .pi{width:40px;height:40px;border-radius:10px;background:var(--hover);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .pay-row .pi svg{width:20px;height:20px;stroke:var(--primary);fill:none;stroke-width:1.8;}
+  .pay-row .a{font-size:16px;font-weight:700;}.pay-row .b{font-size:12.5px;color:var(--g400);margin-top:2px;}
+  .menu{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+  .menu a{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:600;transition:.16s;cursor:pointer;}
+  .menu a:last-child{border-bottom:0;}
+  .menu a:hover{background:var(--hover);}
+  .menu a svg{width:19px;height:19px;stroke:var(--g400);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+  .menu a .ch{margin-left:auto;stroke:var(--g600);}
+  .profile{display:flex;align-items:center;gap:16px;margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;}
+  .profile .av{width:60px;height:60px;border-radius:50%;background:linear-gradient(140deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#062012;}
+  .profile .nm{font-size:19px;font-weight:700;}.profile .em{font-size:13.5px;color:var(--g400);margin-top:2px;}
+
+  /* ---------- MODAL ---------- */
+  .veil{position:fixed;inset:0;background:rgba(6,9,12,.7);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.2s;}
+  .veil.show{opacity:1;pointer-events:auto;}
+  .modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-46%);width:460px;max-width:calc(100% - 32px);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--border-2);border-radius:20px;z-index:90;padding:28px;opacity:0;pointer-events:none;transition:.22s;}
+  .modal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);}
+  .modal .mh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+  .modal .mh .t{font-size:22px;font-weight:800;}
+  .modal .mh .s{font-size:13.5px;color:var(--g400);margin-top:4px;}
+  .modal .mclose{width:32px;height:32px;border-radius:50%;background:var(--hover);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .modal .mclose svg{width:16px;height:16px;stroke:var(--g300);fill:none;stroke-width:2;}
+  .fld{margin-top:18px;}
+  .fld label{font-size:13px;font-weight:600;color:var(--g300);display:flex;justify-content:space-between;}
+  .fld label .val{color:var(--primary);font-weight:700;}
+  .fld input[type=range]{width:100%;margin-top:12px;accent-color:var(--primary);}
+  .fld input[type=text],.fld textarea,.fld select{width:100%;margin-top:8px;background:var(--card);border:1px solid var(--border-2);border-radius:10px;padding:12px 14px;color:var(--g50);font-family:inherit;font-size:14px;}
+  .fld textarea{min-height:96px;resize:vertical;}
+  .roi-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;}
+  .roi-out .b{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+  .roi-out .b .k{font-size:11px;color:var(--g500);}
+  .roi-out .b .v{font-size:19px;font-weight:800;margin-top:5px;color:var(--primary);}
+
+  footer{margin-top:56px;border-top:1px solid var(--border);padding:26px 0 40px;}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer .fnote{font-size:12.5px;color:var(--g500);}
+  footer .logo svg{height:17px;opacity:.75;}
+
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#182231;border:1px solid var(--border-2);color:var(--g50);font-size:14px;font-weight:600;padding:13px 22px;border-radius:12px;z-index:100;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 32px rgba(0,0,0,.5);}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media(max-width:1000px){
+    .qa-grid,.mi-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .d-grid,.inv-grid{grid-template-columns:1fr;}
+    .d-side{position:static;}
+  }
+  @media(max-width:640px){
+    .qa-grid,.mi-grid,.stat-row{grid-template-columns:1fr;}
+    .advisor{flex-direction:column;align-items:flex-start;}
+    .h2{font-size:24px;}.d-hero .h-name{font-size:28px;}
+    .nav-right .ghost span{display:none;}
+  }
+  /* ===== mobile-match overrides ===== */
+  .newtag{display:inline-flex;align-items:center;background:var(--danger);color:#fff;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:40px;margin-left:6px;vertical-align:middle;}
+  .nav-links .na{font-size:14px;font-weight:600;color:var(--g600);padding:8px 12px;cursor:default;user-select:none;}
+  .qa-grid--m{grid-template-columns:repeat(3,1fr);}
+  .qa--wide{grid-column:auto;}
+  @media(max-width:820px){.qa-grid--m{grid-template-columns:1fr;}}
+  /* zone reels cards */
+  .zreels{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+  .zcard{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;display:block;background:var(--card);cursor:pointer;transition:transform .18s,box-shadow .18s;}
+  .zcard:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.5);}
+  .zcard.wide{grid-column:1/-1;aspect-ratio:16/6.2;}
+  .zcard .zimg{position:absolute;inset:0;background-size:cover;background-position:center;background-color:var(--hover);}
+  .zcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.30) 0%,rgba(6,9,12,0) 26%,rgba(6,9,12,.35) 52%,rgba(6,9,12,.96) 100%);}
+  .zcard .zbadge{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(11,14,18,.6);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+  .zcard .zbadge .zi{width:16px;height:16px;}
+  .zcard .zbody{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 16px 15px;}
+  .zcard .zregion{font-size:11px;font-weight:600;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;}
+  .zcard .zname{font-size:18px;font-weight:700;color:#fff;line-height:1.2;}
+  .zcard.wide .zname{font-size:24px;}
+  .zcard .zprice{font-size:12.5px;color:#fff;margin-top:8px;font-weight:600;}
+  .zcard .zprice .soon{color:var(--status-soon);}
+  /* floating map/list toggle (mobile pill) */
+  .view-toggle{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;z-index:60;display:none;align-items:center;gap:9px;background:#F3F4F6;color:#111827;font-size:14px;font-weight:700;padding:12px 22px;border-radius:40px;box-shadow:0 12px 34px rgba(0,0,0,.55);}
+  .view-toggle:hover{background:#fff;}
+  .view-toggle svg{width:16px;height:16px;stroke:#111827;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  /* detail (mobile match) */
+  .dwrap{max-width:none;margin:0;padding-bottom:40px;}
+  .dh{position:relative;height:400px;border-radius:20px;overflow:hidden;margin-top:22px;}
+  .dh .dh-img{position:absolute;inset:0;background-size:cover;background-position:center;background-color:var(--hover);}
+  .dh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.15) 0,transparent 32%,rgba(6,9,12,.9) 100%);}
+  .dh .dh-top{position:absolute;top:16px;left:16px;right:16px;z-index:3;display:flex;align-items:center;justify-content:space-between;}
+  .circ-btn{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;}
+  .circ-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .dh .dh-count{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:7px 12px;border-radius:40px;}
+  .dh .dh-info{position:absolute;left:24px;right:24px;bottom:24px;z-index:3;}
+  .dh .dh-info .pill{margin-bottom:12px;}
+  .dh .dh-info h1{font-size:34px;font-weight:800;line-height:1.15;color:#fff;letter-spacing:-.02em;}
+  .dh .dh-info .dh-region{font-size:14px;color:rgba(255,255,255,.85);margin-top:8px;font-weight:500;}
+  .dh .dh-info .dh-sep{height:1px;background:rgba(255,255,255,.18);margin-top:14px;}
+  .dh .dh-info .dh-map{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:700;color:var(--status-ready);}
+  .dh .dh-info .dh-map svg{width:16px;height:16px;stroke:var(--status-ready);fill:none;stroke-width:1.9;}
+  .dstats2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;}
+  .dstats2 .dstat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
+  .dstats2 .dstat .v{font-size:20px;font-weight:800;color:var(--g50);}
+  .dstats2 .dstat .v.grn{color:var(--status-ready);}
+  .dstats2 .dstat .k{font-size:10.5px;font-weight:600;color:var(--g500);text-transform:uppercase;letter-spacing:.5px;margin-top:5px;}
+  .dwrap .dsec{padding:28px 0 0;border:0;margin:0;}
+  .dwrap .dsec h2{font-size:20px;font-weight:700;margin-bottom:14px;}
+  .about-p{font-size:15px;color:var(--g300);line-height:1.7;}
+  .about-p b{color:var(--g100);font-weight:600;}
+  .tlh{padding-top:6px;}
+  .tlh-track{position:relative;height:4px;border-radius:3px;background:var(--border-2);margin:12px 8px 0;}
+  .tlh-fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--status-ready),var(--primary-2));}
+  .tlh-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);}
+  .tlh-dot.s0{left:0;background:var(--status-ready);box-shadow:0 0 0 4px rgba(40,177,109,.18);}
+  .tlh-dot.s1{left:100%;background:var(--card);border:2px solid var(--border-2);}
+  .tlh-node{position:absolute;top:50%;left:0;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:var(--status-ready);border:3px solid var(--panel);box-shadow:0 0 0 3px rgba(40,177,109,.22);}
+  .tlh-labels{display:flex;justify-content:space-between;margin-top:16px;gap:12px;}
+  .tlh-l{max-width:46%;}.tlh-l.end{text-align:right;}
+  .tlh-l .t{font-size:13px;font-weight:600;color:var(--g400);line-height:1.3;}
+  .tlh-l .d{font-size:14px;font-weight:700;color:var(--g50);margin-top:3px;}
+  .empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:34px 24px;background:var(--card-2);border:1px dashed var(--border-2);border-radius:16px;}
+  .empty-state .es-ic{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;}
+  .empty-state .es-ic svg{width:26px;height:26px;stroke:var(--g500);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+  .empty-state .es-t{font-size:14px;color:var(--g400);line-height:1.55;max-width:280px;}
+  .detail-cta{margin-top:28px;position:sticky;bottom:16px;}
+  .detail-cta .cta{width:100%;height:52px;border-radius:14px;background:var(--primary);color:#062012;font-size:15px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4);}
+  .detail-cta .cta:hover{background:#2fc47b;}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <div class="logo" id="nav-logo" title="Home"></div>
+      <nav class="nav-links" id="nav-links"></nav>
+      <div class="nav-right">
+        <a class="ghost" href="https://www.bayut.sa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span>Go to bayut.sa</span></a>
+        <span class="ghost" onclick="toast('Arabic web view coming soon')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>العربية</span>
+        <span class="divider"></span>
+        <a class="back-pill" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Views</a>
+        <div class="avatar" onclick="go('more')">T</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="screen-home"><div class="wrap">
+      <section class="blk">
+        <div class="eyebrow">Get Started</div><h2 class="h2">Quick Actions</h2>
+        <div class="qa-grid qa-grid--m">
+          <div class="qa" onclick="openModal('roi')"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h0M13 11h0M9 15h0M13 15h0"/></svg></div><div class="t">Calculator</div><div class="d">Estimate your investment returns</div></div>
+          <div class="qa" onclick="go('projects')"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 11a10 10 0 0 1 8-6c2 0 3 1 3 3a10 10 0 0 1-6 8l-3-1-2-2z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></div><div class="t">Top Picks</div><div class="d">Explore curated property projects</div></div>
+          <div class="qa qa--wide" onclick="go('explore')"><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg></div><div class="t">Explore Zones <span class="newtag">New</span></div><div class="d">Discover economic zones across Saudi Arabia</div></div>
+        </div>
+        <div class="advisor">
+          <div class="sq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <div class="txt"><div class="a">Not sure where to start your investment journey?</div><div class="b">Get personalized guidance based on your goals, budget, and timeline.</div></div>
+          <button class="btn-primary" onclick="openModal('query')"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h3M3 12v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H3"/></svg>Talk to Advisor</button>
+        </div>
+      </section>
+      <section class="blk">
+        <div class="sec-head"><div><div class="eyebrow">Featured</div><h2 class="h2">Investment Opportunities</h2></div><a class="view-all" onclick="go('projects')">View All</a></div>
+        <div class="rail-wrap"><div class="rail" id="home-rail"></div></div>
+        <div class="rail-nav"><button onclick="railScroll('home-rail',-1)"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button onclick="railScroll('home-rail',1)"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+      </section>
+    </div></section>
+
+    <!-- EXPLORE -->
+    <section class="screen" id="screen-explore"><div class="wrap">
+      <section class="blk" id="exp-intro">
+        <div class="sec-head">
+          <div><div class="eyebrow">New</div><h2 class="h2">Explore Investment Zones</h2><div class="sub" id="zones-count"></div></div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <button id="view-toggle" class="view-toggle" onclick="toggleView()"></button>
+      </section>
+      <div class="wrap" style="padding:0">
+        <div class="zreels" id="zgrid"></div>
+        <div id="map-wrap">
+          <div id="mbmap"></div>
+          <div class="map-ctrls">
+            <button class="mbtn" onclick="mapZoom(1)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="mbtn" onclick="mapZoom(-1)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+            <button class="mbtn" onclick="mapReset()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+          </div>
+          <div class="map-card" id="map-card"></div>
+        </div>
+      </div>
+      <div style="height:40px"></div>
+    </div></section>
+
+    <!-- PROJECTS -->
+    <section class="screen" id="screen-projects"><div class="wrap">
+      <section class="blk"><div class="eyebrow">Real Estate</div><h2 class="h2">Explore Opportunities</h2><div class="sub" id="proj-count"></div>
+        <div class="grid4" id="proj-grid"></div>
+      </section>
+    </div></section>
+
+    <!-- SERVICES -->
+    <section class="screen" id="screen-services"><div class="wrap">
+      <section class="blk"><div class="eyebrow">Specialized Support</div><h2 class="h2">Our Services</h2>
+        <div class="svc-grid" id="svc-grid"></div>
+      </section>
+    </div></section>
+
+    <!-- MY INVESTMENTS -->
+    <section class="screen" id="screen-invest"><div class="wrap">
+      <section class="blk"><div class="eyebrow">Investment Overview</div><h2 class="h2">My Investments</h2>
+        <div class="pf-banner"><div class="a">Make the most of your investments</div><div class="b">Get insights on performance, risks, and your next best move.</div></div>
+        <div class="stat-row" style="margin-top:24px">
+          <div class="stat-box"><div class="k">Portfolio value</div><div class="v">$ 214 K</div></div>
+          <div class="stat-box"><div class="k">Total invested</div><div class="v">$ 172 K</div></div>
+          <div class="stat-box"><div class="k">Avg. yield</div><div class="v" style="color:var(--primary)">6.8%</div></div>
+        </div>
+        <div class="inv-grid">
+          <div class="panel">
+            <h3>My Properties <span class="a" onclick="go('projects')">View all</span></h3>
+            <div id="inv-list"></div>
+          </div>
+          <div class="panel">
+            <h3>Upcoming Payment <span class="a">View all</span></h3>
+            <div class="pay-row" style="border-top:0;padding-top:0">
+              <div class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+              <div style="flex:1"><div class="a">$ 40 K</div><div class="b">Installment 1 · Pending · 7 days</div></div>
+            </div>
+            <button class="d-side cta" style="width:100%;height:46px;border-radius:11px" onclick="toast('Chat opened with your account manager')">Chat with Account Manager</button>
+          </div>
+        </div>
+      </section>
+    </div></section>
+
+    <!-- MORE -->
+    <section class="screen" id="screen-more"><div class="wrap">
+      <section class="blk"><div class="eyebrow">Account</div><h2 class="h2">More</h2>
+        <div class="profile"><div class="av">T</div><div><div class="nm">Taha Madni</div><div class="em">taha.madni@dubizzlelabs.com</div></div></div>
+        <div class="qa-grid" style="margin-top:20px;grid-template-columns:1fr 1fr">
+          <div class="qa" style="min-height:110px" onclick="go('invest')"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div><div class="t" style="margin-top:14px;font-size:17px">My Portfolio</div></div>
+          <div class="qa" style="min-height:110px" onclick="toast('Reports open in the full app')"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M14 3h7v7M21 3l-9 9"/></svg></div><div class="t" style="margin-top:14px;font-size:17px">Reports</div></div>
+        </div>
+        <div class="menu" style="margin-top:20px" id="more-menu"></div>
+      </section>
+    </div></section>
+
+    <!-- ZONE DETAIL -->
+    <section class="screen" id="screen-detail"><div class="wrap" id="detail-body"></div></section>
+  </main>
+
+  <footer><div class="wrap"><div class="logo" id="foot-logo"></div><div class="fnote">Bayut · Investors Hub prototype — Web</div></div></footer>
+
+  <div class="veil" id="veil" onclick="closeModals()"></div>
+  <div class="modal" id="modal-roi">
+    <div class="mh"><div><div class="t">ROI Calculator</div><div class="s">Estimate your investment returns</div></div><button class="mclose" onclick="closeModals()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="fld"><label>Property price <span class="val" id="roi-price-v">$ 172,000</span></label><input type="range" id="roi-price" min="80000" max="600000" step="1000" value="172000" oninput="calcROI()"></div>
+    <div class="fld"><label>Expected monthly rent <span class="val" id="roi-rent-v">$ 1,050</span></label><input type="range" id="roi-rent" min="300" max="6000" step="50" value="1050" oninput="calcROI()"></div>
+    <div class="fld"><label>Holding period <span class="val" id="roi-years-v">5</span></label><input type="range" id="roi-years" min="1" max="15" step="1" value="5" oninput="calcROI()"></div>
+    <div class="roi-out">
+      <div class="b"><div class="k">Gross yield</div><div class="v" id="roi-yield">—</div></div>
+      <div class="b"><div class="k">Rent / year</div><div class="v" id="roi-annual">—</div></div>
+      <div class="b"><div class="k">Proj. value</div><div class="v" id="roi-future">—</div></div>
+    </div>
+    <button class="d-side cta" style="width:100%;height:50px;border-radius:12px;margin-top:22px" onclick="closeModals();toast('Request sent — an advisor will call you')">Get a tailored plan</button>
+  </div>
+  <div class="modal" id="modal-query">
+    <div class="mh"><div><div class="t">Raise a Query</div><div class="s">Our investment advisors reply within 24 hours</div></div><button class="mclose" onclick="closeModals()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="fld"><label>Related zone</label><select id="q-zone"></select></div>
+    <div class="fld"><label>Your question</label><textarea id="q-msg" placeholder="Ask about pricing, ownership, financing…"></textarea></div>
+    <button class="d-side cta" style="width:100%;height:50px;border-radius:12px;margin-top:22px" onclick="submitQuery()">Send to advisor</button>
+  </div>
+  <div class="toast" id="toast"><span id="toast-txt"></span></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const LOGO='<svg width="145" height="20" viewBox="0 0 145 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9429 17.0215C12.7553 17.0215 13.5597 16.8615 14.3103 16.5506C15.0608 16.2398 15.7428 15.7841 16.3172 15.2096C16.8917 14.6352 17.3474 13.9532 17.6582 13.2027C17.9691 12.4521 18.1291 11.6477 18.1291 10.8353C18.1291 10.0229 17.9691 9.21847 17.6582 8.46792C17.3474 7.71737 16.8917 7.0354 16.3172 6.46095C15.7428 5.88651 15.0608 5.43083 14.3103 5.11995C13.5597 4.80906 12.7553 4.64904 11.9429 4.64904C10.3022 4.64904 8.7287 5.30081 7.56855 6.46096C6.40841 7.6211 5.75664 9.1946 5.75664 10.8353C5.75664 12.476 6.40841 14.0495 7.56855 15.2096C8.7287 16.3698 10.3022 17.0215 11.9429 17.0215ZM13.9635 3.29779C12.5709 2.92413 11.102 2.94369 9.71986 3.35429C8.3377 3.76489 7.09636 4.55048 6.13364 5.62384C5.17092 6.69721 4.52448 8.01637 4.26607 9.43488C4.00766 10.8534 4.1474 12.3158 4.66977 13.6597L4.62539 13.6815L0.339768 16.1584C0.183603 16.2492 0.0697585 16.3982 0.023141 16.5727C-0.0234764 16.7472 0.000929264 16.9331 0.0910184 17.0897L0.601643 17.9753C0.692439 18.1315 0.841392 18.2453 1.01591 18.2919C1.19044 18.3385 1.37632 18.3141 1.53289 18.224L5.81914 15.7578L5.86164 15.7303C6.63467 16.69 7.62395 17.4529 8.74853 17.9567C9.8731 18.4606 11.101 18.6909 12.3317 18.629C13.5624 18.5671 14.761 18.2146 15.8293 17.6004C16.8976 16.9862 17.8053 16.1277 18.4781 15.0953C19.1508 14.0629 19.5695 12.8858 19.7 11.6605C19.8304 10.4351 19.6688 9.19628 19.2284 8.04538C18.788 6.89448 18.0813 5.86423 17.1662 5.03893C16.2511 4.21364 15.1536 3.61677 13.9635 3.29717M11.9429 10.8347C11.5976 10.836 11.2666 10.973 11.0215 11.2163C10.7764 11.4595 10.6368 11.7894 10.6329 12.1347V13.7647C10.6329 13.8955 10.581 14.021 10.4885 14.1136C10.396 14.2062 10.2706 14.2583 10.1398 14.2584H8.41102C8.25304 14.2584 8.10151 14.1958 7.98962 14.0843C7.87774 13.9727 7.81464 13.8214 7.81414 13.6634V10.1097C7.81414 9.22842 7.81414 9.14467 8.15477 8.9503L11.2129 7.18155C11.4299 7.02322 11.6855 6.92609 11.9529 6.90029C12.2198 6.92717 12.4754 7.02467 12.6929 7.18155L15.7535 8.9503C16.0941 9.1453 16.091 9.22967 16.091 10.1097V13.659C16.0902 13.8167 16.027 13.9676 15.9153 14.0789C15.8036 14.1901 15.6524 14.2526 15.4948 14.2528H13.7335C13.6029 14.2526 13.4777 14.2007 13.3852 14.1084C13.2928 14.0161 13.2407 13.8909 13.2404 13.7603V12.1347C13.2391 11.7876 13.1006 11.4552 12.8552 11.2098C12.6099 10.9644 12.2774 10.826 11.9304 10.8247" fill="#28B16D"/><path d="M24.8945 17.14V6.77086H27.0604V17.14H24.8945ZM24.8945 5.35253V2.86086H27.0604V5.35253H24.8945Z" fill="#28B16D"/><path d="M29.3051 17.14V6.77086H31.3751V8.80253L31.1259 8.53419C31.3815 7.88253 31.7904 7.39058 32.3526 7.05836C32.9148 6.71336 33.5665 6.54086 34.3076 6.54086C35.0743 6.54086 35.7515 6.70697 36.3393 7.03919C36.9271 7.37141 37.3871 7.83141 37.7193 8.41919C38.0515 9.00697 38.2176 9.68419 38.2176 10.4509V17.14H36.0709V11.0259C36.0709 10.502 35.9751 10.0611 35.7834 9.70336C35.5918 9.3328 35.3171 9.05169 34.9593 8.86003C34.6143 8.65558 34.2182 8.55336 33.7709 8.55336C33.3237 8.55336 32.9212 8.65558 32.5634 8.86003C32.2184 9.05169 31.9501 9.3328 31.7584 9.70336C31.5668 10.0739 31.4709 10.5147 31.4709 11.0259V17.14H29.3051Z" fill="#28B16D"/><path d="M43.0701 17.14L39.0067 6.77086H41.3642L44.4884 15.2234H43.6259L46.7501 6.77086H49.1267L45.0442 17.14H43.0701Z" fill="#28B16D"/><path d="M54.9925 17.37C53.9575 17.37 53.0375 17.1336 52.2325 16.6609C51.4403 16.1753 50.8205 15.5236 50.3733 14.7059C49.9261 13.8753 49.7025 12.9489 49.7025 11.9267C49.7025 10.8789 49.9261 9.95253 50.3733 9.14753C50.8333 8.34253 51.4467 7.71003 52.2133 7.25003C52.98 6.77725 53.8489 6.54086 54.82 6.54086C55.5994 6.54086 56.2958 6.67503 56.9092 6.94336C57.5225 7.21169 58.04 7.58225 58.4617 8.05503C58.8833 8.51503 59.2028 9.0453 59.42 9.64586C59.65 10.2464 59.765 10.8853 59.765 11.5625C59.765 11.7286 59.7586 11.9011 59.7458 12.08C59.733 12.2589 59.7075 12.425 59.6692 12.5784H51.4083V10.8534H58.4425L57.4075 11.6392C57.5353 11.0131 57.4905 10.4572 57.2733 9.97169C57.0689 9.47336 56.7494 9.08364 56.315 8.80253C55.8933 8.50864 55.395 8.36169 54.82 8.36169C54.245 8.36169 53.7339 8.50864 53.2867 8.80253C52.8394 9.08364 52.4944 9.49253 52.2517 10.0292C52.0089 10.5531 51.913 11.192 51.9642 11.9459C51.9003 12.6486 51.9961 13.262 52.2517 13.7859C52.52 14.3097 52.8905 14.7186 53.3633 15.0125C53.8489 15.3064 54.3983 15.4534 55.0117 15.4534C55.6378 15.4534 56.168 15.3128 56.6025 15.0317C57.0497 14.7506 57.4011 14.3864 57.6567 13.9392L59.42 14.8017C59.2155 15.2872 58.8961 15.7281 58.4617 16.1242C58.04 16.5075 57.5289 16.8142 56.9283 17.0442C56.3405 17.2614 55.6953 17.37 54.9925 17.37Z" fill="#28B16D"/><path d="M65.4245 17.37C64.364 17.37 63.4312 17.1081 62.6262 16.5842C61.834 16.0603 61.2782 15.3575 60.9587 14.4759L62.6262 13.69C62.9073 14.2778 63.2907 14.7442 63.7762 15.0892C64.2745 15.4342 64.824 15.6067 65.4245 15.6067C65.9357 15.6067 66.3509 15.4917 66.6704 15.2617C66.9898 15.0317 67.1495 14.7186 67.1495 14.3225C67.1495 14.067 67.0793 13.8625 66.9387 13.7092C66.7982 13.5431 66.6193 13.4089 66.402 13.3067C66.1976 13.2045 65.9868 13.1278 65.7695 13.0767L64.1404 12.6167C63.2459 12.3611 62.5751 11.9778 62.1279 11.4667C61.6934 10.9428 61.4762 10.3359 61.4762 9.64586C61.4762 9.01975 61.6359 8.47669 61.9554 8.01669C62.2748 7.54392 62.7157 7.17975 63.2779 6.92419C63.8401 6.66864 64.4726 6.54086 65.1754 6.54086C66.1209 6.54086 66.9643 6.77725 67.7054 7.25003C68.4465 7.71003 68.9704 8.3553 69.277 9.18586L67.6095 9.97169C67.4051 9.47336 67.0793 9.07725 66.632 8.78336C66.1976 8.48947 65.7057 8.34253 65.1562 8.34253C64.6834 8.34253 64.3065 8.45753 64.0254 8.68753C63.7443 8.90475 63.6037 9.19225 63.6037 9.55003C63.6037 9.7928 63.6676 9.99725 63.7954 10.1634C63.9232 10.3167 64.0893 10.4445 64.2937 10.5467C64.4982 10.6361 64.709 10.7128 64.9262 10.7767L66.6129 11.275C67.469 11.5178 68.127 11.9011 68.587 12.425C69.047 12.9361 69.277 13.5495 69.277 14.265C69.277 14.8784 69.1109 15.4214 68.7787 15.8942C68.4593 16.3542 68.012 16.7184 67.437 16.9867C66.862 17.2422 66.1912 17.37 65.4245 17.37Z" fill="#28B16D"/><path d="M75.5967 17.255C74.5105 17.255 73.6672 16.9484 73.0667 16.335C72.4661 15.7217 72.1658 14.8592 72.1658 13.7475V8.72586H70.345V6.77086H70.6325C71.118 6.77086 71.495 6.6303 71.7633 6.34919C72.0317 6.06808 72.1658 5.68475 72.1658 5.19919V4.39419H74.3317V6.77086H76.6892V8.72586H74.3317V13.6517C74.3317 14.0095 74.3892 14.3161 74.5042 14.5717C74.6192 14.8145 74.8044 15.0061 75.06 15.1467C75.3155 15.2745 75.6478 15.3384 76.0567 15.3384C76.1589 15.3384 76.2739 15.332 76.4017 15.3192C76.5294 15.3064 76.6508 15.2936 76.7658 15.2809V17.14C76.5869 17.1656 76.3889 17.1911 76.1717 17.2167C75.9544 17.2422 75.7628 17.255 75.5967 17.255Z" fill="#28B16D"/><path d="M83.4072 17.37C82.4105 17.37 81.4969 17.1336 80.6664 16.6609C79.8486 16.1881 79.1969 15.5428 78.7114 14.725C78.2258 13.9072 77.9831 12.9809 77.9831 11.9459C77.9831 10.8981 78.2258 9.97169 78.7114 9.16669C79.1969 8.34892 79.8486 7.71003 80.6664 7.25003C81.4842 6.77725 82.3978 6.54086 83.4072 6.54086C84.4294 6.54086 85.3431 6.77725 86.1481 7.25003C86.9658 7.71003 87.6111 8.34892 88.0839 9.16669C88.5694 9.97169 88.8122 10.8981 88.8122 11.9459C88.8122 12.9936 88.5694 13.9264 88.0839 14.7442C87.5983 15.562 86.9467 16.2072 86.1289 16.68C85.3111 17.14 84.4039 17.37 83.4072 17.37ZM83.4072 15.3575C84.0205 15.3575 84.5636 15.2106 85.0364 14.9167C85.5092 14.6228 85.8797 14.2203 86.1481 13.7092C86.4292 13.1853 86.5697 12.5975 86.5697 11.9459C86.5697 11.2942 86.4292 10.7128 86.1481 10.2017C85.8797 9.69058 85.5092 9.28808 85.0364 8.99419C84.5636 8.7003 84.0205 8.55336 83.4072 8.55336C82.8067 8.55336 82.2636 8.7003 81.778 8.99419C81.3053 9.28808 80.9283 9.69058 80.6472 10.2017C80.3789 10.7128 80.2447 11.2942 80.2447 11.9459C80.2447 12.5975 80.3789 13.1853 80.6472 13.7092C80.9283 14.2203 81.3053 14.6228 81.778 14.9167C82.2636 15.2106 82.8067 15.3575 83.4072 15.3575Z" fill="#28B16D"/><path d="M90.6392 17.14V6.77086H92.7092V8.86003L92.5175 8.55336C92.7475 7.87614 93.1181 7.39058 93.6292 7.09669C94.1403 6.79003 94.7536 6.63669 95.4692 6.63669H96.1017V8.61086H95.2009C94.4853 8.61086 93.9039 8.83447 93.4567 9.28169C93.0222 9.71614 92.805 10.3422 92.805 11.16V17.14H90.6392Z" fill="#28B16D"/><path d="M101.129 17.37C100.069 17.37 99.1359 17.1081 98.3309 16.5842C97.5386 16.0603 96.9828 15.3575 96.6634 14.4759L98.3309 13.69C98.612 14.2778 98.9953 14.7442 99.4809 15.0892C99.9792 15.4342 100.529 15.6067 101.129 15.6067C101.64 15.6067 102.056 15.4917 102.375 15.2617C102.694 15.0317 102.854 14.7186 102.854 14.3225C102.854 14.067 102.784 13.8625 102.643 13.7092C102.503 13.5431 102.324 13.4089 102.107 13.3067C101.902 13.2045 101.691 13.1278 101.474 13.0767L99.845 12.6167C98.9506 12.3611 98.2797 11.9778 97.8325 11.4667C97.3981 10.9428 97.1809 10.3359 97.1809 9.64586C97.1809 9.01975 97.3406 8.47669 97.66 8.01669C97.9795 7.54392 98.4203 7.17975 98.9825 6.92419C99.5448 6.66864 100.177 6.54086 100.88 6.54086C101.826 6.54086 102.669 6.77725 103.41 7.25003C104.151 7.71003 104.675 8.3553 104.982 9.18586L103.314 9.97169C103.11 9.47336 102.784 9.07725 102.337 8.78336C101.902 8.48947 101.41 8.34253 100.861 8.34253C100.388 8.34253 100.011 8.45753 99.73 8.68753C99.4489 8.90475 99.3084 9.19225 99.3084 9.55003C99.3084 9.7928 99.3722 9.99725 99.5 10.1634C99.6278 10.3167 99.7939 10.4445 99.9984 10.5467C100.203 10.6361 100.414 10.7128 100.631 10.7767L102.318 11.275C103.174 11.5178 103.832 11.9011 104.292 12.425C104.752 12.9361 104.982 13.5495 104.982 14.265C104.982 14.8784 104.816 15.4214 104.483 15.8942C104.164 16.3542 103.717 16.7184 103.142 16.9867C102.567 17.2422 101.896 17.37 101.129 17.37Z" fill="#28B16D"/><path d="M109.879 17.14V2.63086H112.045V8.80253L111.7 8.53419C111.956 7.88253 112.365 7.39058 112.927 7.05836C113.489 6.71336 114.141 6.54086 114.882 6.54086C115.648 6.54086 116.326 6.70697 116.913 7.03919C117.501 7.37141 117.961 7.83141 118.293 8.41919C118.626 9.00697 118.792 9.6778 118.792 10.4317V17.14H116.645V11.0259C116.645 10.502 116.543 10.0611 116.338 9.70336C116.147 9.3328 115.878 9.05169 115.533 8.86003C115.188 8.65558 114.792 8.55336 114.345 8.55336C113.911 8.55336 113.515 8.65558 113.157 8.86003C112.812 9.05169 112.537 9.3328 112.333 9.70336C112.141 10.0739 112.045 10.5147 112.045 11.0259V17.14H109.879Z" fill="#28B16D"/><path d="M124.521 17.37C123.742 17.37 123.058 17.1975 122.471 16.8525C121.883 16.4947 121.423 16.0028 121.091 15.3767C120.771 14.7378 120.611 14.0031 120.611 13.1725V6.77086H122.777V12.9809C122.777 13.4536 122.873 13.8689 123.065 14.2267C123.256 14.5845 123.525 14.8656 123.87 15.07C124.215 15.2617 124.611 15.3575 125.058 15.3575C125.518 15.3575 125.921 15.2553 126.266 15.0509C126.611 14.8464 126.879 14.5589 127.071 14.1884C127.275 13.8178 127.377 13.3834 127.377 12.885V6.77086H129.524V17.14H127.473V15.1084L127.703 15.3767C127.46 16.0156 127.058 16.5075 126.496 16.8525C125.933 17.1975 125.275 17.37 124.521 17.37Z" fill="#28B16D"/><path d="M137.304 17.37C136.499 17.37 135.765 17.2039 135.1 16.8717C134.449 16.5395 133.944 16.0603 133.586 15.4342L133.835 15.0317V17.14H131.765V2.63086H133.931V8.91753L133.586 8.41919C133.969 7.83141 134.48 7.37141 135.119 7.03919C135.758 6.70697 136.487 6.54086 137.304 6.54086C138.288 6.54086 139.17 6.77725 139.949 7.25003C140.742 7.7228 141.361 8.36808 141.809 9.18586C142.269 10.0036 142.499 10.9236 142.499 11.9459C142.499 12.9681 142.269 13.8881 141.809 14.7059C141.361 15.5236 140.748 16.1753 139.968 16.6609C139.189 17.1336 138.301 17.37 137.304 17.37ZM137.093 15.3575C137.707 15.3575 138.25 15.2106 138.723 14.9167C139.195 14.6228 139.566 14.2203 139.834 13.7092C140.115 13.1853 140.256 12.5975 140.256 11.9459C140.256 11.2942 140.115 10.7128 139.834 10.2017C139.566 9.69058 139.195 9.28808 138.723 8.99419C138.25 8.7003 137.707 8.55336 137.093 8.55336C136.493 8.55336 135.95 8.7003 135.464 8.99419C134.992 9.28808 134.615 9.69058 134.334 10.2017C134.065 10.7128 133.931 11.2942 133.931 11.9459C133.931 12.5975 134.065 13.1853 134.334 13.7092C134.615 14.2203 134.992 14.6228 135.464 14.9167C135.95 15.2106 136.493 15.3575 137.093 15.3575Z" fill="#28B16D"/></svg>';
+
+/* ---------- DATA ---------- */
+const U=(id,w=800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const IMG={coast:U('1505228395891-9a51e7e86bf6'),riyadh:U('1586724237569-f3d0c1dee8c6'),port:U('1494412574643-ff11b0a5c1c3'),gulf:U('1518684079-3c830dcef090'),futur:U('1518005020951-eccb494ad742'),beach:U('1507525428034-b723cf961d3e'),heritage:U('1578895101408-1a36b834405b'),cityDusk:U('1512453979798-5ea266f8880c'),cityLights:U('1444723121867-7a241cacace9'),glass:U('1487958449943-2429e8be8625'),desert:U('1509316785289-025f5b846b35')};
+const ZONES=[
+ {id:'kaec',shortName:'KAEC',status:'ready',img:IMG.coast,filters:['ready','jeddah','economic'],name:'King Abdullah Economic City',region:'Makkah Region',priceFrom:128000,area:'185 km²',est:'2006',
+  about:'A fully master-planned coastal city anchored by <b>King Abdullah Port</b> — one of the fastest-growing ports in the world. KAEC combines an industrial valley, a leisure coastline and freehold residential districts open to international investors with 100% foreign ownership.',
+  airport:'King Abdulaziz International (JED)',airportDist:'90 km · 55 min',landmarks:['King Abdullah Port','Juman Waterfront','Bay La Sun','Royal Greens Golf'],
+  timeline:[['Master plan approved','2006','done'],['Port & Industrial Valley live','2014','done'],['Phase 2 residential handover','Q1 2025','done'],['Waterfront expansion','2027','current'],['Full build-out','2035','next']],
+  projects:[{id:'p-kaec1',name:'Emerald Bay Residences',type:'Apartments',loc:'Bay La Sun, KAEC',price:172000,roi:6.8,units:18,offplan:true,handover:'Q4 2026',img:IMG.cityDusk},{id:'p-kaec2',name:'Industrial Valley Lofts',type:'Serviced Lofts',loc:'Industrial Valley, KAEC',price:128000,roi:7.4,units:9,offplan:false,handover:'Ready',img:IMG.glass},{id:'p-kaec3',name:'Juman Marina Villas',type:'Villas',loc:'Juman District, KAEC',price:306000,roi:5.9,units:2,offplan:true,handover:'Q2 2027',img:IMG.coast}]},
+ {id:'silz',shortName:'SILZ',status:'ready',img:IMG.riyadh,filters:['ready','riyadh','economic'],name:'Special Integrated Logistics Zone',region:'Riyadh',priceFrom:219000,area:'3 km²',est:'2022',
+  about:'Saudi Arabia’s first special integrated logistics zone, on the doorstep of <b>KKIA cargo terminals</b>. Offers 50-year tax relief, 100% foreign ownership and suspended customs duties for re-export operations.',
+  airport:'King Khalid International (RUH)',airportDist:'8 km · 12 min',landmarks:['KKIA Cargo Village','Riyadh Front','Princess Nourah Univ.'],
+  timeline:[['Zone decree issued','2022','done'],['First tenants operational','2024','done'],['Grade-A warehousing phase','Q3 2025','current'],['Multimodal rail link','2028','next']],
+  projects:[{id:'p-silz1',name:'AeroLink Warehouses',type:'Grade-A Logistics',loc:'SILZ, Riyadh',price:219000,roi:8.1,units:14,offplan:false,handover:'Ready',img:IMG.port},{id:'p-silz2',name:'Cargo Gate Offices',type:'Business Park',loc:'SILZ, Riyadh',price:264000,roi:6.5,units:6,offplan:true,handover:'Q1 2026',img:IMG.glass}]},
+ {id:'jazan',shortName:'Jazan SEZ',status:'ready',img:IMG.port,filters:['ready','economic'],name:'Jazan Special Economic Zone',region:'Jazan Region',priceFrom:104000,area:'24.6 km²',est:'2023',
+  about:'A gateway zone on global east–west shipping lanes, built around <b>Jazan Port</b> and the energy-intensive industries cluster. Strong incentives for food processing, metals and advanced manufacturing investors.',
+  airport:'King Abdullah bin Abdulaziz (GIZ)',airportDist:'25 km · 30 min',landmarks:['Jazan Port','Farasan Islands','Aramco Refinery'],
+  timeline:[['SEZ launch','2023','done'],['Anchor tenants signed','2024','done'],['Phase 1 plots handover','Q4 2025','current'],['Food cluster opening','2027','next']],
+  projects:[{id:'p-jaz1',name:'Harbourside Industrial Park',type:'Industrial Plots',loc:'Jazan SEZ',price:104000,roi:8.6,units:21,offplan:false,handover:'Ready',img:IMG.port},{id:'p-jaz2',name:'Farasan View Residences',type:'Managed Housing',loc:'Jazan SEZ',price:139000,roi:7.2,units:12,offplan:true,handover:'Q3 2026',img:IMG.coast}]},
+ {id:'rak',shortName:'Ras Al-Khair',status:'ready',img:IMG.gulf,filters:['ready','economic'],name:'Ras Al-Khair SEZ',region:'Eastern Province',priceFrom:163000,area:'20 km²',est:'2023',
+  about:'The Kingdom’s maritime heavyweight — home to <b>King Salman International Maritime Complex</b>, the largest shipyard in the region. Tailored for marine value-chain suppliers and industrial investors.',
+  airport:'King Fahd International (DMM)',airportDist:'80 km · 50 min',landmarks:['Ras Al-Khair Port','King Salman Maritime Yard','Ma’aden Complex'],
+  timeline:[['SEZ launch','2023','done'],['Maritime yard phase 1','2025','current'],['Supplier park opening','2026','next'],['Full operations','2030','next']],
+  projects:[{id:'p-rak1',name:'Maritime Suppliers Park',type:'Industrial Units',loc:'Ras Al-Khair SEZ',price:163000,roi:7.8,units:9,offplan:true,handover:'Q2 2026',img:IMG.glass},{id:'p-rak2',name:'Gulf Gate Residences',type:'Staff Apartments',loc:'Ras Al-Khair SEZ',price:120000,roi:6.9,units:16,offplan:true,handover:'Q4 2026',img:IMG.cityDusk}]},
+ {id:'neom',shortName:'NEOM Oxagon',status:'soon',img:IMG.futur,filters:['soon','redSeaGiga'],name:'NEOM — Oxagon',region:'Tabuk Region',priceFrom:null,launchShort:'Opens Q4, 2026',area:'48 km²',est:'2027',
+  about:'The world’s largest floating industrial complex, part of the <b>NEOM</b> giga-project. Oxagon will host clean industries, autonomous logistics and a next-generation port on the Suez shipping route.',
+  airport:'NEOM Bay Airport (NUM)',airportDist:'40 km · 35 min',landmarks:['The Line','Trojena','Sindalah Island'],
+  timeline:[['Design unveiled','2021','done'],['Port infrastructure works','2025','current'],['Investor registrations','Q4 2026','next'],['First districts open','2028','next']],
+  projects:[{id:'p-neom1',name:'Oxagon Innovation Docks',type:'R&D Campus — EOI',loc:'Oxagon, NEOM',price:null,roi:null,units:null,offplan:true,handover:'2028',img:IMG.futur}]},
+ {id:'redsea',shortName:'Red Sea',status:'soon',img:IMG.beach,filters:['soon','redSeaGiga'],name:'Red Sea Global Zone',region:'Tabuk Region',priceFrom:null,launchShort:'Opens Q2, 2026',area:'28,000 km²',est:'2026',
+  about:'A regenerative luxury destination across a pristine archipelago, powered 100% by renewables. Hospitality-led investment products around <b>Shura Island</b> and the new Red Sea International Airport.',
+  airport:'Red Sea International (RSI)',airportDist:'15 km · 18 min',landmarks:['Shura Island','Ummahat Islands','Desert Rock Resort'],
+  timeline:[['First resorts open','2023','done'],['RSI international operations','2025','done'],['Phase 2 islands','2026','current'],['Investor products launch','Q2 2026','next']],
+  projects:[{id:'p-rs1',name:'Shura Bay Branded Villas',type:'Hospitality — EOI',loc:'Shura Island',price:null,roi:null,units:null,offplan:true,handover:'2027',img:IMG.beach}]},
+ {id:'diriyah',shortName:'Diriyah',status:'soon',img:IMG.heritage,filters:['soon','riyadh','redSeaGiga'],name:'Diriyah Gate District',region:'Riyadh',priceFrom:null,launchShort:'Opens Q1, 2027',area:'14 km²',est:'2027',
+  about:'The birthplace of the Kingdom reimagined as a Najdi-style cultural district around <b>At-Turaif</b>, a UNESCO World Heritage site. Boutique hospitality, museums and premium residential quarters.',
+  airport:'King Khalid International (RUH)',airportDist:'35 km · 30 min',landmarks:['At-Turaif','Bujairi Terrace','Wadi Hanifah'],
+  timeline:[['Bujairi Terrace open','2022','done'],['Infrastructure & squares','2025','current'],['Residential registrations','Q1 2027','next'],['District completion','2030','next']],
+  projects:[{id:'p-dir1',name:'Wadi Hanifah Courtyards',type:'Najdi Residences — EOI',loc:'Diriyah, Riyadh',price:null,roi:null,units:null,offplan:true,handover:'2028',img:IMG.heritage}]}
+];
+const SERVICES=[
+ {n:'Visit KSA',premium:true,d:'End-to-end facilitation of your Saudi Arabia investor visit — from visa and travel logistics to site visits and expert sessions.',icon:'M10.5 20.5 9 15l-5.5-1.5L21 3.5l-4 17-4.5-5.5z'},
+ {n:'Investor Residency',premium:true,d:'Premium Residency and investor visa guidance with document preparation and application tracking.',icon:'M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7z'},
+ {n:'Financing & Mortgages',premium:false,d:'Pre-approved financing plans from partner banks, tailored to non-resident and resident investors.',icon:'M3 10h18M3 10l9-6 9 6M5 10v9h14v-9M9.5 19v-5h5v5'},
+ {n:'Legal & Escrow',premium:false,d:'REGA-compliant contracts, escrow accounts and title transfer handled by vetted partners.',icon:'M12 3v18M8 21h8M5 7l7-4 7 4M5 7l-2 6c0 1.7 1.8 3 4 3s4-1.3 4-3L9 7M15 7l-2 6c0 1.7 1.8 3 4 3s4-1.3 4-3l-2-6'}
+];
+const CHIPS=[['all','All'],['ready','Ready to Invest'],['soon','Coming Soon'],['riyadh','Riyadh'],['jeddah','Jeddah'],['redSeaGiga','Red Sea & Giga'],['economic','Economic Zones']];
+
+/* ---------- HELPERS ---------- */
+const zoneById=id=>ZONES.find(z=>z.id===id);
+const fmtK=n=>n>=1e6?`$ ${(n/1e6).toFixed(1)}M`:`$ ${Math.round(n/1e3)} K`;
+const fmtFull=n=>`$ ${(+n).toLocaleString('en-US')}`;
+const zShort=z=>z.shortName, zRegion=z=>z.region, zName=z=>z.name;
+const ICON_UNLOCK='<path d="M7 10.5V7.2A4.8 4.8 0 0 1 16.4 6"/><rect x="4.3" y="10.5" width="15.4" height="9.7" rx="2.3"/><path d="M12 14v2.4"/>';
+const ICON_CLOCK='<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v5l3.1 1.9"/>';
+function statusSvg(z,cls){const p=z.status==='ready'?ICON_UNLOCK:ICON_CLOCK;const c=z.status==='ready'?'var(--status-ready)':'var(--status-soon)';return `<svg class="${cls||''}" viewBox="0 0 24 24" style="stroke:${c};fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round">${p}</svg>`;}
+const statusPill=z=>`<span class="pill pill--${z.status}">${statusSvg(z,'picon')}${z.status==='ready'?'Ready to Invest':'Coming Soon'}</span>`;
+const pinI='<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10z"/><circle cx="12" cy="10.6" r="2.4"/></svg>';
+const phoneI='<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.27a2 2 0 0 1 2.1-.45c.9.34 1.8.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+const waI='<svg viewBox="0 0 24 24"><path d="M3 21l1.4-4.1A8.5 8.5 0 1 1 7.6 20z"/><path d="M9 9.5c0 4 2.5 6 5.5 6.5l1-1.5-2-1.5-1 .5c-1-.5-1.5-1-2-2l.5-1L9.5 8.5z"/></svg>';
+
+/* ---------- STATE ---------- */
+let FILTER='all', MODE='list', SELECTED=null, STACK=['home'];
+const matchFilter=z=>FILTER==='all'||z.filters.includes(FILTER);
+
+/* ---------- NAV / ROUTER ---------- */
+const NAV=[['home','Home',1],['explore','Explore',1],['projects','Projects',0],['services','Services',0],['more','More',1]];
+function buildNav(){
+  $('#nav-logo').innerHTML=LOGO;$('#foot-logo').innerHTML=LOGO;
+  $('#nav-logo').onclick=()=>go('home');
+  $('#nav-links').innerHTML=NAV.map(([id,l,on])=>on?`<a data-nav="${id}" onclick="go('${id}')">${l}${id==='explore'?'<span class="newtag">New</span>':''}</a>`:`<span class="na">${l}</span>`).join('');
+}
+function go(id){
+  STACK.push(id);
+  $$('.screen').forEach(s=>s.classList.remove('active'));
+  $('#screen-'+id).classList.add('active');
+  $$('#nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===id));
+  $('#view-toggle').style.display=id==='explore'?'inline-flex':'none';
+  window.scrollTo(0,0);
+  if(id==='explore'&&MODE==='map'){ensureMap();requestAnimationFrame(()=>{if(MAP)MAP.resize();});}
+}
+function openZone(id){renderDetail(zoneById(id));$$('.screen').forEach(s=>s.classList.remove('active'));$('#screen-detail').classList.add('active');$$('#nav-links a').forEach(a=>a.classList.remove('active'));$('#view-toggle').style.display='none';window.scrollTo(0,0);}
+function toast(m){$('#toast-txt').textContent=m;$('#toast').classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>$('#toast').classList.remove('show'),2400);}
+function railScroll(id,d){document.getElementById(id).scrollBy({left:d*340,behavior:'smooth'});}
+
+/* ---------- CARDS ---------- */
+function projCardHTML(p,zoneId){
+  const soon=p.price==null;
+  return `<article class="pcard" onclick="openZone('${zoneId}')">
+    <div class="pimg" style="background-image:url('${p.img}')"><div class="badges">
+      <span class="badge ${p.offplan?'plan':'ready'}">${p.offplan?'Off-Plan':'Ready'}</span>
+      ${p.units?`<span class="badge units">${p.units} Units</span>`:`<span class="badge units">EOI</span>`}</div></div>
+    <div class="pbody"><div class="nm">${p.name}</div><div class="ty">${p.type}</div>
+      <div class="loc">${pinI}${p.loc}</div>
+      <div class="price-l">${soon?'Registration':'Starting from'}</div>
+      <div class="price">${soon?`<span class="soon">${p.handover}</span>`:`${fmtK(p.price)} <span class="roi">ROI: <b>~${p.roi}%</b> ↗</span>`}</div>
+    </div>
+    <div class="pfoot"><button class="icon-btn" onclick="event.stopPropagation();toast('Calling advisor…')">${phoneI}</button><button class="icon-btn" onclick="event.stopPropagation();toast('Opening WhatsApp…')">${waI}</button><button class="enquire" onclick="event.stopPropagation();openModal('query','${zoneId}')">Enquire Now</button></div>
+  </article>`;
+}
+function zoneCardHTML(z,wide){
+  const soon=z.status!=='ready';
+  return `<a class="zcard ${wide?'wide':''}" onclick="openZone('${z.id}')">
+    <div class="zimg" style="background-image:url('${z.img}')"></div>
+    <span class="zbadge">${statusSvg(z,'zi')}</span>
+    <div class="zbody"><div class="zregion">${z.region}</div><div class="zname">${z.shortName}</div>
+      <div class="zprice">${soon?`<span class="soon">${z.launchShort}</span>`:`From ${fmtK(z.priceFrom)} · ${z.projects.length} projects`}</div></div>
+  </a>`;
+}
+
+/* ---------- RENDER SCREENS ---------- */
+function renderHome(){
+  const feat=ZONES.flatMap(z=>z.projects.map(p=>({p,z}))).filter(o=>o.p.price!=null).slice(0,6);
+  $('#home-rail').innerHTML=feat.map(o=>projCardHTML(o.p,o.z.id)).join('');
+}
+function renderChips(){$('#chips').innerHTML=CHIPS.map(([k,l])=>{const ic=k==='ready'?statusSvg({status:'ready'},'cicon'):k==='soon'?statusSvg({status:'soon'},'cicon'):'';return `<button class="chip ${FILTER===k?'active':''}" onclick="setFilter('${k}')">${ic}${l}</button>`;}).join('');}
+function renderZones(){const list=ZONES.filter(matchFilter);$('#zones-count').textContent=`${list.length} investment zones · Saudi Arabia`;$('#zgrid').innerHTML=list.map((z,i)=>zoneCardHTML(z,i===0&&list.length!==2)).join('')||`<div class="empty" style="grid-column:1/-1">No zones match this filter.</div>`;}
+function setFilter(f){FILTER=f;renderChips();renderZones();applyZoneFilter();if(SELECTED&&!matchFilter(zoneById(SELECTED)))mapCardClose();}
+function renderProjects(){const all=ZONES.flatMap(z=>z.projects.map(p=>({p,z})));$('#proj-count').textContent=`Showing ${all.length} projects across ${ZONES.length} zones`;$('#proj-grid').innerHTML=all.map(o=>projCardHTML(o.p,o.z.id)).join('');}
+function renderServices(){$('#svc-grid').innerHTML=SERVICES.map(s=>`<div class="svc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="${s.icon}"/></svg></div><div>${s.premium?'<div class="prem">Premium</div>':''}<div class="nm">${s.n}</div></div></div><div class="d">${s.d}</div><div class="lnk" onclick="openModal('query')">${s.premium?'View Packages':'Learn more'} <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>`).join('');}
+function renderInvest(){const p=ZONES[0].projects[0];$('#inv-list').innerHTML=projCardHTML(p,'kaec');}
+function renderMore(){
+  const items=[['Profile Settings','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],['Language · English','M3 5h12M9 3v2m1.5 0c0 5-3 8-7 10M5 9c0 3 3 5 7 6M15 21l4-9 4 9M17.5 17h5'],['Currency · USD','M12 2v20M17 6.5A4 4 0 0 0 13 4H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-3a4 4 0 0 1-4-2.5'],['Area · Riyadh','M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10z'],['Go to bayut.sa','M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'],['Logout','M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9']];
+  $('#more-menu').innerHTML=items.map(([l,d])=>`<a onclick="toast('${l.split(' · ')[0]}')"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${l}<svg class="ch" viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke-width:2;stroke-linecap:round"><path d="m9 6 6 6-6 6"/></svg></a>`).join('');
+}
+function renderDetail(z){
+  const tl=z.timeline,first=tl[0],last=tl[tl.length-1];
+  const done=tl.filter(s=>s[2]==='done').length;const prog=Math.max(14,Math.min(86,Math.round(done/tl.length*100)));
+  const fromVal=z.status==='ready'?fmtK(z.priceFrom):'—';
+  $('#detail-body').innerHTML=`
+  <div class="dwrap">
+    <div class="dh">
+      <div class="dh-img" style="background-image:url('${z.img}')"></div>
+      <div class="dh-top"><button class="circ-btn" onclick="go('explore')"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><span class="dh-count">1 / ${ZONES.length}</span></div>
+      <div class="dh-info">${statusPill(z)}<h1>${z.name}</h1><div class="dh-region">${z.region}</div><div class="dh-sep"></div>
+        <button class="dh-map" onclick="go('explore');setMode('map');setTimeout(()=>blobTap('${z.id}'),450)"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg><span>View on map</span></button>
+      </div>
+    </div>
+    <div class="dstats2">
+      <div class="dstat"><div class="v">${z.area}</div><div class="k">Total area</div></div>
+      <div class="dstat"><div class="v">${z.projects.length}</div><div class="k">Projects</div></div>
+      <div class="dstat"><div class="v">${z.est}</div><div class="k">Est.</div></div>
+      <div class="dstat"><div class="v ${z.status==='ready'?'grn':''}">${fromVal}</div><div class="k">From</div></div>
+    </div>
+    <div class="dsec"><h2>About</h2><p class="about-p">${z.about}</p></div>
+    <div class="dsec"><h2>Timeline</h2><div class="tlh"><div class="tlh-track"><div class="tlh-fill" style="width:${prog}%"></div><span class="tlh-node" style="left:${prog}%"></span><span class="tlh-dot s0"></span><span class="tlh-dot s1"></span></div><div class="tlh-labels"><div class="tlh-l"><div class="t">${first[0]}</div><div class="d">${first[1]}</div></div><div class="tlh-l end"><div class="t">${last[0]}</div><div class="d">${last[1]}</div></div></div></div></div>
+    <div class="dsec"><h2>Projects</h2><div class="empty-state"><div class="es-ic"><svg viewBox="0 0 24 24"><path d="M4 21V6.5l7-3.5 7 3.5V21M3 21h16M8.5 21v-4h5v4M8 9.5h.01M12 9.5h.01M8 13h.01M12 13h.01"/></svg></div><div class="es-t">No projects listed yet — this zone is still in vision stage.</div></div></div>
+    <div class="detail-cta"><button class="cta" onclick="openModal('query','${z.id}')">Enquire Now</button></div>
+  </div>`;
+}
+
+/* ---------- MAP (MapLibre) — same module as mobile ---------- */
+let MAP=null, MAP_READY=false, MARKERS={};
+const Z_COLOR=['match',['get','status'],'ready','#35C17B','soon','#E8A33D','#888888'];
+function ensureMap(){
+  if(MAP||typeof maplibregl==='undefined')return;
+  MAP=new maplibregl.Map({container:'mbmap',style:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',center:[43.6,23.8],zoom:4.4,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
+  MAP.touchZoomRotate.disableRotation();
+  MAP.on('load',()=>{
+    MAP.addSource('zones',{type:'geojson',data:ZONE_FC});
+    MAP.addLayer({id:'zones-glow',type:'line',source:'zones',layout:{'line-join':'round'},paint:{'line-color':Z_COLOR,'line-width':11,'line-blur':9,'line-opacity':['case',['boolean',['feature-state','selected'],false],0.6,0]}});
+    MAP.addLayer({id:'zones-fill',type:'fill',source:'zones',paint:{'fill-color':Z_COLOR,'fill-opacity':['case',['boolean',['feature-state','selected'],false],0.34,0.16]}});
+    MAP.addLayer({id:'zones-line',type:'line',source:'zones',layout:{'line-join':'round'},paint:{'line-color':Z_COLOR,'line-width':['case',['boolean',['feature-state','selected'],false],2.8,1.6]}});
+    MAP.on('click','zones-fill',e=>{if(e.features&&e.features[0])blobTap(e.features[0].properties.id);});
+    MAP.on('mouseenter','zones-fill',()=>{MAP.getCanvas().style.cursor='pointer';});
+    MAP.on('mouseleave','zones-fill',()=>{MAP.getCanvas().style.cursor='';});
+    MAP_READY=true;buildMarkers();applyZoneFilter();fitAll(false);
+  });
+}
+function buildMarkers(){Object.values(MARKERS).forEach(m=>m.remove());MARKERS={};if(!MAP)return;
+  ZONES.forEach(z=>{const d=ZGEO_DEF[z.id];if(!d)return;const el=document.createElement('div');el.className='zmarker '+z.status;el.innerHTML=`<span class="b-lbl">${statusSvg(z,'bi')}${zShort(z)}</span>`;el.addEventListener('click',ev=>{ev.stopPropagation();blobTap(z.id);});MARKERS[z.id]=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(d.c).addTo(MAP);});
+  applyZoneFilter();if(SELECTED)setSelectedState(SELECTED);}
+function fcById(id){return ZONE_FC.features.find(f=>f.properties.id===id);}
+function zoneBounds(id){const b=new maplibregl.LngLatBounds();fcById(id).geometry.coordinates[0].forEach(c=>b.extend(c));return b;}
+function fitAll(anim){if(!MAP)return;const b=new maplibregl.LngLatBounds();ZONE_FC.features.forEach(f=>f.geometry.coordinates[0].forEach(c=>b.extend(c)));MAP.fitBounds(b,{padding:{top:60,bottom:60,left:60,right:60},duration:anim?600:0});}
+function applyZoneFilter(){if(!MAP||!MAP.getLayer||!MAP.getLayer('zones-fill'))return;const ids=ZONES.filter(matchFilter).map(z=>z.id);const f=['in',['get','id'],['literal',ids]];['zones-fill','zones-line','zones-glow'].forEach(l=>{if(MAP.getLayer(l))MAP.setFilter(l,f);});ZONES.forEach(z=>{const mk=MARKERS[z.id];if(mk)mk.getElement().style.display=matchFilter(z)?'':'none';});}
+function setSelectedState(id){if(!MAP||!MAP.getSource||!MAP.getSource('zones'))return;ZONE_FC.features.forEach(f=>{try{MAP.setFeatureState({source:'zones',id:f.id},{selected:f.properties.id===id});}catch(e){}});ZONES.forEach(z=>{const mk=MARKERS[z.id];if(mk)mk.getElement().classList.toggle('sel',z.id===id);});}
+function mapZoom(d){if(MAP)d>0?MAP.zoomIn():MAP.zoomOut();}
+function mapReset(){SELECTED=null;setSelectedState(null);$('#map-card').classList.remove('show');fitAll(true);}
+function blobTap(id){const z=zoneById(id);if(!z)return;SELECTED=id;setSelectedState(id);if(MAP)MAP.fitBounds(zoneBounds(id),{padding:{top:60,bottom:60,left:60,right:60},maxZoom:9.5,duration:650});
+  $('#map-card').innerHTML=`<div class="mc-thumb" style="background-image:url('${z.img}')"></div><div class="mc-body" onclick="openZone('${z.id}')"><div class="mc-top">${statusPill(z)}<button class="mc-close" onclick="event.stopPropagation();mapCardClose()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="mc-name">${zShort(z)}</div><div class="mc-meta">${zRegion(z)} · ${z.projects.length} projects</div><div class="mc-foot"><div class="mc-price">${z.status==='ready'?fmtK(z.priceFrom):`<span class="soon">${z.launchShort}</span>`}</div><button class="mc-view" onclick="event.stopPropagation();openZone('${z.id}')">View zone</button></div></div>`;
+  $('#map-card').classList.add('show');}
+function mapCardClose(){$('#map-card').classList.remove('show');SELECTED=null;setSelectedState(null);}
+function setMode(m){MODE=m;const isMap=m==='map';$('#map-wrap').classList.toggle('show',isMap);$('#zgrid').style.display=isMap?'none':'';updateTogglePill();if(isMap){ensureMap();requestAnimationFrame(()=>{if(MAP)MAP.resize();});}}
+function toggleView(){setMode(MODE==='list'?'map':'list');}
+function updateTogglePill(){const listIco='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';const mapIco='<svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg>';const el=$('#view-toggle');if(el)el.innerHTML=MODE==='list'?`Map ${mapIco}`:`List ${listIco}`;}
+
+/* ---------- MODALS ---------- */
+function openModal(which,zoneId){$('#veil').classList.add('show');$('#modal-'+which).classList.add('show');if(which==='query'){$('#q-zone').innerHTML='<option value="">All zones</option>'+ZONES.map(z=>`<option value="${z.id}" ${zoneId===z.id?'selected':''}>${z.name}</option>`).join('');}if(which==='roi')calcROI();}
+function closeModals(){$('#veil').classList.remove('show');$$('.modal').forEach(m=>m.classList.remove('show'));}
+function submitQuery(){closeModals();$('#q-msg').value='';toast('Query sent — an advisor will reply within 24h');}
+function calcROI(){const p=+$('#roi-price').value,r=+$('#roi-rent').value,y=+$('#roi-years').value;$('#roi-price-v').textContent=fmtFull(p);$('#roi-rent-v').textContent=fmtFull(r);$('#roi-years-v').textContent=y;$('#roi-yield').textContent=((r*12/p)*100).toFixed(1)+'%';$('#roi-annual').textContent=fmtK(r*12).replace('$ ','');$('#roi-future').textContent=fmtK(p*Math.pow(1.06,y)).replace('$ ','');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals();});
+
+/* ---------- ZONE GEO (MapLibre GeoJSON) ---------- */
+function _rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function genRing(lng,lat,rDeg,seed,n){const rnd=_rng(seed),kx=1/Math.cos(lat*Math.PI/180);const harm=[2,3,5].map(k=>[k,rnd()*6.283,0.10+rnd()*0.16]);const ring=[];for(let i=0;i<n;i++){const a=i/n*6.283;let r=rDeg;harm.forEach(([k,ph,am])=>{r*=1+am*Math.sin(k*a+ph);});ring.push([+(lng+r*kx*Math.cos(a)).toFixed(4),+(lat+r*Math.sin(a)).toFixed(4)]);}ring.push(ring[0].slice());return ring;}
+const ZGEO_DEF={kaec:{c:[39.08,22.42],r:0.30},silz:{c:[46.72,24.96],r:0.20},jazan:{c:[42.56,16.90],r:0.24},rak:{c:[49.20,27.52],r:0.22},neom:{c:[35.28,27.92],r:0.40},redsea:{c:[36.98,25.40],r:0.34},diriyah:{c:[46.58,24.73],r:0.15}};
+const ZONE_FC={type:'FeatureCollection',features:ZONES.map((z,i)=>{const d=ZGEO_DEF[z.id]||{c:[45,24],r:0.2};return {type:'Feature',id:i,properties:{id:z.id,status:z.status},geometry:{type:'Polygon',coordinates:[genRing(d.c[0],d.c[1],d.r,((i+1)*2654435761)>>>0,26)]}};})};
+
+/* ---------- INIT ---------- */
+buildNav();renderHome();renderChips();renderZones();renderProjects();renderServices();renderInvest();renderMore();calcROI();updateTogglePill();
+</script>
+</body>
+</html>
