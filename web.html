@@ -71,15 +71,20 @@
   .qa .d{font-size:13.5px;color:var(--g400);margin-top:5px;}
 
   /* ---------- ADVISOR ---------- */
-  .advisor{margin-top:26px;position:relative;overflow:hidden;border-radius:18px;padding:30px 32px;display:flex;align-items:center;gap:24px;background:linear-gradient(105deg,rgba(40,177,109,.16),rgba(0,97,105,.10) 60%,rgba(14,17,22,.2));border:1px solid var(--primary-line);}
-  .advisor .sq{width:46px;height:46px;border-radius:12px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
-  .advisor .sq svg{width:22px;height:22px;stroke:#062012;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
-  .advisor .txt{flex:1;min-width:0;}
-  .advisor .txt .a{font-size:19px;font-weight:700;color:var(--g50);}
-  .advisor .txt .b{font-size:14px;color:var(--g300);margin-top:4px;}
-  .btn-primary{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;color:#062012;background:var(--primary);padding:13px 22px;border-radius:12px;transition:.18s;}
-  .btn-primary:hover{background:#2fc47b;transform:translateY(-1px);}
-  .btn-primary svg{width:18px;height:18px;stroke:#062012;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  /* Value My Property banner (Figma: Frame 2147225620) */
+  .vmp{margin-top:26px;position:relative;overflow:hidden;isolation:isolate;border-radius:18px;padding:36px;background:linear-gradient(90.82deg,rgba(53,193,123,.10) -8%,rgba(40,177,109,.10) 102%),#11211F;border:1px solid var(--primary-line);}
+  .vmp::before{content:"";position:absolute;z-index:0;width:560px;height:560px;left:-240px;top:-280px;border-radius:50%;background:radial-gradient(circle,rgba(40,177,109,.55),rgba(40,177,109,0) 68%);filter:blur(70px);pointer-events:none;}
+  .vmp>*{position:relative;z-index:1;}
+  .vmp-badge{width:60px;height:60px;border-radius:14px;background:#208E57;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(32,142,87,.35);}
+  .vmp-badge svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .vmp-title{margin-top:22px;font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--g50);}
+  .vmp-sub{margin-top:8px;max-width:660px;font-size:16px;font-weight:400;line-height:1.55;color:var(--g400);}
+  .vmp-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
+  .vmp-chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(32,142,87,.30);padding:9px 20px;border-radius:999px;}
+  .vmp-chip svg{width:15px;height:15px;stroke:#7CE3AE;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .vmp-cta{margin-top:34px;width:100%;height:56px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(100.94deg,#28B16D 0%,#006169 100%);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.4);transition:.18s;}
+  .vmp-cta:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 20px 48px rgba(0,0,0,.5);}
+  .vmp-cta svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
   /* ---------- PROPERTY / ZONE CARDS ---------- */
   .rail-wrap{position:relative;margin-top:24px;}
@@ -287,7 +292,7 @@
   }
   @media(max-width:640px){
     .qa-grid,.mi-grid,.stat-row{grid-template-columns:1fr;}
-    .advisor{flex-direction:column;align-items:flex-start;}
+    .vmp{padding:26px 22px;}.vmp-title{font-size:24px;}.vmp-sub{font-size:15px;}.vmp-cta{height:52px;font-size:15px;}
     .h2{font-size:24px;}.d-hero .h-name{font-size:28px;}
     .nav-right .ghost span{display:none;}
   }
@@ -386,10 +391,16 @@
           <div class="qa" onclick="go('projects')"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 11a10 10 0 0 1 8-6c2 0 3 1 3 3a10 10 0 0 1-6 8l-3-1-2-2z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></div><div class="t">Top Picks</div><div class="d">Explore curated property projects</div></div>
           <div class="qa qa--wide" onclick="go('explore')"><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg></div><div class="t">Explore Zones <span class="newtag">New</span></div><div class="d">Discover economic zones across Saudi Arabia</div></div>
         </div>
-        <div class="advisor">
-          <div class="sq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-          <div class="txt"><div class="a">Not sure where to start your investment journey?</div><div class="b">Get personalized guidance based on your goals, budget, and timeline.</div></div>
-          <button class="btn-primary" onclick="openModal('query')"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h3M3 12v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H3"/></svg>Talk to Advisor</button>
+        <div class="vmp">
+          <div class="vmp-badge"><svg viewBox="0 0 24 24"><path d="M4 21.5V5a1.5 1.5 0 0 1 1.5-1.5H13A1.5 1.5 0 0 1 14.5 5v16.5M14.5 9.5H19a1.5 1.5 0 0 1 1.5 1.5v10.5M2.5 21.5h19M7.5 7.5h3M7.5 11.5h3M7.5 15.5h3"/></svg></div>
+          <h3 class="vmp-title">Value My property</h3>
+          <p class="vmp-sub">Instant estimate backed by thousands of daily listings - verified by REGA &amp; EJAR.</p>
+          <div class="vmp-chips">
+            <span class="vmp-chip">Bayut Listing</span>
+            <span class="vmp-chip">Rega</span>
+            <span class="vmp-chip">EJAR</span>
+          </div>
+          <button class="vmp-cta" onclick="toast('Property valuation coming soon')">Value My Property Now</button>
         </div>
       </section>
       <section class="blk">

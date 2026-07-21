@@ -160,16 +160,18 @@ ul{list-style:none;}
 .qa-sub{font-size:12px;font-weight:400;line-height:1.45;color:var(--grey-400);}
 
 /* ============ PROMO CARD ============ */
-.promo-card{position:relative;border-radius:12px;padding:16px;width:100%;overflow:clip;
-  background:var(--grad-promo),#11211F;display:flex;flex-direction:column;gap:16px;justify-content:flex-end;}
-.promo-card::before{content:"";position:absolute;width:180px;height:180px;left:-96px;top:-40px;border-radius:50%;
-  background:var(--primary-8);filter:blur(120px);opacity:.5;pointer-events:none;}
+.promo-card{position:relative;border-radius:14px;padding:16px;width:100%;overflow:clip;
+  background:var(--grad-promo),#11211F;border:1px solid rgba(40,177,109,.32);display:flex;flex-direction:column;justify-content:flex-end;}
+.promo-card::before{content:"";position:absolute;width:320px;height:320px;left:-130px;top:-150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(40,177,109,.55),rgba(40,177,109,0) 68%);filter:blur(50px);pointer-events:none;}
 .promo-tile{position:relative;width:40px;height:40px;border-radius:8px;background:var(--primary-10);
-  display:flex;align-items:center;justify-content:center;}
+  display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
 .promo-tile svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;}
 .promo-card h3{position:relative;font-size:20px;font-weight:700;line-height:1.35;color:var(--grey-50);}
-.promo-card p{position:relative;font-size:14px;font-weight:400;line-height:1.55;color:var(--grey-400);}
-.promo-card .btn-grad{position:relative;width:100%;}
+.promo-card p{position:relative;font-size:14px;font-weight:400;line-height:1.55;color:var(--grey-400);margin-top:4px;}
+.promo-card .btn-grad{position:relative;width:100%;margin-top:16px;}
+.promo-chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.promo-chip{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:#fff;background:rgba(32,142,87,.30);padding:8px 16px;border-radius:40px;}
 
 /* Home fits without scroll — tightened rhythm */
 #screen-home .sec{padding-top:14px;}
@@ -177,7 +179,6 @@ ul{list-style:none;}
 #screen-home .qa-wrap{gap:12px;}
 #screen-home .qa-card{padding:14px;gap:14px;}
 #screen-home .sec:last-child{margin-top:0;}
-#screen-home .promo-card{gap:12px;}
 #screen-home .promo-card h3{font-size:17px;line-height:1.3;}
 #screen-home .promo-card p{font-size:13px;line-height:1.5;}
 
@@ -625,12 +626,17 @@ textarea.f-input{resize:none;height:88px;font-weight:400;}
 
       <div class="sec" style="margin-top:4px">
         <div class="promo-card">
-          <div class="promo-tile"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <div class="promo-tile"><svg viewBox="0 0 24 24"><path d="M4 21.5V5a1.5 1.5 0 0 1 1.5-1.5H13A1.5 1.5 0 0 1 14.5 5v16.5M14.5 9.5H19a1.5 1.5 0 0 1 1.5 1.5v10.5M2.5 21.5h19M7.5 7.5h3M7.5 11.5h3M7.5 15.5h3"/></svg></div>
           <div>
-            <h3 data-i18n="promoT">Not sure where to start your investment journey?</h3>
-            <p data-i18n="promoB">Get personalized guidance based on your goals, budget, and timeline.</p>
+            <h3 data-i18n="promoT">Value My property</h3>
+            <p data-i18n="promoB">Instant estimate backed by thousands of daily listings - verified by REGA &amp; EJAR.</p>
           </div>
-          <button class="btn-grad" onclick="openSheet('query')"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h3M3 12v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H3"/></svg> <span data-i18n="talkAdvisor">Talk to Advisor</span></button>
+          <div class="promo-chips">
+            <span class="promo-chip" data-i18n="chipBayut">Bayut Listing</span>
+            <span class="promo-chip" data-i18n="chipRega">Rega</span>
+            <span class="promo-chip" data-i18n="chipEjar">EJAR</span>
+          </div>
+          <button class="btn-grad" onclick="showToast(t('toastValue'))"><span data-i18n="valueNow">Value My Property Now</span></button>
         </div>
       </div>
 
@@ -1075,7 +1081,7 @@ const I18N={
  en:{getStarted:'Get Started',quickAccess:'Quick Access',new:'New',
   qaRoi:'ROI Calculator',qaCalc:'Calculator',qaRoiSub:'Estimate your investment returns',qaPicks:'Top Picks',qaPicksSub:'Explore curated property projects',
   qaZones:'Explore Zones',qaZonesSub:'Discover economic zones across Saudi Arabia',
-  promoT:'Not sure where to start your investment journey?',promoB:'Get personalized guidance based on your goals, budget, and timeline.',talkAdvisor:'Talk to Advisor',
+  promoT:'Value My property',promoB:'Instant estimate backed by thousands of daily listings - verified by REGA & EJAR.',talkAdvisor:'Talk to Advisor',valueNow:'Value My Property Now',chipBayut:'Bayut Listing',chipRega:'Rega',chipEjar:'EJAR',toastValue:'Property valuation coming soon',
   featured:'Featured',invOpp:'Investment Opportunities',exploreAll:'Explore All Projects',propAwait:'100,000+ Properties Await',propAwaitSub:'Explore a world of opportunities beyond this list',
   bPfTitle:'Keep an eye on your portfolio',bPfSub:'Performance & payments in one place.',bPfCta:'View portfolio',
   bRepTitle:'Read our top market reports',bRepSub:'Curated zone & sector insights.',bRepCta:'Open reports',toastReports:'Reports open in the full app',
@@ -1106,7 +1112,7 @@ const I18N={
  ar:{getStarted:'ابدأ الآن',quickAccess:'وصول سريع',new:'جديد',
   qaRoi:'حاسبة العائد',qaCalc:'الحاسبة',qaRoiSub:'قدّر عوائد استثمارك',qaPicks:'أفضل الاختيارات',qaPicksSub:'استكشف مشاريع عقارية مختارة',
   qaZones:'استكشف المناطق',qaZonesSub:'اكتشف المناطق الاقتصادية في السعودية',
-  promoT:'لست متأكداً من أين تبدأ رحلتك الاستثمارية؟',promoB:'احصل على إرشاد مخصص حسب أهدافك وميزانيتك وجدولك الزمني.',talkAdvisor:'تحدث مع مستشار',
+  promoT:'قيّم عقاري',promoB:'تقدير فوري مدعوم بآلاف الإعلانات اليومية - موثّق من ريجا وإيجار.',talkAdvisor:'تحدث مع مستشار',valueNow:'قيّم عقاري الآن',chipBayut:'إعلانات بيوت',chipRega:'ريجا',chipEjar:'إيجار',toastValue:'التقييم العقاري قريباً',
   featured:'مميز',invOpp:'فرص استثمارية',exploreAll:'استكشف كل المشاريع',propAwait:'أكثر من ١٠٠٬٠٠٠ عقار بانتظارك',propAwaitSub:'استكشف عالماً من الفرص خارج هذه القائمة',
   bPfTitle:'تابع محفظتك عن كثب',bPfSub:'الأداء والدفعات في مكان واحد.',bPfCta:'عرض المحفظة',
   bRepTitle:'اقرأ أبرز تقارير السوق',bRepSub:'رؤى مختارة للمناطق والقطاعات.',bRepCta:'فتح التقارير',toastReports:'تُفتح التقارير في التطبيق الكامل',
