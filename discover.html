@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Bayut Investors Hub — Discover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Lato:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   BAYUT INVESTORS HUB — DISCOVER  (Figma etOSct0HSguwJpNK4bOGMa · node 15011:28902)
+   Light marketing page with a dark market-data band and dark footer.
+   ============================================================ */
+:root{
+  --green:#28B16D; --green-9:#249F62; --green-10:#208E57; --teal:#006169;
+  --grad-cta:linear-gradient(100.94deg,#28B16D 0%,#006169 100%);
+  --grad-cta-btn:linear-gradient(139.5deg,#28B16D 0%,#006169 100%);
+  --ink:#313131; --ink-2:#222222; --g4:#C2C2C2; --g6:#9D9D9D; --g7:#707070; --g9:#4F4F4F;
+  --line:#F0F0F0; --line-2:#F5F5F5; --white:#FFFFFF; --paper:#FAFAFA;
+  --dk-bg:#0E1116; --dk-card:#121923; --dk-card-2:#0f1620;
+  --dk-border:#1E2835; --dk-border-2:#2A3747;
+  --grey-50:#F9FAFB; --grey-100:#F3F4F6; --grey-300:#D1D5DB; --grey-400:#9CA3AF; --grey-500:#6B7280;
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-lato:'Lato',var(--font);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);font-size:14px;line-height:1.45;color:var(--ink);
+  background:radial-gradient(1100px 700px at 50% -8%,#0d1b24 0%,#05070a 62%);
+  -webkit-font-smoothing:antialiased;}
+img,svg{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;text-align:inherit;}
+ul{list-style:none;}
+::-webkit-scrollbar{display:none;}
+*{scrollbar-width:none;}
+
+/* ============ PHONE FRAME ============ */
+.stage{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 0;}
+.phone{position:relative;width:430px;max-width:100vw;height:min(932px,96dvh);
+  background:var(--white);overflow:clip;border-radius:44px;border:1px solid #18222d;
+  box-shadow:0 40px 120px rgba(0,0,0,.72),inset 0 0 0 2px #000;display:flex;flex-direction:column;}
+@media (max-width:480px){.stage{padding:0;}.phone{width:100vw;height:100dvh;border-radius:0;border:none;box-shadow:none;}}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--white);}
+.scroll>*{flex-shrink:0;}
+
+.homefab{position:fixed;left:16px;top:16px;z-index:100;display:inline-flex;align-items:center;gap:7px;
+  height:36px;padding:0 14px;border-radius:40px;background:rgba(10,14,20,.6);backdrop-filter:blur(8px);
+  color:#fff;font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.14);}
+.homefab svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;}
+@media (max-width:480px){.homefab{left:10px;top:10px;}}
+
+/* ============ SHARED SECTION PIECES ============ */
+.sec{padding:28px 16px;}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;}
+.h2{font-size:24px;font-weight:600;line-height:1.45;color:var(--ink);}
+.lead{font-size:14px;font-weight:400;line-height:1.55;color:var(--g6);}
+.center{text-align:center;align-items:center;}
+.link-more{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-size:14px;font-weight:600;}
+.link-more svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;}
+
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;
+  margin:0 -16px;padding-left:16px;padding-right:16px;}
+.rail>*{scroll-snap-align:start;flex:0 0 auto;}
+.cnav{display:flex;gap:16px;justify-content:flex-end;margin-top:20px;}
+.cbtn{width:32px;height:32px;border-radius:40px;background:var(--line-2);display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s;}
+.cbtn:active{transform:scale(.9);}
+.cbtn.disabled{background:var(--line);opacity:.3;pointer-events:none;}
+.cbtn svg{width:20px;height:20px;stroke:var(--g7);fill:none;stroke-width:1.8;}
+.cbtn.prev svg{transform:scaleX(-1);}
+
+.btn-green{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:8px;
+  background:var(--green);color:#fff;font-size:14px;font-weight:500;line-height:1.35;transition:transform .15s;width:100%;}
+.btn-green:active{transform:scale(.98);}
+.btn-glass{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:8px;
+  background:rgba(255,255,255,.06);border:1px solid var(--dk-border-2);color:var(--grey-100);font-size:14px;font-weight:500;transition:transform .15s;}
+.btn-green svg,.btn-glass svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.9;}
+
+/* ============ 1 · HERO ============ */
+.hero{position:relative;width:100%;}
+.hero img{width:100%;height:auto;display:block;}
+
+/* ============ WHY INVEST ============ */
+.why{padding:44px 16px;text-align:center;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;max-width:398px;margin:28px auto 0;}
+.stat{display:flex;flex-direction:column;gap:8px;align-items:center;}
+.stat b{font-size:32px;font-weight:700;color:var(--green-10);line-height:1;}
+.stat span{font-size:12px;font-weight:500;color:var(--g7);line-height:1.45;}
+
+/* ============ TOP ZONES ============ */
+.zstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+.zstat{border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px;}
+.zstat b{font-size:26px;font-weight:700;color:var(--green-10);line-height:1;}
+.zstat span{font-size:12px;color:var(--g7);}
+.ztable-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;}
+table.ztable{border-collapse:collapse;width:max-content;min-width:100%;font-size:13px;}
+.ztable th,.ztable td{padding:16px 14px;text-align:right;white-space:nowrap;}
+.ztable th{font-weight:500;color:var(--g6);font-size:12px;border-bottom:1px solid var(--line);}
+.ztable td{color:var(--g7);border-bottom:1px solid var(--line);}
+.ztable tr:last-child td{border-bottom:none;}
+.ztable .zsticky{position:sticky;left:0;text-align:left;background:var(--white);z-index:1;min-width:140px;}
+.ztable th.zsticky{color:var(--g6);}
+.ztable td.zsticky b{display:block;font-size:15px;font-weight:600;color:var(--ink);}
+.ztable td.zsticky span{font-size:12px;color:var(--g6);}
+.ztable .roi-c{color:var(--green-10);font-weight:600;font-size:15px;}
+.zone-map{margin-top:20px;height:280px;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(135deg,#f7faf8,#eef4f1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--g6);
+  background-image:radial-gradient(rgba(40,177,109,.06) 1px,transparent 1px);background-size:18px 18px;}
+.zone-map svg{width:34px;height:34px;stroke:var(--green);fill:none;stroke-width:1.5;}
+.zone-map span{font-size:13px;font-weight:500;}
+
+/* ============ OPEN FOR ALL INVESTORS ============ */
+.oi-list{display:flex;flex-direction:column;gap:12px;}
+.oi-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px;}
+.oi-row .ic{width:40px;height:40px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.oi-row .ic svg{width:20px;height:20px;stroke:var(--g7);fill:none;stroke-width:1.6;}
+.oi-row .tx b{display:block;font-size:15px;font-weight:600;color:var(--ink);}
+.oi-row .tx span{font-size:12.5px;color:var(--g6);line-height:1.5;}
+.book-call{margin-top:12px;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:clip;
+  background:linear-gradient(120deg,#0f3d2c 0%,#123a44 100%);}
+.book-call::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-70px;top:-70px;
+  background:radial-gradient(circle,rgba(40,177,109,.4),transparent 68%);filter:blur(30px);}
+.book-call>*{position:relative;}
+.book-call .ic{width:40px;height:40px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;}
+.book-call .ic svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;}
+.book-call h4{font-size:18px;font-weight:600;color:#fff;}
+.book-call p{font-size:13px;color:var(--grey-300);line-height:1.5;}
+.book-call .btn-green{align-self:flex-start;width:auto;padding:0 18px;margin-top:2px;}
+
+/* ============ 3 · DARK MARKET-DATA BAND ============ */
+.band{background:var(--dk-bg);color:var(--grey-100);}
+.band .h2{color:var(--grey-100);}
+.band .lead{color:var(--g7);}
+
+/* ALREADY INVESTED / VALUATION */
+.valu{padding:36px 16px;}
+.valu .mock{max-width:287px;margin:0 auto;}
+.valu-card{margin-top:-56px;position:relative;border-radius:16px;padding:20px;overflow:clip;
+  background:radial-gradient(120% 120% at 90% 10%,#1f6e4f 0%,#0f3d2c 55%,#0c2c20 100%);border:1px solid rgba(53,193,123,.28);
+  display:flex;flex-direction:column;gap:14px;}
+.valu-card .ic{width:44px;height:44px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center;}
+.valu-card .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;}
+.valu-card h3{font-size:26px;font-weight:700;color:#fff;line-height:1.15;}
+.valu-card p{font-size:14px;color:var(--grey-300);line-height:1.55;}
+
+/* featured project cards */
+.proj{width:360px;background:var(--dk-card);border:1px solid var(--dk-border);border-radius:16px;overflow:clip;display:flex;flex-direction:column;}
+.proj .ph{position:relative;height:192px;}
+.proj .ph img{width:100%;height:100%;object-fit:cover;}
+.proj .ph .pills{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;}
+.tagd{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:40px;font-size:12px;font-weight:600;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.14);}
+.tagd.green{background:var(--green-10);border:none;}
+.proj .ph .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:5px;justify-content:center;}
+.proj .ph .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45);}
+.proj .ph .dots i.on{width:14px;border-radius:3px;background:#fff;}
+.proj .body{padding:16px;display:flex;flex-direction:column;gap:14px;}
+.proj h3{font-size:20px;font-weight:700;color:var(--grey-50);}
+.proj .type{font-size:14px;color:var(--grey-400);margin-top:4px;}
+.proj .loc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--grey-400);}
+.proj .loc svg{width:13px;height:13px;stroke:var(--grey-400);fill:none;stroke-width:1.7;}
+.proj .price-lbl{font-size:12px;color:var(--grey-500);}
+.proj .price{display:flex;align-items:center;gap:10px;margin-top:4px;}
+.proj .price .p{font-size:18px;font-weight:700;color:#fff;}
+.proj .price .div{width:1px;height:16px;background:var(--dk-border-2);}
+.proj .price .roi{display:flex;align-items:center;gap:5px;font-size:14px;color:var(--grey-300);}
+.proj .price .roi b{color:var(--green);font-weight:600;}
+.proj .price .roi svg{width:14px;height:14px;color:var(--green);}
+.proj .enq{height:40px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--dk-border-2);color:#fff;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;}
+.proj.cta{position:relative;justify-content:flex-end;background:#0b1a16;}
+.proj.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;}
+.proj.cta .body{position:relative;height:100%;justify-content:flex-end;background:linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.85));}
+.proj.cta .ic{width:28px;height:28px;color:var(--green);}
+.proj.cta p{font-size:13px;color:var(--grey-300);}
+.cnav.dark .cbtn{background:#f5f5f5;}
+.cnav.dark .cbtn.disabled{background:#f0f0f0;}
+.cnav.dark .cbtn.next{background:var(--dk-card);border:1px solid var(--dk-border-2);}
+.cnav.dark .cbtn.next svg{stroke:#fff;}
+
+/* ROI calculator */
+.roi-res{border-radius:16px;padding:16px;color:#fff;position:relative;overflow:clip;
+  background:radial-gradient(120% 120% at 100% 0,#1f6e4f 0%,#0f3d2c 55%,#0c2c20 100%);
+  border:1px solid rgba(53,193,123,.25);display:flex;flex-direction:column;gap:16px;}
+.roi-res::after{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.03) 22px 23px);}
+.roi-res>*{position:relative;}
+.roi-top .lbl{font-size:14px;color:rgba(255,255,255,.7);}
+.roi-top .big{display:flex;align-items:center;gap:10px;margin-top:4px;}
+.roi-top .big b{font-size:34px;font-weight:700;letter-spacing:-.5px;}
+.pctpill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);color:#fff;}
+.roi-sub{display:flex;gap:12px;}
+.roi-sub .c{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px;}
+.roi-sub .c .l{font-size:13px;color:rgba(255,255,255,.75);}
+.roi-sub .c .v{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:16px;font-weight:700;}
+.roi-sub .c .v .amt{white-space:nowrap;}
+.roi-note{font-size:13px;font-style:italic;color:var(--grey-500);}
+.roi-note b{color:var(--grey-400);font-weight:600;}
+.dds{display:flex;gap:12px;}
+.dd{flex:1;height:44px;border-radius:8px;background:var(--dk-card);border:1px solid var(--dk-border-2);
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:14px;color:var(--grey-100);}
+.dd svg{width:16px;height:16px;stroke:var(--grey-400);fill:none;stroke-width:1.8;}
+.field{margin-top:8px;}
+.field .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.field .top .k{font-size:15px;color:var(--grey-100);}
+.field .top .v{height:36px;padding:0 14px;border-radius:8px;background:var(--dk-card);border:1px solid var(--dk-border-2);display:flex;align-items:center;font-size:14px;font-weight:600;color:#fff;}
+input[type=range].rng{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
+  background:linear-gradient(90deg,var(--green) 0 var(--fill,45%),var(--dk-border-2) var(--fill,45%) 100%);}
+input[type=range].rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--green);box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer;}
+.ticks{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--grey-500);}
+
+/* price chart card */
+.chart-card{width:360px;background:var(--dk-card);border:1px solid var(--dk-border);border-radius:16px;padding:16px;}
+.chart-card .ct{display:flex;align-items:baseline;gap:8px;}
+.chart-card .ct b{font-size:16px;font-weight:600;color:#fff;}
+.chart-card .ct span{font-size:11px;color:var(--grey-500);}
+.chart-wrap{position:relative;margin-top:16px;}
+.chart-wrap svg{width:100%;height:auto;display:block;}
+
+/* global comparison */
+.gc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.cur-dark{display:inline-flex;gap:2px;padding:4px;background:var(--dk-card);border:1px solid var(--dk-border-2);border-radius:60px;flex:0 0 auto;}
+.cur-dark button{height:32px;padding:0 12px;border-radius:60px;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--grey-400);}
+.cur-dark button.on{background:#fff;color:#0E1116;}
+.cur-dark button .sym{font-weight:700;}
+.gc-tabs{display:flex;gap:8px;overflow-x:auto;background:var(--dk-card);border:1px solid var(--dk-border);border-radius:40px;padding:4px;align-items:center;}
+.gc-tabs button{flex:0 0 auto;padding:8px 16px;border-radius:40px;font-size:14px;font-weight:500;color:var(--grey-400);white-space:nowrap;}
+.gc-tabs button.on{background:#fff;color:#0E1116;font-weight:600;}
+.gc-tabs .arr{margin-left:auto;flex:0 0 auto;padding-right:6px;}
+.gc-tabs .arr svg{width:18px;height:18px;stroke:var(--grey-400);fill:none;stroke-width:2;}
+.gc-list{margin-top:8px;}
+.gc-row{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--dk-border);}
+.gc-row .c{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--grey-100);}
+.gc-row .flag{font-size:22px;line-height:1;}
+.gc-row .num{font-size:30px;font-weight:700;color:#fff;letter-spacing:-.5px;}
+
+/* research reports */
+.report{width:360px;display:flex;flex-direction:column;background:var(--dk-card);border:1px solid var(--dk-border);border-radius:16px;padding:16px;gap:16px;}
+.report .cover{position:relative;height:200px;border-radius:12px;overflow:clip;padding:16px;color:#fff;display:flex;flex-direction:column;gap:6px;
+  background:radial-gradient(120% 120% at 20% 20%,#2c9c63 0%,#116b41 55%,#0c4a2d 100%);}
+.report .cover.teal{background:radial-gradient(120% 120% at 20% 20%,#1f8b8f 0%,#0d5a63 60%,#0a3b45 100%);}
+.report .cover.dark{background:radial-gradient(120% 120% at 20% 20%,#2b6a4d 0%,#123a2a 60%,#0c2c20 100%);}
+.report .cover .num{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);background:rgba(255,255,255,.12);padding:3px 8px;border-radius:6px;}
+.report .cover .cat{font-size:14px;font-weight:500;color:rgba(255,255,255,.85);}
+.report .cover .tt{font-size:24px;font-weight:700;line-height:1.15;}
+.report .cover .rp{font-size:13px;color:rgba(255,255,255,.7);margin-top:2px;}
+.report .cover .arrow{position:absolute;right:-8px;bottom:-6px;width:150px;height:120px;opacity:.9;}
+.report .rl{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--grey-400);text-transform:uppercase;}
+.report h3{font-size:18px;font-weight:600;color:#fff;line-height:1.35;}
+.report p{font-size:13px;color:var(--grey-400);line-height:1.5;}
+.report .date{font-size:12px;color:var(--grey-500);}
+.report .date b{color:var(--grey-300);font-weight:600;}
+.report .vr{height:40px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--dk-border-2);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;}
+
+/* our services */
+.svc{width:398px;position:relative;overflow:clip;border-radius:16px;padding:20px;min-height:280px;display:flex;flex-direction:column;gap:16px;justify-content:flex-end;
+  background:linear-gradient(135deg,#0c3f2d 0%,#0e1b26 62%);border:1px solid var(--dk-border);}
+.svc .glow{position:absolute;width:251px;height:251px;border-radius:50%;top:-90px;right:-70px;
+  background:radial-gradient(circle,rgba(40,177,109,.45),transparent 68%);filter:blur(30px);pointer-events:none;}
+.svc .ic{position:relative;width:44px;height:44px;border-radius:12px;background:var(--green-10);display:flex;align-items:center;justify-content:center;}
+.svc .ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;}
+.svc .tx{position:relative;display:flex;flex-direction:column;gap:8px;max-width:250px;}
+.svc h3{font-size:20px;font-weight:700;color:#fff;}
+.svc p{font-size:13px;color:var(--grey-400);line-height:1.5;}
+.svc .btn-green{position:relative;width:auto;align-self:flex-start;padding:0 20px;}
+.svc .art{position:absolute;right:12px;bottom:74px;width:172px;pointer-events:none;opacity:.95;
+  -webkit-mask-image:radial-gradient(circle at 60% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(circle at 60% 50%,#000 60%,transparent 100%);}
+.dots-pg{display:flex;gap:6px;justify-content:center;margin-top:20px;}
+.dots-pg i{width:8px;height:8px;border-radius:50%;background:var(--dk-border-2);}
+.dots-pg i.on{width:20px;border-radius:4px;background:var(--green);}
+
+/* ============ 4 · LIGHT: PROCESS / RETURNS / NEWS / FAQ ============ */
+.proc{width:221px;height:271px;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.proc .k{font-family:var(--font-lato);font-style:italic;font-weight:700;color:var(--green);font-size:14px;}
+.proc h3{font-size:18px;font-weight:600;color:var(--ink-2);line-height:1.45;margin-top:40px;}
+.proc p{font-size:14px;color:var(--g7);line-height:1.55;margin-top:20px;}
+
+.ri-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.ri{border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:20px;align-items:center;background:linear-gradient(to bottom,#fdfdfd 46%,#f2f8f5 145%);box-shadow:0 0 2px rgba(0,0,0,.2);}
+.ri .illu{height:80px;display:flex;align-items:center;justify-content:center;}
+.ri .illu img{height:80px;width:auto;object-fit:contain;}
+.ri .tx{width:100%;display:flex;flex-direction:column;gap:10px;}
+.ri h3{font-size:16px;font-weight:700;color:var(--ink-2);line-height:1.35;}
+.ri p{font-size:14px;color:var(--g7);line-height:1.5;}
+
+.news{position:relative;width:300px;height:420px;border-radius:16px;overflow:clip;display:flex;align-items:flex-end;}
+.news img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.news .ov{position:relative;width:100%;padding:16px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(to bottom,transparent 37%,rgba(0,0,0,.85) 78%);}
+.news .meta{display:flex;align-items:center;gap:6px;color:var(--grey-100);font-size:12px;font-weight:600;text-transform:uppercase;}
+.news .meta svg{width:12px;height:12px;stroke:var(--grey-100);fill:none;stroke-width:1.8;}
+.news h3{font-size:18px;font-weight:600;color:var(--grey-100);line-height:1.4;}
+.news .rm{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--grey-100);}
+.news .rm svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;}
+
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:24px 0;text-align:left;}
+.faq-q span{flex:1;font-size:14px;font-weight:500;color:var(--ink);line-height:1.45;}
+.faq-q .chev{width:20px;height:20px;flex:0 0 auto;stroke:var(--g7);fill:none;stroke-width:2;transition:transform .25s;}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{padding:0 0 24px;font-size:13.5px;color:var(--g7);line-height:1.6;}
+
+/* ============ 5 · APP DOWNLOAD & 6 · FOOTER ============ */
+.appdl{padding:8px 0 0;}
+.appdl img{width:100%;height:auto;}
+.foot{background:var(--dk-bg);}
+.foot img{width:100%;height:auto;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <a class="homefab" href="index.html" aria-label="Back to prototype chooser">
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Prototype
+    </a>
+    <div class="scroll" id="scroll">
+
+      <!-- ============ 1 · HERO ============ -->
+      <section class="hero">
+        <img src="assets/discover/hero-skyline.png" alt="900+ free zones are open now — Saudi Arabia is now open to the world" />
+      </section>
+
+      <!-- ============ WHY INVEST ============ -->
+      <section class="why">
+        <h2 class="h2">Why Invest in Saudi?</h2>
+        <div class="stat-grid">
+          <div class="stat"><b>~28%</b><span>Riyadh 5 Year Growth</span></div>
+          <div class="stat"><b>~19%</b><span>Jeddah 5 Year Growth</span></div>
+          <div class="stat"><b>~8%</b><span>Annual Residential Yields</span></div>
+          <div class="stat"><b>~9%</b><span>Annual Commercial Yields</span></div>
+        </div>
+      </section>
+
+      <!-- ============ TOP ZONES ============ -->
+      <section class="sec">
+        <div class="sec-head"><h2 class="h2">Top Zones for Real Estate Investment</h2></div>
+        <div class="zstats">
+          <div class="zstat"><b>900+</b><span>Total Zones Opened</span></div>
+          <div class="zstat"><b>8</b><span>N.o of Cities</span></div>
+          <div class="zstat"><b>10K+</b><span>Properties Available</span></div>
+          <div class="zstat"><b>$3.5 B</b><span>Worth of Inventory</span></div>
+        </div>
+        <div class="ztable-wrap">
+          <table class="ztable">
+            <thead><tr>
+              <th class="zsticky">Zone</th><th>ROI</th><th>Capital Gain</th><th>Rental Yield</th><th>Avg Yearly Rent</th><th>Min Investment</th>
+            </tr></thead>
+            <tbody>
+              <tr><td class="zsticky"><b>NEOM</b><span>26 Projects</span></td><td class="roi-c">~5.3%</td><td>~5.1%</td><td>~7.7%</td><td>$3000</td><td>$1000</td></tr>
+              <tr><td class="zsticky"><b>Red Sea</b><span>31 Projects</span></td><td class="roi-c">~5.3%</td><td>~5.1%</td><td>~7.7%</td><td>$3000</td><td>$1000</td></tr>
+              <tr><td class="zsticky"><b>Qiddiya</b><span>Coming Soon</span></td><td class="roi-c">~5.3%</td><td>~5.1%</td><td>~7.7%</td><td>$3000</td><td>$1000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="zone-map">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Interactive zone map</span>
+        </div>
+        <div style="text-align:center;padding-top:20px;">
+          <a class="link-more" href="#">View All Zones <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </section>
+
+      <!-- ============ OPEN FOR ALL INVESTORS ============ -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2 class="h2">Open for all Investors</h2>
+          <p class="lead">Anybody can invest in <b style="color:var(--green);font-weight:600;">Saudi</b> from anywhere in the world.</p>
+        </div>
+        <div class="oi-list">
+          <div class="oi-row">
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></span>
+            <div class="tx"><b>Investing from outside Saudi</b><span>Apply remotely. No visit required to get started.</span></div>
+          </div>
+          <div class="oi-row">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M13 10h5M13 14h5M5 16c.6-1.6 5.4-1.6 6 0"/></svg></span>
+            <div class="tx"><b>International resident in Saudi</b><span>Your Iqama. That's your entry point – we handle the rest.</span></div>
+          </div>
+          <div class="oi-row">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M15 9h.01M15 13h.01"/></svg></span>
+            <div class="tx"><b>Investing through a company</b><span>Your company can own property directly.</span></div>
+          </div>
+        </div>
+        <div class="book-call">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <h4>Not sure which route is yours?</h4>
+          <p>Book free 15 min call. We figure it out for you.</p>
+          <button class="btn-green">Book a Free Call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </section>
+
+      <!-- ============ 3 · DARK MARKET-DATA BAND ============ -->
+      <div class="band">
+
+        <!-- ALREADY INVESTED / PROPERTY VALUATION -->
+        <section class="valu">
+          <img class="mock" src="assets/discover/valuation-mockup.png" alt="Your Property Valuation — Residential Apartment, estimated value $56,000" />
+          <div class="valu-card">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M5 9v11h14V9"/></svg></span>
+            <h3>Already Invested in Saudi?</h3>
+            <p>Find out what your property is worth right now. Enter your details and get an instant valuation.</p>
+            <button class="btn-green">Evaluate My Property <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </section>
+
+        <!-- FEATURED PROJECTS -->
+        <section class="sec">
+          <div class="sec-head"><h2 class="h2">Invest in High-Growth Projects</h2></div>
+          <div class="rail" data-rail>
+            <div class="proj">
+              <div class="ph"><img src="assets/discover/zone-major-cities.png" alt="">
+                <div class="pills"><span class="tagd">Off-Plan</span><span class="tagd green">18 Units</span></div>
+                <div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+              <div class="body">
+                <div><h3>Aknan 23</h3><div class="type">Apartments</div></div>
+                <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Al-Mahdiyah, Riyadh</div>
+                <div><div class="price-lbl">Starting from</div>
+                  <div class="price"><span class="p">$ 70,000</span><span class="div"></span>
+                    <span class="roi">ROI: <b>~6.3%</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span></div></div>
+                <button class="enq">Enquire Now</button>
+              </div>
+            </div>
+            <div class="proj">
+              <div class="ph"><img src="assets/discover/zone-giga-mega.png" alt="">
+                <div class="pills"><span class="tagd">Off-Plan</span><span class="tagd green">24 Units</span></div>
+                <div class="dots"><i class="on"></i><i></i><i></i></div></div>
+              <div class="body">
+                <div><h3>Trump Tower</h3><div class="type">Apartments</div></div>
+                <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sheikh Zayed Road, Dubai</div>
+                <div><div class="price-lbl">Starting from</div>
+                  <div class="price"><span class="p">$ 70,000</span><span class="div"></span>
+                    <span class="roi">ROI: <b>~5.6%</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span></div></div>
+                <button class="enq">Enquire Now</button>
+              </div>
+            </div>
+            <div class="proj">
+              <div class="ph"><img src="assets/discover/zone-holy-cities.png" alt="">
+                <div class="pills"><span class="tagd">Off-Plan</span><span class="tagd green">12 Units</span></div>
+                <div class="dots"><i class="on"></i><i></i><i></i></div></div>
+              <div class="body">
+                <div><h3>Aknan 25</h3><div class="type">Apartments</div></div>
+                <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Al-Mahdiyah, Riyadh</div>
+                <div><div class="price-lbl">Starting from</div>
+                  <div class="price"><span class="p">$ 70,000</span><span class="div"></span>
+                    <span class="roi">ROI: <b>~6.3%</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span></div></div>
+                <button class="enq">Enquire Now</button>
+              </div>
+            </div>
+            <div class="proj cta"><img src="assets/discover/zone-special-economic.png" alt="">
+              <div class="body">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>
+                <h3>100,000+ Properties Await</h3>
+                <p>Explore a world of opportunities beyond this list</p>
+                <button class="btn-green" style="margin-top:4px;">Explore All Projects</button>
+              </div>
+            </div>
+          </div>
+          <div class="cnav dark"><button class="cbtn prev disabled" data-prev><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="cbtn next" data-next><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        </section>
+
+        <!-- ROI ANALYSIS -->
+        <section class="sec">
+          <div class="sec-head"><h2 class="h2">ROI Analysis, The Numbers That Matter</h2></div>
+          <div class="roi-res">
+            <div class="roi-top"><div class="lbl">ROI</div>
+              <div class="big"><b>~ $ 606 K</b><span class="pctpill">83.5%</span></div></div>
+            <div class="roi-sub">
+              <div class="c"><div class="l">Capital Gain</div><div class="v"><span class="amt">~ $ 432 K</span><span class="pctpill">83.5%</span></div></div>
+              <div class="c"><div class="l">Rental Return</div><div class="v"><span class="amt">~ $ 364 K</span><span class="pctpill">29.4%</span></div></div>
+            </div>
+          </div>
+          <p class="roi-note" style="margin:16px 0;"><b>Note:</b> Figures are indicative, based on aggregated trend analysis across the market.</p>
+          <div class="dds">
+            <div class="dd">All Cities <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="dd">All Districts <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+          </div>
+          <div class="field" style="margin-top:28px;">
+            <div class="top"><div class="k">Investment Amount</div><div class="v">$ 2,500,000</div></div>
+            <input type="range" class="rng" min="0" max="4" value="2" style="--fill:50%;" oninput="this.style.setProperty('--fill',(this.value/4*100)+'%')">
+            <div class="ticks"><span>500K</span><span>1,500K</span><span>2,500K</span><span>3,500K</span><span>4,500K +</span></div>
+          </div>
+          <div class="field" style="margin-top:28px;">
+            <div class="top"><div class="k">Investment Duration</div><div class="v">2 Years</div></div>
+            <input type="range" class="rng" min="1" max="5" value="2" style="--fill:25%;" oninput="this.style.setProperty('--fill',((this.value-1)/4*100)+'%')">
+            <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          </div>
+        </section>
+
+        <!-- MARKET TRENDS CHART -->
+        <section class="sec">
+          <div class="sec-head"><h2 class="h2">Saudi Real Estate Market Trends</h2></div>
+          <div class="rail" data-rail>
+            <div class="chart-card">
+              <div class="ct"><b>Property Price</b><span>( SAR / m² )</span></div>
+              <div class="chart-wrap">
+                <svg viewBox="0 0 328 214" preserveAspectRatio="none" style="height:200px">
+                  <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#28B16D" stop-opacity=".35"/><stop offset="1" stop-color="#28B16D" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#2A3747" stroke-width="1" stroke-dasharray="3 4">
+                    <line x1="26" y1="14" x2="328" y2="14"/><line x1="26" y1="57" x2="328" y2="57"/>
+                    <line x1="26" y1="100" x2="328" y2="100"/><line x1="26" y1="143" x2="328" y2="143"/><line x1="26" y1="186" x2="328" y2="186"/></g>
+                  <g fill="#6B7280" font-size="11" font-family="Plus Jakarta Sans">
+                    <text x="0" y="18">8K</text><text x="0" y="61">6K</text><text x="0" y="104">4K</text><text x="0" y="147">2K</text><text x="8" y="190">0</text></g>
+                  <path d="M50 150 L120 143 L190 132 L260 118 L318 112 L318 186 L50 186 Z" fill="url(#ar)"/>
+                  <path d="M50 150 L120 143 L190 132 L260 118 L318 112" fill="none" stroke="#35C17B" stroke-width="2" stroke-linecap="round"/>
+                  <g fill="#0E1116" stroke="#35C17B" stroke-width="2">
+                    <circle cx="50" cy="150" r="3.2"/><circle cx="120" cy="143" r="3.2"/><circle cx="190" cy="132" r="3.2"/><circle cx="260" cy="118" r="3.2"/><circle cx="318" cy="112" r="3.2"/></g>
+                </svg>
+                <div style="display:flex;justify-content:space-between;color:var(--grey-500);font-size:12px;padding:8px 0 0 30px;">
+                  <span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="ct"><b>Rental Yield</b><span>( % )</span></div>
+              <div class="chart-wrap">
+                <svg viewBox="0 0 328 214" preserveAspectRatio="none" style="height:200px">
+                  <g stroke="#2A3747" stroke-width="1" stroke-dasharray="3 4">
+                    <line x1="26" y1="14" x2="328" y2="14"/><line x1="26" y1="57" x2="328" y2="57"/>
+                    <line x1="26" y1="100" x2="328" y2="100"/><line x1="26" y1="143" x2="328" y2="143"/><line x1="26" y1="186" x2="328" y2="186"/></g>
+                  <g fill="#6B7280" font-size="11" font-family="Plus Jakarta Sans">
+                    <text x="4" y="18">10</text><text x="8" y="61">8</text><text x="8" y="104">6</text><text x="8" y="147">4</text><text x="8" y="190">0</text></g>
+                  <path d="M50 140 L120 128 L190 130 L260 108 L318 96 L318 186 L50 186 Z" fill="url(#ar)"/>
+                  <path d="M50 140 L120 128 L190 130 L260 108 L318 96" fill="none" stroke="#35C17B" stroke-width="2" stroke-linecap="round"/>
+                  <g fill="#0E1116" stroke="#35C17B" stroke-width="2">
+                    <circle cx="50" cy="140" r="3.2"/><circle cx="120" cy="128" r="3.2"/><circle cx="190" cy="130" r="3.2"/><circle cx="260" cy="108" r="3.2"/><circle cx="318" cy="96" r="3.2"/></g>
+                </svg>
+                <div style="display:flex;justify-content:space-between;color:var(--grey-500);font-size:12px;padding:8px 0 0 30px;">
+                  <span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="cnav dark"><button class="cbtn prev disabled" data-prev><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="cbtn next" data-next><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        </section>
+
+        <!-- GLOBAL COMPARISON -->
+        <section class="sec">
+          <div class="gc-head">
+            <h2 class="h2" style="max-width:180px;">Global Market Comparison</h2>
+            <div class="cur-dark" data-cur>
+              <button class="on"><span class="sym">$</span> Dollar</button>
+              <button><span class="sym">﷼</span> Riyal</button>
+            </div>
+          </div>
+          <div class="gc-tabs" data-tabs>
+            <button class="on">Capital Growth</button>
+            <button>Rental Yield</button>
+            <button>Entry Barrier</button>
+            <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="gc-list">
+            <div class="gc-row"><div class="c"><span class="flag">🇸🇦</span>Saudi Arabia</div><div class="num">12%</div></div>
+            <div class="gc-row"><div class="c"><span class="flag">🇦🇪</span>Dubai</div><div class="num">10%</div></div>
+            <div class="gc-row"><div class="c"><span class="flag">🇬🇧</span>UK</div><div class="num">0.7%</div></div>
+          </div>
+        </section>
+
+        <!-- RESEARCH REPORTS -->
+        <section class="sec">
+          <div class="sec-head"><h2 class="h2">Market Insights &amp; Research</h2></div>
+          <div class="rail" data-rail>
+            <div class="report">
+              <div class="cover">
+                <span class="num">2835</span><span class="cat">Residential</span><span class="tt">Riyadh Market Outlook</span><span class="rp">2025 Report</span>
+                <svg class="arrow" viewBox="0 0 150 120" fill="none"><path d="M5 110 L45 70 L70 90 L120 30" stroke="#7BE0A8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 30 H120 V55" stroke="#7BE0A8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="rl">Report</div>
+              <h3>Riyadh Residential Market Outlook 2025</h3>
+              <p>Analysis of pricing trends, rental yields, and growth projections in Riyadh's residential market.</p>
+              <div class="date"><b>2025 Report</b> | Jan 2025</div>
+              <button class="vr">View Report</button>
+            </div>
+            <div class="report">
+              <div class="cover teal">
+                <span class="num">1436</span><span class="cat">Commercial</span><span class="tt">Jeddah Investment Guide</span><span class="rp">2025 Report</span>
+                <svg class="arrow" viewBox="0 0 150 120" fill="none"><path d="M5 110 L45 70 L70 90 L120 30" stroke="#6FD6DE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 30 H120 V55" stroke="#6FD6DE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="rl">Report</div>
+              <h3>Jeddah Commercial Investment Guide</h3>
+              <p>Overview of commercial demand, yields, and investment opportunities across key business districts.</p>
+              <div class="date"><b>2024 Report</b> | Dec 2024</div>
+              <button class="vr">View Report</button>
+            </div>
+            <div class="report">
+              <div class="cover dark">
+                <span class="num">1436</span><span class="cat">KSA</span><span class="tt">Giga-Projects &amp; Vision 2030</span><span class="rp">2024 Report</span>
+                <svg class="arrow" viewBox="0 0 150 120" fill="none"><path d="M5 110 L45 70 L70 90 L120 30" stroke="#7BE0A8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 30 H120 V55" stroke="#7BE0A8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="rl">Report</div>
+              <h3>KSA Giga-Projects &amp; Vision 2030 Impact</h3>
+              <p>Impact of NEOM, Red Sea, and giga-projects on real estate demand and capital growth.</p>
+              <div class="date"><b>2024 Report</b> | Nov 2024</div>
+              <button class="vr">View Report</button>
+            </div>
+          </div>
+          <div class="cnav dark"><button class="cbtn prev disabled" data-prev><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="cbtn next" data-next><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        </section>
+
+        <!-- OUR SERVICES -->
+        <section class="sec">
+          <div class="rail" data-rail data-dots="svc-dots">
+            <div class="svc"><div class="glow"></div>
+              <img class="art" src="assets/discover/svc-travel.png" alt="">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a.5.5 0 0 0-.5.8l3.9 4.9-2.9 2.9-2.1-.5a.5.5 0 0 0-.5.8L4.5 18l1.9 1.8a.5.5 0 0 0 .8-.5l-.5-2.1 2.9-2.9 4.9 3.9a.5.5 0 0 0 .8-.5z"/></svg></div>
+              <div class="tx"><h3>Visit Saudi with Bayut</h3>
+                <p>End-to-end facilitation of your Saudi Arabia investor visit — from visa and travel logistics to site visits and expert sessions.</p></div>
+              <button class="btn-green">View Packages <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="svc"><div class="glow"></div>
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 21.6 7.1 18.2 8 12.7l-4-3.9L9.5 8z"/></svg></div>
+              <div class="tx"><h3>Premium Residency (KSA)</h3>
+                <p>Guidance and support for Saudi Premium Residency applications linked to property or investment eligibility.</p></div>
+              <button class="btn-green">View Packages <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="svc"><div class="glow"></div>
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div>
+              <div class="tx"><h3>Wealth &amp; Portfolio Investments</h3>
+                <p>Get expert real estate investment support in Saudi Arabia like acquisition, structuring, and management and much more.</p></div>
+              <button class="btn-green">Request Service <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="svc"><div class="glow"></div>
+              <img class="art" src="assets/discover/svc-travel.png" alt="">
+              <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></div>
+              <div class="tx"><h3>Mortgage Advisory</h3>
+                <p>End-to-end mortgage assistance with Saudi banks — from eligibility assessment to approval and contract execution.</p></div>
+              <button class="btn-green">Request Service <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="dots-pg" id="svc-dots"><i class="on"></i><i></i><i></i><i></i></div>
+        </section>
+
+      </div><!-- /band -->
+
+      <!-- ============ 4 · PROCESS ============ -->
+      <section class="sec" style="padding-top:44px;">
+        <div class="sec-head"><h2 class="h2">A Step-By-Step, Fully Managed Process</h2></div>
+        <div class="rail" data-rail>
+          <div class="proc"><div class="k">Guidance</div><h3>End to End Guidance on New Regulation</h3><p>Our Team will explain the eligibility criteria, legal requirements, ownership rights and residency benefits.</p></div>
+          <div class="proc"><div class="k">Investment</div><h3>Secure the Right Property</h3><p>Shortlisted &amp; vetted projects for you to invest with proper due diligence.</p></div>
+          <div class="proc"><div class="k">Bayut Expertise</div><h3>Localized Expertise &amp; Market Insights</h3><p>Local experts to suggest projects with substantial future potential — safeguarding your investment.</p></div>
+          <div class="proc"><div class="k">Application</div><h3>Visa Application</h3><p>All forms, fees &amp; scheduling managed end to end for you.</p></div>
+          <div class="proc"><div class="k">Process</div><h3>Documentation</h3><p>All forms, fees &amp; scheduling managed end to end for you.</p></div>
+        </div>
+        <div class="cnav"><button class="cbtn prev disabled" data-prev><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="cbtn next" data-next><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </section>
+
+      <!-- RETURN INSIGHTS -->
+      <section class="sec">
+        <div class="sec-head">
+          <h2 class="h2">Why the Returns Are Rising</h2>
+          <p class="lead" style="color:var(--g7);">Saudi Arabia's property market is moving fast, fueled by Vision 2030, global investment, and a record rise in property prices. With double-digit capital growth and strong rental returns, investors entering now are perfectly positioned to capture this momentum.</p>
+        </div>
+        <div class="ri-grid">
+          <div class="ri"><div class="illu"><img src="assets/discover/ri-coins.png" alt=""></div>
+            <div class="tx"><h3>Strong Capital Growth</h3><p>Property prices have risen 45% in just four years.</p></div></div>
+          <div class="ri"><div class="illu"><img src="assets/discover/ri-stairs.png" alt=""></div>
+            <div class="tx"><h3>Early Entry Edge</h3><p>Invest early to secure better pricing and higher growth potential.</p></div></div>
+          <div class="ri"><div class="illu"><img src="assets/discover/ri-shield.png" alt=""></div>
+            <div class="tx"><h3>Investor-Friendly Reforms</h3><p>Property ownership now unlocks Digital Iqama residency benefits.</p></div></div>
+          <div class="ri"><div class="illu"><img src="assets/discover/ri-houses.png" alt=""></div>
+            <div class="tx"><h3>High Rental Demand</h3><p>Mega-projects are driving rental yields of up to 10%.</p></div></div>
+        </div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="sec">
+        <div class="sec-head"><h2 class="h2">Latest Investment News</h2></div>
+        <div class="rail" data-rail>
+          <div class="news"><img src="assets/discover/news-infrastructure.png" alt="">
+            <div class="ov"><div class="meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</div>
+              <h3>Infrastructure Investment in Saudi Arabia</h3>
+              <a class="rm" href="#">Read More <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+          <div class="news"><img src="assets/discover/news-energy.png" alt="">
+            <div class="ov"><div class="meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</div>
+              <h3>Investing in Energy Infrastructure in Saudi Arabia</h3>
+              <a class="rm" href="#">Read More <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+          <div class="news"><img src="assets/discover/news-abha.png" alt="">
+            <div class="ov"><div class="meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</div>
+              <h3>Mountain Resort Investment in Abha: Tourism Hub of KSA</h3>
+              <a class="rm" href="#">Read More <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+        </div>
+        <div class="cnav"><button class="cbtn prev disabled" data-prev><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="cbtn next" data-next><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="sec">
+        <div class="sec-head"><h2 class="h2">Frequently Asked Questions</h2></div>
+        <div data-faq>
+          <div class="faq-item">
+            <button class="faq-q"><span>Why invest now?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="faq-a"><p>Saudi Arabia's market is in an early-growth phase driven by Vision 2030. Prices have risen ~45% in four years, yields remain strong, and new ownership reforms mean early entrants capture the most upside before the market matures.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Can foreigners own property in Saudi Arabia?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="faq-a"><p>Yes. New regulations allow non-Saudis to own property, whether investing from abroad, as a resident, or through a company. Our team walks you through the eligibility criteria and legal requirements for your specific route.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>Can foreigners buy anywhere in Saudi Arabia?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="faq-a"><p>Ownership is permitted across most investment zones and major cities, with defined rules for the Holy Cities of Makkah and Madina. We help you identify eligible zones that match your goals.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q"><span>What will be the minimum budget requirement?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="faq-a"><p>Entry points vary by project and zone, with select giga-project opportunities starting from around $670K. Use the ROI Analysis calculator above to model returns for your budget and duration.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5 · APP DOWNLOAD ============ -->
+      <section class="appdl">
+        <img src="assets/discover/s5-appstore-banner.png" alt="Download Our App — App Store and Google Play" />
+      </section>
+
+      <!-- ============ 6 · FOOTER ============ -->
+      <footer class="foot">
+        <img src="assets/discover/s6-bottomnav.png" alt="Ministry of Tourism — License Number 73105503 · © 2008-2024 Bayut.sa" />
+      </footer>
+
+    </div><!-- /scroll -->
+  </div><!-- /phone -->
+</div><!-- /stage -->
+
+<script>
+document.querySelectorAll('[data-faq] .faq-item').forEach(function(item){
+  item.querySelector('.faq-q').addEventListener('click',function(){
+    var open=item.classList.contains('open');
+    item.parentNode.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;});
+    if(!open){item.classList.add('open');var a=item.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+document.querySelectorAll('[data-cur],[data-tabs]').forEach(function(g){
+  g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    g.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');});});
+});
+document.querySelectorAll('[data-rail]').forEach(function(rail){
+  var section=rail.closest('section');
+  var prev=section.querySelector('[data-prev]'), next=section.querySelector('[data-next]');
+  var dotsId=rail.getAttribute('data-dots');
+  function step(){var card=rail.querySelector('*');return card?card.getBoundingClientRect().width+16:300;}
+  function sync(){
+    var max=rail.scrollWidth-rail.clientWidth-2;
+    if(prev)prev.classList.toggle('disabled',rail.scrollLeft<=2);
+    if(next)next.classList.toggle('disabled',rail.scrollLeft>=max);
+    if(dotsId){var dots=document.getElementById(dotsId);if(dots){var i=Math.round(rail.scrollLeft/step());
+      dots.querySelectorAll('i').forEach(function(d,k){d.classList.toggle('on',k===i);});}}
+  }
+  if(prev)prev.addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:'smooth'});});
+  if(next)next.addEventListener('click',function(){rail.scrollBy({left:step(),behavior:'smooth'});});
+  rail.addEventListener('scroll',function(){window.requestAnimationFrame(sync);});
+  sync();
+});
+</script>
+</body>
+</html>

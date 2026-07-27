@@ -18,6 +18,13 @@
     --g50:#F9FAFB; --g100:#F3F4F6; --g200:#E5E7EB; --g300:#D1D5DB; --g400:#9CA3AF; --g500:#6B7280; --g600:#4B5563;
     --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
     --maxw:1160px;
+    /* type scale — collapses 12 drifting sizes onto 9 deliberate steps */
+    --t-display:30px; --t-h2:20px; --t-lg:18px; --t-md:16px; --t-body:14px;
+    --t-ui:13px; --t-meta:12px; --t-micro:11px; --t-label:10px;
+    /* 4px spacing rhythm */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+    /* radius scale */
+    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
@@ -29,7 +36,7 @@
 
   /* ---------- NAV ---------- */
   .nav{position:sticky;top:0;z-index:50;background:rgba(14,17,22,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
-  .nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:28px;}
+  .nav-in{max-width:1560px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:28px;}
   .logo{flex:0 0 auto;display:flex;align-items:center;cursor:pointer;}
   .logo svg{height:22px;width:auto;}
   .nav-links{display:flex;align-items:center;gap:4px;}
@@ -96,25 +103,25 @@
   .pimg{height:180px;background-size:cover;background-position:center;position:relative;}
   .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.15),transparent 40%);}
   .badges{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;z-index:1;}
-  .badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:40px;backdrop-filter:blur(6px);}
+  .badge{font-size:var(--t-micro);font-weight:700;padding:5px 11px;border-radius:var(--r-pill);backdrop-filter:blur(6px);white-space:nowrap;flex:0 0 auto;}
   .badge.plan{background:rgba(249,250,251,.92);color:#111827;}
   .badge.ready{background:rgba(40,177,109,.92);color:#04150c;}
   .badge.units{background:rgba(17,24,33,.72);color:var(--g100);border:1px solid rgba(255,255,255,.12);margin-left:auto;}
-  .pbody{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1;}
-  .pbody .nm{font-size:18px;font-weight:700;color:var(--g50);}
-  .pbody .ty{font-size:13px;color:var(--g400);}
-  .pbody .loc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g400);margin-top:6px;}
+  .pbody{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s1);flex:1;}
+  .pbody .nm{font-size:var(--t-lg);font-weight:700;color:var(--g50);line-height:1.25;letter-spacing:-.01em;}
+  .pbody .ty{font-size:var(--t-meta);color:var(--g400);}
+  .pbody .loc{display:flex;align-items:center;gap:6px;font-size:var(--t-meta);color:var(--g400);margin-top:6px;}
   .pbody .loc svg{width:14px;height:14px;stroke:var(--g500);fill:none;stroke-width:1.8;flex:0 0 auto;}
-  .pbody .price-l{font-size:12px;color:var(--g500);margin-top:auto;padding-top:12px;}
-  .pbody .price{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--g50);flex-wrap:wrap;}
-  .pbody .price .roi{font-size:12.5px;font-weight:700;color:var(--g400);}
+  .pbody .price-l{font-size:var(--t-micro);color:var(--g500);margin-top:auto;padding-top:var(--s3);}
+  .pbody .price{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-lg);font-weight:800;color:var(--g50);flex-wrap:wrap;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .pbody .price .roi{font-size:var(--t-meta);font-weight:700;color:var(--g400);letter-spacing:0;}
   .pbody .price .roi b{color:var(--primary);}
-  .pbody .soon{font-size:14px;font-weight:700;color:var(--status-soon);}
+  .pbody .soon{font-size:var(--t-body);font-weight:700;color:var(--status-soon);}
   .pfoot{display:flex;align-items:center;gap:10px;padding:0 16px 16px;}
-  .icon-btn{width:44px;height:44px;flex:0 0 auto;border-radius:11px;background:var(--hover);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:.18s;}
+  .icon-btn{width:44px;height:44px;flex:0 0 auto;border-radius:var(--r-md);background:var(--hover);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:.18s;}
   .icon-btn:hover{border-color:var(--primary-line);background:#16202c;}
   .icon-btn svg{width:19px;height:19px;stroke:var(--g200);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-  .enquire{flex:1;height:44px;border-radius:11px;background:var(--hover);border:1px solid var(--border);font-size:14px;font-weight:700;color:var(--g100);transition:.18s;}
+  .enquire{flex:1;height:44px;border-radius:var(--r-md);background:var(--hover);border:1px solid var(--border);font-size:14px;font-weight:700;color:var(--g100);transition:.18s;}
   .enquire:hover{background:var(--primary);color:#062012;border-color:var(--primary);}
   .rail-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;}
   .rail-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-2);background:var(--card);display:flex;align-items:center;justify-content:center;transition:.18s;}
@@ -127,12 +134,12 @@
 
   /* ---------- EXPLORE ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
-  .chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--g200);background:var(--card);border:1px solid var(--border);padding:9px 16px;border-radius:10px;transition:.16s;}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-ui);font-weight:600;color:var(--g200);background:var(--card);border:1px solid var(--border);padding:9px var(--s4);border-radius:var(--r-md);transition:.16s;}
   .chip:hover{border-color:var(--border-2);}
   .chip.active{background:var(--primary-soft);border-color:var(--primary-line);color:#eafaf1;}
   .chip .cicon{width:15px;height:15px;}
-  .toggle{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:4px;gap:4px;}
-  .toggle button{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--g400);padding:8px 16px;border-radius:7px;transition:.16s;}
+  .toggle{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s1);gap:var(--s1);}
+  .toggle button{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-ui);font-weight:700;color:var(--g400);padding:var(--s2) var(--s4);border-radius:var(--r-sm);transition:.16s;}
   .toggle button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
   .toggle button.on{background:var(--primary);color:#062012;}
   #map-wrap{display:none;margin-top:22px;position:relative;height:620px;border-radius:18px;overflow:hidden;border:1px solid var(--border);}
@@ -141,7 +148,7 @@
   .map-ctrls{position:absolute;right:16px;bottom:26px;z-index:20;display:flex;flex-direction:column;gap:10px;}
   .map-ctrls .mbtn{width:40px;height:40px;border-radius:50%;background:rgba(18,25,35,.95);border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);}
   .map-ctrls .mbtn svg{width:18px;height:18px;stroke:var(--g100);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
-  .map-card{position:absolute;left:20px;bottom:20px;width:360px;max-width:calc(100% - 40px);z-index:30;display:none;background:var(--card);border:1px solid var(--border-2);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);}
+  .map-card{position:absolute;left:20px;bottom:20px;width:360px;max-width:calc(100% - 40px);z-index:30;display:none;background:var(--card);border:1px solid var(--border-2);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);}
   .map-card.show{display:flex;}
   .map-card .mc-thumb{flex:0 0 108px;align-self:stretch;background-size:cover;background-position:center;background-color:var(--hover);}
   .map-card .mc-body{flex:1;min-width:0;padding:14px 14px 14px 16px;display:flex;flex-direction:column;gap:7px;cursor:pointer;}
@@ -152,16 +159,13 @@
   .map-card .mc-meta{font-size:12.5px;color:var(--g400);}
   .map-card .mc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;}
   .map-card .mc-price{font-size:15px;font-weight:800;}.map-card .mc-price .soon{color:var(--status-soon);font-size:13px;}
-  .map-card .mc-view{font-size:13px;font-weight:700;color:#062012;background:var(--primary);padding:8px 14px;border-radius:9px;}
+  .map-card .mc-view{font-size:13px;font-weight:700;color:#062012;background:var(--primary);padding:8px 14px;border-radius:9px;white-space:nowrap;flex:0 0 auto;}
   .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:40px;}
   .pill--ready{background:rgba(53,193,123,.14);color:var(--status-ready);}
   .pill--soon{background:rgba(232,163,61,.14);color:var(--status-soon);}
   .pill .picon{width:13px;height:13px;}
   /* map marker label */
   .zmarker{cursor:pointer;}
-  .zmarker .b-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#111827;background:#F3F4F6;padding:5px 12px;border-radius:40px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.55);transition:transform .15s;}
-  .zmarker .b-lbl .bi{width:13px;height:13px;flex:0 0 auto;}
-  .zmarker.sel .b-lbl{transform:scale(1.07);box-shadow:0 5px 18px rgba(0,0,0,.65);}
 
   /* ---------- MARKET INSIGHTS ---------- */
   .mi-grid{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
@@ -364,6 +368,206 @@
   .detail-cta{margin-top:28px;position:sticky;bottom:16px;}
   .detail-cta .cta{width:100%;height:52px;border-radius:14px;background:var(--primary);color:#062012;font-size:15px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4);}
   .detail-cta .cta:hover{background:#2fc47b;}
+
+  /* ===== Explore Zones revamp ===== */
+  /* zone-type chips — the primary browse axis */
+  .cat-chips{display:flex;gap:7px;flex-wrap:wrap;}
+  .cat-chip{display:inline-flex;align-items:center;font-size:var(--t-ui);font-weight:700;color:var(--g50);background:var(--card);border:1px solid var(--border-2);padding:0 var(--s4);height:46px;border-radius:var(--r-md);transition:.16s;white-space:nowrap;}
+  .cat-chip:hover{border-color:var(--primary-line);background:var(--hover);}
+  .cat-chip.on{background:var(--primary);border-color:var(--primary);color:#04150c;box-shadow:0 6px 18px rgba(40,177,109,.28);}
+  .tb-div{width:1px;height:26px;background:var(--border);align-self:center;flex:0 0 auto;margin:0 3px;}
+  /* SECONDARY: constraints — quieter, recede behind the goal */
+  .topbar .tb-search,.topbar .dd-btn{background:var(--card-2);border-color:var(--border);}
+  .topbar .dd-btn{color:var(--g400);font-weight:600;}
+  .topbar #stage-toggle{background:var(--card-2);}
+  .topbar #stage-toggle button{color:var(--g500);font-weight:600;}
+  .topbar #stage-toggle button.on{background:var(--border-2);color:var(--g50);font-weight:700;}
+  .topbar{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap;align-items:center;}
+  .tb-search{flex:0 1 200px;min-width:170px;display:flex;align-items:center;gap:var(--s2);background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:0 var(--s3);height:46px;}
+  .tb-search svg{width:16px;height:16px;stroke:var(--g500);fill:none;stroke-width:2;stroke-linecap:round;flex:0 0 auto;}
+  .tb-search input{flex:1;background:none;border:0;outline:0;color:var(--g50);font-family:inherit;font-size:14px;min-width:0;}
+  .tb-search input::placeholder{color:var(--g500);}
+  .dd{position:relative;}
+  .dd-btn{display:inline-flex;align-items:center;gap:var(--s2);height:46px;padding:0 var(--s4);background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);font-size:var(--t-ui);font-weight:600;color:var(--g200);transition:.16s;white-space:nowrap;}
+  .dd-btn:hover{border-color:var(--border-2);}
+  .dd-btn.has{border-color:var(--primary-line);color:#eafaf1;background:var(--primary-soft);}
+  .dd-btn .cnt{min-width:19px;height:19px;border-radius:40px;background:var(--primary);color:#062012;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;}
+  .dd-btn .chev{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:.16s;}
+  .dd.open .dd-btn .chev{transform:rotate(180deg);}
+  .dd-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:60;min-width:250px;background:var(--panel);border:1px solid var(--border-2);border-radius:var(--r-lg);padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.55);display:none;}
+  .dd.open .dd-panel{display:block;animation:fade .18s ease;}
+  .dd-row{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);cursor:pointer;transition:.14s;}
+  .dd-row:hover{background:var(--hover);}
+  .dd-row input{margin-top:3px;accent-color:var(--primary);flex:0 0 auto;}
+  .dd-row .dd-t{display:block;font-size:14px;font-weight:600;color:var(--g100);}
+  .dd-row .dd-s{display:block;font-size:12px;color:var(--g500);margin-top:2px;line-height:1.45;}
+  .dd-note{font-size:var(--t-micro);color:var(--g500);padding:8px 12px 6px;}
+  .rowline{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;}
+  .rowline .rl-lbl{flex:0 0 44px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--g500);}
+  /* split view: drawer (35) + map (65) */
+  .wrap--wide{max-width:1560px;}
+  .split{display:grid;grid-template-columns:minmax(480px,38%) 1fr;gap:16px;margin-top:16px;height:clamp(560px,calc(100vh - 236px),960px);}
+  .split.mapfull{grid-template-columns:1fr;}
+  .split.mapfull .lpane{display:none;}
+  .lpane{display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .sort-row{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+  .sr-lbl{font-size:var(--t-label);font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--g500);flex:0 0 auto;}
+  .chips--scroll{flex:1;min-width:0;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:0;gap:8px;}
+  .chips--scroll::-webkit-scrollbar{display:none;}
+  .chips--scroll .chip{white-space:nowrap;padding:7px 13px;font-size:12.5px;flex:0 0 auto;}
+  .drawer{flex:1;min-height:0;overflow-y:auto;padding-right:4px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:12px;align-content:start;scrollbar-width:thin;scrollbar-color:var(--border-2) transparent;}
+  .drawer>.dr-h,.drawer>.load-more,.drawer>.empty,.drawer>.empty-state{grid-column:1/-1;}
+  /* full-width horizontal project card (drawer feed) */
+  .pcard--row{grid-column:1/-1;flex-direction:row;align-items:stretch;gap:14px;margin:8px 0;padding:10px;border:1.5px solid var(--primary-line);background:linear-gradient(180deg,rgba(40,177,109,.06),rgba(18,25,35,0));box-shadow:0 8px 26px rgba(0,0,0,.4);}
+  .pcard--row:hover{border-color:var(--primary);box-shadow:0 14px 36px rgba(0,0,0,.5);}
+  .type-tag{position:absolute;top:var(--s3);left:var(--s3);z-index:2;font-size:var(--t-label);font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;background:rgba(11,14,18,.55);border:1px solid rgba(255,255,255,.18);padding:4px 9px;border-radius:var(--r-pill);backdrop-filter:blur(4px);}
+  .pcard--row .pimg{height:auto;flex:0 0 210px;min-height:170px;border-radius:12px;overflow:hidden;}
+  .pcard--row .pmain{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .pcard--row .pbody{padding:4px 6px 6px;}
+  .pcard--row .pfoot{padding:0 6px 4px;}
+  .proj-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--primary);margin-bottom:7px;}
+  .proj-eyebrow svg{width:13px;height:13px;stroke:var(--primary);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  /* hover highlight on map markers */
+  .zmarker.hov .pill-m,.pmarker.hov .pill-m{background:var(--primary);color:#04150c;transform:scale(1.1);box-shadow:0 6px 18px rgba(0,0,0,.6);}
+  .pmarker.hov .pill-m svg{stroke:#04150c;}
+  .dr-h{font-size:13px;font-weight:800;color:var(--g300);letter-spacing:.4px;display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+  .dr-h span{font-size:11.5px;font-weight:700;color:var(--g500);background:var(--card);border:1px solid var(--border);border-radius:40px;padding:2px 9px;}
+  .load-more{flex:0 0 auto;height:44px;border:1px dashed var(--border-2);border-radius:12px;font-size:13px;font-weight:700;color:var(--g300);transition:.16s;}
+  .load-more:hover{border-color:var(--primary-line);color:#eafaf1;background:var(--primary-soft);}
+  /* focus mode: zone card stays, projects section opens below it */
+  .focus-bar{grid-column:1/-1;}
+  .focus-back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border:1px solid var(--border-2);border-radius:var(--r-sm);font-size:var(--t-meta);font-weight:700;color:var(--g200);transition:.16s;}
+  .focus-back:hover{border-color:var(--primary-line);background:var(--hover);color:#eafaf1;}
+  .focus-back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .focus-zonecard{grid-column:1/-1;}
+  .focus-lbl{grid-column:1/-1;display:flex;align-items:center;gap:var(--s2);font-size:var(--t-micro);font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--g400);padding-top:var(--s2);border-top:1px solid var(--border);}
+  /* drawer zone card */
+  .zc{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s;flex:0 0 auto;}
+  .zc:hover{transform:translateY(-2px);border-color:var(--border-2);box-shadow:0 14px 34px rgba(0,0,0,.45);}
+  .zc.sel{border-color:var(--primary-line);box-shadow:0 0 0 1px var(--primary-line);}
+  .zc-img{position:relative;height:178px;background-size:cover;background-position:center;background-color:var(--hover);}
+  .zc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.18),transparent 34%,rgba(6,9,12,.9) 100%);}
+  .zc .zbadge{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(11,14,18,.62);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+  .zc .zbadge svg{width:15px;height:15px;}
+  .zc-scrim{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:var(--s3) var(--s4);}
+  .zc-reg{font-size:var(--t-label);font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:var(--s1);}
+  .zc-name{font-size:var(--t-md);font-weight:700;color:#fff;line-height:1.25;letter-spacing:-.01em;}
+  .zc-foot{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3) var(--s4) var(--s4);}
+  .zc-main{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap;}
+  .zc-stats{font-size:var(--t-micro);color:var(--g500);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .zc-stats i{font-style:normal;color:var(--g600);}
+  /* the number is the scan target: one step above the title, heaviest weight */
+  .zc-num{font-size:var(--t-lg);font-weight:800;color:var(--g50);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .zc-num.grn{color:var(--primary);}
+  .zc-lbl{font-size:var(--t-meta);font-weight:600;color:var(--g400);}
+  .zc-roi{font-size:var(--t-meta);font-weight:700;color:var(--g400);font-variant-numeric:tabular-nums;}
+  .zc-roi b{color:var(--primary);}
+  .zc-soon{font-size:var(--t-body);font-weight:700;color:var(--status-soon);}
+  .zc-projects{margin-left:auto;font-size:var(--t-meta);font-weight:600;color:var(--g500);}
+  /* map pane */
+  .mappane{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);}
+  .map-dd{position:absolute;top:14px;right:14px;z-index:26;}
+  .map-dd .dd-btn{height:40px;background:rgba(18,25,35,.95);border-color:var(--border-2);box-shadow:0 10px 28px rgba(0,0,0,.5);font-size:13px;}
+  .dd-btn--sm{height:38px;padding:0 13px;font-size:13px;}
+  .search-area{position:absolute;top:14px;left:50%;transform:translateX(-50%) translateY(-6px);z-index:25;display:none;align-items:center;gap:8px;background:#F3F4F6;color:#111827;font-size:13px;font-weight:700;padding:10px 18px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;transition:.2s;}
+  .search-area.show{display:inline-flex;opacity:1;transform:translateX(-50%);}
+  .search-area svg{width:15px;height:15px;stroke:#111827;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .map-legend{position:absolute;left:14px;bottom:26px;z-index:22;background:rgba(14,17,22,.85);backdrop-filter:blur(8px);border:1px solid var(--border-2);border-radius:var(--r-md);padding:9px 13px;font-size:var(--t-micro);color:var(--g300);line-height:1.5;}
+  .map-legend .lg-row{display:flex;align-items:center;gap:7px;}
+  .map-legend .lg-dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto;}
+  .map-legend .lg-dot.g{background:rgba(53,193,123,.35);border:1.5px solid var(--status-ready);}
+  .map-legend .lg-dot.y{background:rgba(232,163,61,.28);border:1.5px dashed var(--status-soon);}
+  .map-legend .lg-note{color:var(--g500);font-size:10.5px;margin-top:4px;}
+  /* ---- location pins: value pill with a downward pointer ---- */
+  .zmarker,.pmarker{display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .pill-m{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111827;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:40px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.22);transition:transform .14s,background .14s;}
+  .pill-m::after{content:"";position:absolute;top:100%;left:50%;width:0;height:0;transform:translate(-50%,-1px);border:6px solid transparent;border-top-color:#fff;filter:drop-shadow(0 2px 1px rgba(0,0,0,.28));}
+  .pill-m .sdot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
+  .pill-m .sdot.ready{background:var(--status-ready);}
+  .pill-m .sdot.soon{background:var(--status-soon);}
+  .pill-m .zi{width:13px;height:13px;flex:0 0 auto;background:none;border:0;border-radius:0;padding:0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .pill-m .zi.ready{stroke:var(--status-ready);}
+  .pill-m .zi.soon{stroke:var(--status-soon);}
+  .zmarker.sel .pill-m .zi{stroke:#fff;}
+  .zmarker:hover .pill-m,.pmarker:hover .pill-m{transform:scale(1.08);box-shadow:0 5px 16px rgba(0,0,0,.6);z-index:5;}
+  .zmarker.sel .pill-m,.pmarker.sel .pill-m{background:#0B0E12;color:#fff;transform:scale(1.08);box-shadow:0 0 0 2px #fff,0 6px 18px rgba(0,0,0,.65);z-index:6;}
+  .zmarker.sel .pill-m::after,.pmarker.sel .pill-m::after{border-top-color:#0B0E12;}
+  /* projects: same language, smaller + building glyph so they never read as zones */
+  .pmarker .pill-m{font-size:11.5px;padding:5px 10px;background:#E8EDF3;}
+  .pmarker .pill-m::after{border-top-color:#E8EDF3;}
+  .pmarker .pill-m svg{width:12px;height:12px;stroke:#111827;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+  .pmarker.sel .pill-m svg{stroke:#fff;}
+  /* ---- cluster chip: icon + count — a count, not a metric (metric returns once zones separate) ---- */
+  .cluster{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0B0E12;padding:5px 11px 5px 9px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.22);cursor:pointer;border:1px solid rgba(11,14,18,.1);transition:transform .14s;white-space:nowrap;}
+  .cluster:hover{transform:scale(1.08);z-index:5;}
+  .cluster svg{width:15px;height:15px;stroke:var(--primary);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+  .cluster b{font-size:13px;font-weight:800;color:#0B0E12;line-height:1;font-variant-numeric:tabular-nums;}
+  /* ---- hover teaser, anchored at the pin ---- */
+  .teaser-pop .maplibregl-popup-content{padding:0;background:var(--card);border:1px solid var(--border-2);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.6);}
+  .teaser-pop .maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important;}
+  .tz{display:flex;width:300px;}
+  .tz-img{flex:0 0 104px;align-self:stretch;background-size:cover;background-position:center;background-color:var(--hover);min-height:110px;}
+  .tz-body{flex:1;min-width:0;padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:6px;}
+  .tz-price{font-size:var(--t-lg);font-weight:800;color:var(--g50);letter-spacing:-.02em;display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap;font-variant-numeric:tabular-nums;}
+  .tz-price .soon{color:var(--status-soon);font-size:var(--t-body);}
+  .tz-price .roi{font-size:var(--t-meta);font-weight:700;color:var(--g400);letter-spacing:0;}
+  .tz-price .roi b{color:var(--primary);}
+  .tz-name{font-size:var(--t-body);font-weight:700;color:var(--g50);line-height:1.25;}
+  .tz-row{display:flex;align-items:center;gap:7px;font-size:var(--t-meta);color:var(--g300);}
+  .tz-row svg{width:14px;height:14px;stroke:var(--g500);fill:none;stroke-width:1.8;flex:0 0 auto;}
+  .tz-cta{margin-top:var(--s1);height:34px;border-radius:var(--r-sm);background:var(--primary);color:#04150c;font-size:var(--t-meta);font-weight:800;cursor:pointer;}
+  .tz-cta:hover{background:#2fc47b;}
+  /* home quick-action links */
+  .qa-links{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:2;}
+  .qa-links a{font-size:12.5px;font-weight:700;color:var(--primary);cursor:pointer;}
+  .qa-links a:hover{text-decoration:underline;}
+  .qa-budget{display:inline-flex;gap:6px;}
+  .qa-budget input{width:130px;background:var(--card-2);border:1px solid var(--border-2);border-radius:8px;padding:6px 10px;color:var(--g50);font-family:inherit;font-size:12.5px;}
+  .qa-budget button{font-size:12px;font-weight:800;background:var(--primary);color:#062012;border-radius:8px;padding:0 12px;}
+  /* detail additions */
+  .perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .perf{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+  .perf .pk{font-size:12px;font-weight:600;color:var(--g400);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .est-tag{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--status-soon);background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.3);padding:2px 7px;border-radius:40px;}
+  .perf .pv{font-size:26px;font-weight:800;margin-top:9px;}
+  .perf .pv.grn{color:var(--primary);}
+  .perf .ps{font-size:11.5px;color:var(--g500);margin-top:4px;}
+  .perf-empty{padding:22px;font-size:14px;color:var(--g400);background:var(--card-2);border:1px dashed var(--border-2);border-radius:14px;}
+  .dmap-wrap{position:relative;height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--border);cursor:pointer;}
+  #dmap{position:absolute;inset:0;background:var(--card);}
+  .dmap-hint{position:absolute;right:12px;bottom:12px;z-index:5;font-size:12px;font-weight:700;color:#111827;background:#F3F4F6;padding:7px 13px;border-radius:40px;box-shadow:0 6px 18px rgba(0,0,0,.5);}
+  .prow{display:flex;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;cursor:pointer;transition:.16s;align-items:stretch;}
+  .prow:hover{border-color:var(--border-2);transform:translateY(-1px);}
+  .prow + .prow{margin-top:12px;}
+  .prow-img{flex:0 0 120px;border-radius:10px;background-size:cover;background-position:center;background-color:var(--hover);}
+  .prow-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:2px 0;}
+  .prow-body .nm{font-size:16px;font-weight:700;}
+  .prow-body .ty{font-size:12.5px;color:var(--g400);}
+  .prow-body .loc{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--g400);margin-top:auto;}
+  .prow-body .loc svg{width:13px;height:13px;stroke:var(--g500);fill:none;stroke-width:1.8;flex:0 0 auto;}
+  .prow-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:2px 2px;}
+  .prow-side .price{font-size:17px;font-weight:800;}
+  .prow-side .roi{font-size:12px;font-weight:700;color:var(--g400);}
+  .prow-side .roi b{color:var(--primary);}
+  .prow-side .units{font-size:11.5px;color:var(--g500);}
+  .zrail{display:grid;grid-auto-flow:column;grid-auto-columns:250px;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-top:14px;}
+  .zrail::-webkit-scrollbar{display:none;}
+  .dsub{font-size:15px;font-weight:700;color:var(--g200);margin-top:22px;}
+  .q-check{width:60px;height:60px;border-radius:50%;background:var(--primary-soft);border:1px solid var(--primary-line);display:flex;align-items:center;justify-content:center;margin:0 auto;}
+  .q-check svg{width:28px;height:28px;stroke:var(--primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .gal-nav{display:flex;gap:8px;align-items:center;}
+  /* zoom-density: at country zoom hide badges + minor labels + project pins */
+  /* zoomed out: minor zones collapse to a dot, projects hide entirely */
+  /* projects only appear once the map is close enough to read them */
+  .mappane.farp .pmarker{display:none!important;}
+  @media(max-width:1240px){.drawer{grid-template-columns:1fr;}}
+  @media(max-width:1000px){
+    .split{grid-template-columns:1fr;height:auto;}
+    .lpane{order:2;}
+    .drawer{max-height:480px;}
+    .mappane{height:440px;order:1;}
+    .perf-grid{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
@@ -389,7 +593,13 @@
         <div class="qa-grid qa-grid--m">
           <div class="qa" onclick="openModal('roi')"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h0M13 11h0M9 15h0M13 15h0"/></svg></div><div class="t">Calculator</div><div class="d">Estimate your investment returns</div></div>
           <div class="qa" onclick="go('projects')"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 11a10 10 0 0 1 8-6c2 0 3 1 3 3a10 10 0 0 1-6 8l-3-1-2-2z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></div><div class="t">Top Picks</div><div class="d">Explore curated property projects</div></div>
-          <div class="qa qa--wide" onclick="go('explore')"><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg></div><div class="t">Explore Zones <span class="newtag">New</span></div><div class="d">Discover economic zones across Saudi Arabia</div></div>
+          <div class="qa qa--wide" onclick="go('explore')"><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg></div><div class="t">Explore Zones <span class="newtag">New</span></div><div class="d">Discover economic zones across Saudi Arabia</div>
+            <div class="qa-links" onclick="event.stopPropagation()">
+              <a onclick="exploreWith({sort:'roi'})">See top-performing zones →</a>
+              <a onclick="qaBudgetToggle()">What's your budget?</a>
+              <span class="qa-budget" id="qa-budget" style="display:none"><input id="qa-budget-in" type="number" min="0" placeholder="Max budget (USD)" onkeydown="if(event.key==='Enter')qaBudgetGo()"><button onclick="qaBudgetGo()">Go</button></span>
+            </div>
+          </div>
         </div>
         <div class="vmp">
           <div class="vmp-badge"><svg viewBox="0 0 24 24"><path d="M4 21.5V5a1.5 1.5 0 0 1 1.5-1.5H13A1.5 1.5 0 0 1 14.5 5v16.5M14.5 9.5H19a1.5 1.5 0 0 1 1.5 1.5v10.5M2.5 21.5h19M7.5 7.5h3M7.5 11.5h3M7.5 15.5h3"/></svg></div>
@@ -411,27 +621,39 @@
     </div></section>
 
     <!-- EXPLORE -->
-    <section class="screen" id="screen-explore"><div class="wrap">
-      <section class="blk" id="exp-intro">
+    <section class="screen" id="screen-explore"><div class="wrap wrap--wide">
+      <section class="blk" id="exp-intro" style="padding:24px 0 0">
         <div class="sec-head">
-          <div><div class="eyebrow">New</div><h2 class="h2">Explore Investment Zones</h2><div class="sub" id="zones-count"></div></div>
+          <div><h2 class="h2">Explore Investment Zones</h2></div>
         </div>
-        <div class="chips" id="chips"></div>
-        <button id="view-toggle" class="view-toggle" onclick="toggleView()"></button>
-      </section>
-      <div class="wrap" style="padding:0">
-        <div class="zreels" id="zgrid"></div>
-        <div id="map-wrap">
-          <div id="mbmap"></div>
-          <div class="map-ctrls">
-            <button class="mbtn" onclick="mapZoom(1)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-            <button class="mbtn" onclick="mapZoom(-1)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-            <button class="mbtn" onclick="mapReset()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+        <div class="topbar">
+          <div class="tb-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="tb-q" placeholder="Search by location" oninput="onSearch(this.value)"></div>
+          <div class="dd" id="dd-budget"><button class="dd-btn" id="ddb-budget" onclick="ddToggle('budget')"></button><div class="dd-panel" id="ddp-budget"></div></div>
+          <div class="toggle" id="stage-toggle"></div>
+          <span class="tb-div"></span>
+          <div class="cat-chips" id="cat-chips"></div>
+        </div>
+        <div class="split" id="split">
+          <div class="lpane">
+            <div class="sort-row"><span class="sr-lbl">Order results by</span><div class="dd" id="dd-sort"><button class="dd-btn dd-btn--sm" id="ddb-sort" onclick="ddToggle('sort')"></button><div class="dd-panel" id="ddp-sort" style="min-width:210px"></div></div></div>
+            <aside class="drawer" id="drawer-list"></aside>
           </div>
-          <div class="map-card" id="map-card"></div>
+          <div class="mappane">
+            <div id="mbmap"></div>
+            <div class="dd map-dd" id="dd-mapv"><button class="dd-btn" id="ddb-mapv" onclick="ddToggle('mapv')"></button><div class="dd-panel" id="ddp-mapv" style="left:auto;right:0;min-width:210px"></div></div>
+            <div class="map-ctrls">
+              <button class="mbtn" title="Zoom in" onclick="mapZoom(1)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button class="mbtn" title="Zoom out" onclick="mapZoom(-1)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+              <button class="mbtn" title="Reset view" onclick="mapReset()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+              <button class="mbtn" title="Basemap style" onclick="toggleBase()"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></button>
+              <button class="mbtn" id="collapse-btn" title="Expand map" onclick="collapseToggle()"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+            </div>
+            <div class="map-legend"><div class="lg-row"><span class="lg-dot g"></span>Ready to invest</div><div class="lg-row" style="margin-top:4px"><span class="lg-dot y"></span>Coming soon</div><div class="lg-note">Zone boundaries are approximate.<br>Results update as you move the map.</div></div>
+            <div class="map-card" id="map-card"></div>
+          </div>
         </div>
-      </div>
-      <div style="height:40px"></div>
+        <div style="height:40px"></div>
+      </section>
     </div></section>
 
     <!-- PROJECTS -->
@@ -506,10 +728,18 @@
     <button class="d-side cta" style="width:100%;height:50px;border-radius:12px;margin-top:22px" onclick="closeModals();toast('Request sent — an advisor will call you')">Get a tailored plan</button>
   </div>
   <div class="modal" id="modal-query">
-    <div class="mh"><div><div class="t">Raise a Query</div><div class="s">Our investment advisors reply within 24 hours</div></div><button class="mclose" onclick="closeModals()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-    <div class="fld"><label>Related zone</label><select id="q-zone"></select></div>
-    <div class="fld"><label>Your question</label><textarea id="q-msg" placeholder="Ask about pricing, ownership, financing…"></textarea></div>
-    <button class="d-side cta" style="width:100%;height:50px;border-radius:12px;margin-top:22px" onclick="submitQuery()">Send to advisor</button>
+    <div class="mh"><div><div class="t">Enquire Now</div><div class="s">Our investment advisors reply within 24 hours</div></div><button class="mclose" onclick="closeModals()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div id="q-form">
+      <div class="fld"><label>Related zone</label><select id="q-zone"></select></div>
+      <div class="fld"><label>Your question</label><textarea id="q-msg" placeholder="Ask about pricing, ownership, financing…"></textarea></div>
+      <button class="d-side cta" style="width:100%;height:50px;border-radius:12px;margin-top:22px" onclick="submitQuery()">Send enquiry</button>
+    </div>
+    <div id="q-done" style="display:none;text-align:center;padding:26px 6px 6px">
+      <div class="q-check"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
+      <div style="font-size:19px;font-weight:800;margin-top:16px">Enquiry sent</div>
+      <div style="font-size:14px;color:var(--g400);margin-top:8px;line-height:1.55">An investment advisor will get back to you within 24 hours.</div>
+      <button class="d-side cta" style="width:100%;height:48px;border-radius:12px;margin-top:22px" onclick="closeModals()">Done</button>
+    </div>
   </div>
   <div class="toast" id="toast"><span id="toast-txt"></span></div>
 
@@ -520,56 +750,48 @@ const LOGO='<svg width="145" height="20" viewBox="0 0 145 20" fill="none" xmlns=
 /* ---------- DATA ---------- */
 const U=(id,w=800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 const IMG={coast:U('1505228395891-9a51e7e86bf6'),riyadh:U('1586724237569-f3d0c1dee8c6'),port:U('1494412574643-ff11b0a5c1c3'),gulf:U('1518684079-3c830dcef090'),futur:U('1518005020951-eccb494ad742'),beach:U('1507525428034-b723cf961d3e'),heritage:U('1578895101408-1a36b834405b'),cityDusk:U('1512453979798-5ea266f8880c'),cityLights:U('1444723121867-7a241cacace9'),glass:U('1487958449943-2429e8be8625'),desert:U('1509316785289-025f5b846b35')};
-const ZONES=[
- {id:'kaec',shortName:'KAEC',status:'ready',img:IMG.coast,filters:['ready','jeddah','economic'],name:'King Abdullah Economic City',region:'Makkah Region',priceFrom:128000,area:'185 km²',est:'2006',
-  about:'A fully master-planned coastal city anchored by <b>King Abdullah Port</b> — one of the fastest-growing ports in the world. KAEC combines an industrial valley, a leisure coastline and freehold residential districts open to international investors with 100% foreign ownership.',
-  airport:'King Abdulaziz International (JED)',airportDist:'90 km · 55 min',landmarks:['King Abdullah Port','Juman Waterfront','Bay La Sun','Royal Greens Golf'],
-  timeline:[['Master plan approved','2006','done'],['Port & Industrial Valley live','2014','done'],['Phase 2 residential handover','Q1 2025','done'],['Waterfront expansion','2027','current'],['Full build-out','2035','next']],
-  projects:[{id:'p-kaec1',name:'Emerald Bay Residences',type:'Apartments',loc:'Bay La Sun, KAEC',price:172000,roi:6.8,units:18,offplan:true,handover:'Q4 2026',img:IMG.cityDusk},{id:'p-kaec2',name:'Industrial Valley Lofts',type:'Serviced Lofts',loc:'Industrial Valley, KAEC',price:128000,roi:7.4,units:9,offplan:false,handover:'Ready',img:IMG.glass},{id:'p-kaec3',name:'Juman Marina Villas',type:'Villas',loc:'Juman District, KAEC',price:306000,roi:5.9,units:2,offplan:true,handover:'Q2 2027',img:IMG.coast}]},
- {id:'silz',shortName:'SILZ',status:'ready',img:IMG.riyadh,filters:['ready','riyadh','economic'],name:'Special Integrated Logistics Zone',region:'Riyadh',priceFrom:219000,area:'3 km²',est:'2022',
-  about:'Saudi Arabia’s first special integrated logistics zone, on the doorstep of <b>KKIA cargo terminals</b>. Offers 50-year tax relief, 100% foreign ownership and suspended customs duties for re-export operations.',
-  airport:'King Khalid International (RUH)',airportDist:'8 km · 12 min',landmarks:['KKIA Cargo Village','Riyadh Front','Princess Nourah Univ.'],
-  timeline:[['Zone decree issued','2022','done'],['First tenants operational','2024','done'],['Grade-A warehousing phase','Q3 2025','current'],['Multimodal rail link','2028','next']],
-  projects:[{id:'p-silz1',name:'AeroLink Warehouses',type:'Grade-A Logistics',loc:'SILZ, Riyadh',price:219000,roi:8.1,units:14,offplan:false,handover:'Ready',img:IMG.port},{id:'p-silz2',name:'Cargo Gate Offices',type:'Business Park',loc:'SILZ, Riyadh',price:264000,roi:6.5,units:6,offplan:true,handover:'Q1 2026',img:IMG.glass}]},
- {id:'jazan',shortName:'Jazan SEZ',status:'ready',img:IMG.port,filters:['ready','economic'],name:'Jazan Special Economic Zone',region:'Jazan Region',priceFrom:104000,area:'24.6 km²',est:'2023',
-  about:'A gateway zone on global east–west shipping lanes, built around <b>Jazan Port</b> and the energy-intensive industries cluster. Strong incentives for food processing, metals and advanced manufacturing investors.',
-  airport:'King Abdullah bin Abdulaziz (GIZ)',airportDist:'25 km · 30 min',landmarks:['Jazan Port','Farasan Islands','Aramco Refinery'],
-  timeline:[['SEZ launch','2023','done'],['Anchor tenants signed','2024','done'],['Phase 1 plots handover','Q4 2025','current'],['Food cluster opening','2027','next']],
-  projects:[{id:'p-jaz1',name:'Harbourside Industrial Park',type:'Industrial Plots',loc:'Jazan SEZ',price:104000,roi:8.6,units:21,offplan:false,handover:'Ready',img:IMG.port},{id:'p-jaz2',name:'Farasan View Residences',type:'Managed Housing',loc:'Jazan SEZ',price:139000,roi:7.2,units:12,offplan:true,handover:'Q3 2026',img:IMG.coast}]},
- {id:'rak',shortName:'Ras Al-Khair',status:'ready',img:IMG.gulf,filters:['ready','economic'],name:'Ras Al-Khair SEZ',region:'Eastern Province',priceFrom:163000,area:'20 km²',est:'2023',
-  about:'The Kingdom’s maritime heavyweight — home to <b>King Salman International Maritime Complex</b>, the largest shipyard in the region. Tailored for marine value-chain suppliers and industrial investors.',
-  airport:'King Fahd International (DMM)',airportDist:'80 km · 50 min',landmarks:['Ras Al-Khair Port','King Salman Maritime Yard','Ma’aden Complex'],
-  timeline:[['SEZ launch','2023','done'],['Maritime yard phase 1','2025','current'],['Supplier park opening','2026','next'],['Full operations','2030','next']],
-  projects:[{id:'p-rak1',name:'Maritime Suppliers Park',type:'Industrial Units',loc:'Ras Al-Khair SEZ',price:163000,roi:7.8,units:9,offplan:true,handover:'Q2 2026',img:IMG.glass},{id:'p-rak2',name:'Gulf Gate Residences',type:'Staff Apartments',loc:'Ras Al-Khair SEZ',price:120000,roi:6.9,units:16,offplan:true,handover:'Q4 2026',img:IMG.cityDusk}]},
- {id:'neom',shortName:'NEOM Oxagon',status:'soon',img:IMG.futur,filters:['soon','redSeaGiga'],name:'NEOM — Oxagon',region:'Tabuk Region',priceFrom:null,launchShort:'Opens Q4, 2026',area:'48 km²',est:'2027',
-  about:'The world’s largest floating industrial complex, part of the <b>NEOM</b> giga-project. Oxagon will host clean industries, autonomous logistics and a next-generation port on the Suez shipping route.',
-  airport:'NEOM Bay Airport (NUM)',airportDist:'40 km · 35 min',landmarks:['The Line','Trojena','Sindalah Island'],
-  timeline:[['Design unveiled','2021','done'],['Port infrastructure works','2025','current'],['Investor registrations','Q4 2026','next'],['First districts open','2028','next']],
-  projects:[{id:'p-neom1',name:'Oxagon Innovation Docks',type:'R&D Campus — EOI',loc:'Oxagon, NEOM',price:null,roi:null,units:null,offplan:true,handover:'2028',img:IMG.futur}]},
- {id:'redsea',shortName:'Red Sea',status:'soon',img:IMG.beach,filters:['soon','redSeaGiga'],name:'Red Sea Global Zone',region:'Tabuk Region',priceFrom:null,launchShort:'Opens Q2, 2026',area:'28,000 km²',est:'2026',
-  about:'A regenerative luxury destination across a pristine archipelago, powered 100% by renewables. Hospitality-led investment products around <b>Shura Island</b> and the new Red Sea International Airport.',
-  airport:'Red Sea International (RSI)',airportDist:'15 km · 18 min',landmarks:['Shura Island','Ummahat Islands','Desert Rock Resort'],
-  timeline:[['First resorts open','2023','done'],['RSI international operations','2025','done'],['Phase 2 islands','2026','current'],['Investor products launch','Q2 2026','next']],
-  projects:[{id:'p-rs1',name:'Shura Bay Branded Villas',type:'Hospitality — EOI',loc:'Shura Island',price:null,roi:null,units:null,offplan:true,handover:'2027',img:IMG.beach}]},
- {id:'diriyah',shortName:'Diriyah',status:'soon',img:IMG.heritage,filters:['soon','riyadh','redSeaGiga'],name:'Diriyah Gate District',region:'Riyadh',priceFrom:null,launchShort:'Opens Q1, 2027',area:'14 km²',est:'2027',
-  about:'The birthplace of the Kingdom reimagined as a Najdi-style cultural district around <b>At-Turaif</b>, a UNESCO World Heritage site. Boutique hospitality, museums and premium residential quarters.',
-  airport:'King Khalid International (RUH)',airportDist:'35 km · 30 min',landmarks:['At-Turaif','Bujairi Terrace','Wadi Hanifah'],
-  timeline:[['Bujairi Terrace open','2022','done'],['Infrastructure & squares','2025','current'],['Residential registrations','Q1 2027','next'],['District completion','2030','next']],
-  projects:[{id:'p-dir1',name:'Wadi Hanifah Courtyards',type:'Najdi Residences — EOI',loc:'Diriyah, Riyadh',price:null,roi:null,units:null,offplan:true,handover:'2028',img:IMG.heritage}]}
+const V=(u,extra)=>u+'&'+extra; /* distinct crop/flip variant of a base photo */
+
+const CATS=[
+ ['giga','Mega Cities','Flagship national developments like NEOM and Qiddiya'],
+ ['holy','Holy Cities','Zones within Makkah and Madinah'],
+ ['economic','Economic Zones','Designated zones with dedicated investment incentives, like KAEC'],
+ ['geo','City & Urban Zones','City-level geographic zones and urban boundaries']
 ];
+const catName=k=>(CATS.find(c=>c[0]===k)||['','—'])[1];
+const CITIES=['Riyadh','Jeddah','Makkah Region','Jazan Region','Eastern Province','Tabuk Region','Madinah Region'];
+const BUDGETS=[[null,'Any budget'],[100000,'Up to $100K'],[150000,'Up to $150K'],[250000,'Up to $250K'],[500000,'Up to $500K'],[1000000,'Up to $1M']];
+const SORTS=[['recommended','Recommended'],['roi','Highest ROI'],['yield','Rental yield'],['gain','Capital gain'],['price','Lowest price'],['newest','Newest']];
+const STAGES=[['all','All'],['ready','Ready'],['soon','Coming soon']];
+/* what the map pills display — deliberately separate from list ordering */
+const MAPVIEWS=[['price','Investment amount'],['roi','ROI'],['yield','Rental yield'],['gain','Capital gain'],['name','Location name']];
+
+/* Zones: id, name, category, city/region, stage, established year, opening date, price?, yield%?, gain%?, thumbnail, pinned, boundary (in ZGEO_DEF; r:null = not traced yet) */
+let ZONES=[];  /* populated at boot from assets/zones.json (real REGA zones) */
+
+/* Projects: id, zoneId (only KAFD has a real tagged project), name, type, developer, price, ROI%, units, stage, location, thumbnail */
+const PROJECTS=[
+ {id:'pr-kafd1',zoneId:'kafd',name:'KAFD Gate Towers',type:'Apartments',developer:'KAFD DMC',city:'Riyadh',loc:'KAFD, Riyadh',price:258000,roi:6.2,units:24,offplan:false,handover:'Ready',img:V(IMG.glass,'flip=h&crop=top'),c:[46.649,24.762]},
+ {id:'pr-1',zoneId:null,name:'Emerald Bay Residences',type:'Apartments',developer:'Emaar EC',city:'Makkah Region',loc:'Bay La Sun, KAEC',price:172000,roi:6.8,units:18,offplan:true,handover:'Q4 2026',img:V(IMG.cityDusk,'crop=bottom'),c:[39.05,22.39]},
+ {id:'pr-2',zoneId:null,name:'AeroLink Warehouses',type:'Grade-A Logistics',developer:'LogiPark KSA',city:'Riyadh',loc:'North Riyadh',price:219000,roi:8.1,units:14,offplan:false,handover:'Ready',img:V(IMG.port,'flip=h'),c:[46.79,24.93]},
+ {id:'pr-3',zoneId:null,name:'Juman Marina Villas',type:'Villas',developer:'Emaar EC',city:'Makkah Region',loc:'Juman District, KAEC',price:306000,roi:5.9,units:2,offplan:true,handover:'Q2 2027',img:V(IMG.coast,'flip=h'),c:[39.13,22.47]},
+ {id:'pr-4',zoneId:null,name:'Harbourside Industrial Park',type:'Industrial Plots',developer:'Jazan Dev Co',city:'Jazan Region',loc:'Jazan Port area',price:104000,roi:8.6,units:21,offplan:false,handover:'Ready',img:V(IMG.port,'crop=left'),c:[42.51,16.83]},
+ {id:'pr-5',zoneId:null,name:'Obhur Beachfront Lofts',type:'Serviced Lofts',developer:'ROSHN',city:'Jeddah',loc:'Obhur, Jeddah',price:149000,roi:7.1,units:11,offplan:true,handover:'Q1 2027',img:V(IMG.beach,'crop=left'),c:[39.09,21.77]}
+];
+
 const SERVICES=[
  {n:'Visit KSA',premium:true,d:'End-to-end facilitation of your Saudi Arabia investor visit — from visa and travel logistics to site visits and expert sessions.',icon:'M10.5 20.5 9 15l-5.5-1.5L21 3.5l-4 17-4.5-5.5z'},
  {n:'Investor Residency',premium:true,d:'Premium Residency and investor visa guidance with document preparation and application tracking.',icon:'M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7z'},
  {n:'Financing & Mortgages',premium:false,d:'Pre-approved financing plans from partner banks, tailored to non-resident and resident investors.',icon:'M3 10h18M3 10l9-6 9 6M5 10v9h14v-9M9.5 19v-5h5v5'},
  {n:'Legal & Escrow',premium:false,d:'REGA-compliant contracts, escrow accounts and title transfer handled by vetted partners.',icon:'M12 3v18M8 21h8M5 7l7-4 7 4M5 7l-2 6c0 1.7 1.8 3 4 3s4-1.3 4-3L9 7M15 7l-2 6c0 1.7 1.8 3 4 3s4-1.3 4-3l-2-6'}
 ];
-const CHIPS=[['all','All'],['ready','Ready to Invest'],['soon','Coming Soon'],['riyadh','Riyadh'],['jeddah','Jeddah'],['redSeaGiga','Red Sea & Giga'],['economic','Economic Zones']];
 
 /* ---------- HELPERS ---------- */
 const zoneById=id=>ZONES.find(z=>z.id===id);
 const fmtK=n=>n>=1e6?`$ ${(n/1e6).toFixed(1)}M`:`$ ${Math.round(n/1e3)} K`;
 const fmtFull=n=>`$ ${(+n).toLocaleString('en-US')}`;
-const zShort=z=>z.shortName, zRegion=z=>z.region, zName=z=>z.name;
+const zProjects=z=>PROJECTS.filter(p=>p.zoneId===z.id);
+const zROI=z=>z.yieldPct!=null&&z.gainPct!=null?+(z.yieldPct+z.gainPct).toFixed(1):(z.yieldPct!=null?z.yieldPct:z.gainPct);
 const ICON_UNLOCK='<path d="M7 10.5V7.2A4.8 4.8 0 0 1 16.4 6"/><rect x="4.3" y="10.5" width="15.4" height="9.7" rx="2.3"/><path d="M12 14v2.4"/>';
 const ICON_CLOCK='<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v5l3.1 1.9"/>';
 function statusSvg(z,cls){const p=z.status==='ready'?ICON_UNLOCK:ICON_CLOCK;const c=z.status==='ready'?'var(--status-ready)':'var(--status-soon)';return `<svg class="${cls||''}" viewBox="0 0 24 24" style="stroke:${c};fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round">${p}</svg>`;}
@@ -577,10 +799,41 @@ const statusPill=z=>`<span class="pill pill--${z.status}">${statusSvg(z,'picon')
 const pinI='<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10z"/><circle cx="12" cy="10.6" r="2.4"/></svg>';
 const phoneI='<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.27a2 2 0 0 1 2.1-.45c.9.34 1.8.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
 const waI='<svg viewBox="0 0 24 24"><path d="M3 21l1.4-4.1A8.5 8.5 0 1 1 7.6 20z"/><path d="M9 9.5c0 4 2.5 6 5.5 6.5l1-1.5-2-1.5-1 .5c-1-.5-1.5-1-2-2l.5-1L9.5 8.5z"/></svg>';
+const bldgI='<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 9h3a2 2 0 0 1 2 2v10M3 21h19M8.5 7h2M8.5 11h2M8.5 15h2"/></svg>';
 
 /* ---------- STATE ---------- */
-let FILTER='all', MODE='list', SELECTED=null, STACK=['home'];
-const matchFilter=z=>FILTER==='all'||z.filters.includes(FILTER);
+const STATE={q:'',cats:[],cities:[],budget:null,stage:'all',sort:'recommended',mapv:'price',loaded:6,pinnedOnly:false,taggedOnly:false,area:null};
+function zoneMatch(z){
+ if(STATE.cats.length&&!STATE.cats.includes(z.cat))return false;
+ if(STATE.cities.length&&!STATE.cities.includes(z.city))return false;
+ if(STATE.stage!=='all'&&z.status!==STATE.stage)return false;
+ if(STATE.budget!=null&&(z.priceFrom==null||z.priceFrom>STATE.budget))return false;
+ if(STATE.pinnedOnly&&!z.pinned)return false;
+ if(STATE.taggedOnly&&!zProjects(z).length)return false;
+ if(STATE.q&&!((z.name+' '+z.shortName+' '+z.city).toLowerCase().includes(STATE.q.toLowerCase())))return false;
+ if(STATE.area){const d=ZGEO_DEF[z.id];if(!d||!STATE.area.contains(d.c))return false;}
+ return true;
+}
+function projMatch(p){
+ if(STATE.cats.length&&!(p.zoneId&&STATE.cats.includes(zoneById(p.zoneId).cat)))return false;
+ if(STATE.cities.length&&!STATE.cities.includes(p.city))return false;
+ if(STATE.stage==='ready'&&p.offplan)return false;
+ if(STATE.stage==='soon'&&!p.offplan)return false;
+ if(STATE.budget!=null&&(p.price==null||p.price>STATE.budget))return false;
+ if(STATE.q&&!((p.name+' '+p.loc+' '+p.city).toLowerCase().includes(STATE.q.toLowerCase())))return false;
+ if(STATE.area&&!STATE.area.contains(p.c))return false;
+ return true;
+}
+function sortList(arr,type){
+ const key=STATE.sort,a=arr.slice();
+ if(key==='recommended'){if(type==='zone')a.sort((x,y)=>((y.pinned?1:0)-(x.pinned?1:0))||((x.status==='ready'?0:1)-(y.status==='ready'?0:1)));return a;}
+ if(key==='newest'){if(type==='zone')a.sort((x,y)=>y.est-x.est);return a;}
+ if(key==='price'){const val=type==='zone'?(z=>z.priceFrom):(p=>p.price);
+  a.sort((x,y)=>{const vx=val(x),vy=val(y);if(vx==null&&vy==null)return 0;if(vx==null)return 1;if(vy==null)return -1;return vx-vy;});return a;}
+ const val=type==='zone'?{roi:zROI,yield:z=>z.yieldPct,gain:z=>z.gainPct}[key]:(p=>p.roi);
+ a.sort((x,y)=>{const vx=val(x),vy=val(y);if(vx==null&&vy==null)return 0;if(vx==null)return 1;if(vy==null)return -1;return vy-vx;});
+ return a;
+}
 
 /* ---------- NAV / ROUTER ---------- */
 const NAV=[['home','Home',1],['explore','Explore',1],['projects','Projects',0],['services','Services',0],['more','More',1]];
@@ -590,135 +843,660 @@ function buildNav(){
   $('#nav-links').innerHTML=NAV.map(([id,l,on])=>on?`<a data-nav="${id}" onclick="go('${id}')">${l}${id==='explore'?'<span class="newtag">New</span>':''}</a>`:`<span class="na">${l}</span>`).join('');
 }
 function go(id){
-  STACK.push(id);
   $$('.screen').forEach(s=>s.classList.remove('active'));
   $('#screen-'+id).classList.add('active');
   $$('#nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===id));
-  $('#view-toggle').style.display=id==='explore'?'inline-flex':'none';
   window.scrollTo(0,0);
-  if(id==='explore'&&MODE==='map'){ensureMap();requestAnimationFrame(()=>{if(MAP)MAP.resize();});}
+  if(id==='explore'){ensureMap();requestAnimationFrame(()=>{if(MAP)MAP.resize();});}
 }
-function openZone(id){renderDetail(zoneById(id));$$('.screen').forEach(s=>s.classList.remove('active'));$('#screen-detail').classList.add('active');$$('#nav-links a').forEach(a=>a.classList.remove('active'));$('#view-toggle').style.display='none';window.scrollTo(0,0);}
+function openZone(id){$$('.screen').forEach(s=>s.classList.remove('active'));$('#screen-detail').classList.add('active');$$('#nav-links a').forEach(a=>a.classList.remove('active'));renderDetail(zoneById(id));window.scrollTo(0,0);}
 function toast(m){$('#toast-txt').textContent=m;$('#toast').classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>$('#toast').classList.remove('show'),2400);}
 function railScroll(id,d){document.getElementById(id).scrollBy({left:d*340,behavior:'smooth'});}
 
+/* ---------- HOME ENTRY POINTS ---------- */
+function exploreWith(o){
+ Object.assign(STATE,{q:'',cats:[],cities:[],budget:null,stage:'all',sort:'recommended',layer:'all',loaded:6,pinnedOnly:false,taggedOnly:false,area:null},o);
+ const q=$('#tb-q');if(q)q.value='';
+ SELECTED=null;SELECTED_P=null;
+ renderCats();renderTopbar();renderSortChips();renderStage();renderMapView();refresh();
+ go('explore');
+ if(o.budget)toast(`Showing zones up to ${fmtK(o.budget)}`);else if(o.sort==='roi')toast('Sorted by highest ROI');
+}
+function qaBudgetToggle(){const el=$('#qa-budget');const show=el.style.display==='none';el.style.display=show?'inline-flex':'none';if(show)$('#qa-budget-in').focus();}
+function qaBudgetGo(){const v=+$('#qa-budget-in').value;if(!(v>0)){toast('Enter a budget first');return;}exploreWith({budget:v});}
+
 /* ---------- CARDS ---------- */
-function projCardHTML(p,zoneId){
-  const soon=p.price==null;
-  return `<article class="pcard" onclick="openZone('${zoneId}')">
-    <div class="pimg" style="background-image:url('${p.img}')"><div class="badges">
+function projCardHTML(p,row){
+  const isRow=row===true;
+  const perf=['roi','yield','gain'].includes(STATE.sort);
+  const open=p.zoneId?`openZone('${p.zoneId}')`:`toast('Project pages are coming to this prototype soon')`;
+  const img=`<div class="pimg" style="background-image:url('${p.img}')"><div class="badges">
       <span class="badge ${p.offplan?'plan':'ready'}">${p.offplan?'Off-Plan':'Ready'}</span>
-      ${p.units?`<span class="badge units">${p.units} Units</span>`:`<span class="badge units">EOI</span>`}</div></div>
-    <div class="pbody"><div class="nm">${p.name}</div><div class="ty">${p.type}</div>
+      ${isRow?'':`<span class="badge units">${p.units} Units</span>`}</div></div>`;
+  const body=`<div class="pbody">${isRow?`<div class="proj-eyebrow">${bldgI}Project</div>`:''}<div class="nm">${p.name}</div><div class="ty">${p.type}${p.developer?' · '+p.developer:''}${isRow?` · ${p.units} units`:''}</div>
       <div class="loc">${pinI}${p.loc}</div>
-      <div class="price-l">${soon?'Registration':'Starting from'}</div>
-      <div class="price">${soon?`<span class="soon">${p.handover}</span>`:`${fmtK(p.price)} <span class="roi">ROI: <b>~${p.roi}%</b> ↗</span>`}</div>
+      ${perf
+        ?`<div class="price-l">Est. return</div>
+      <div class="price"><span style="color:var(--primary)">~${p.roi}% ROI</span> <span class="roi">From ${fmtK(p.price)}</span></div>`
+        :`<div class="price-l">Starting from</div>
+      <div class="price">${fmtK(p.price)} <span class="roi">ROI: <b>~${p.roi}%</b> ↗</span></div>`}
+    </div>`;
+  const foot=`<div class="pfoot"><button class="icon-btn" onclick="event.stopPropagation();toast('Calling advisor…')">${phoneI}</button><button class="icon-btn" onclick="event.stopPropagation();toast('Opening WhatsApp…')">${waI}</button><button class="enquire" onclick="event.stopPropagation();openModal('query','${p.zoneId||''}')">Enquire Now</button></div>`;
+  return isRow
+    ?`<article class="pcard pcard--row" onclick="${open}" onmouseenter="hoverProj('${p.id}',1)" onmouseleave="hoverProj('${p.id}',0)">${img}<div class="pmain">${body}${foot}</div></article>`
+    :`<article class="pcard" onclick="${open}">${img}${body}${foot}</article>`;
+}
+function zoneMetricHTML(z){
+  const s=STATE.sort;
+  const opens=z.opens?`<span class="zc-soon">${z.opens}</span>`:'';
+  if(s==='yield')return z.yieldPct!=null?`<span class="zc-num">${z.yieldPct}%</span><span class="zc-lbl">Est. rental yield</span>`:opens;
+  if(s==='gain')return z.gainPct!=null?`<span class="zc-num">${z.gainPct}%</span><span class="zc-lbl">Est. capital gain (12mo)</span>`:opens;
+  if(s==='roi'){const r=zROI(z);return r!=null?`<span class="zc-num grn">ROI ~${r}%</span>`:opens;}
+  if(z.priceFrom!=null){const r=zROI(z);return `<span class="zc-num">From ${fmtK(z.priceFrom)}</span>${r!=null?`<span class="zc-roi">ROI: <b>~${r}%</b></span>`:''}`;}
+  return opens;
+}
+function zoneStatsHTML(z){
+  const s=STATE.sort,parts=[];
+  const pc=zProjects(z).length;
+  if(pc)parts.push(`${pc} project${pc>1?'s':''}`);
+  if(s!=='newest')parts.push(`Est. ${z.est}`);
+  if(z.priceFrom!=null&&(s==='roi'||s==='yield'||s==='gain'))parts.push(`From ${fmtK(z.priceFrom)}`);
+  if(z.yieldPct!=null&&s!=='yield'&&s!=='roi')parts.push(`Yield ${z.yieldPct}%`);
+  if(z.gainPct!=null&&s!=='gain'&&s!=='roi')parts.push(`Gain ${z.gainPct}%`);
+  return parts.slice(0,3).map(p=>`<span>${p}</span>`).join('<i>·</i>');
+}
+function zoneCardHTML(z){
+  return `<article class="zc ${SELECTED===z.id?'sel':''}" id="zc-${z.id}" onclick="openZone('${z.id}')" onmouseenter="hoverZone('${z.id}',1)" onmouseleave="hoverZone('${z.id}',0)">
+    <div class="zc-img" style="background-image:url('${z.img}')">
+      <span class="type-tag">Zone</span>
+      <span class="zbadge" title="${z.status==='ready'?'Ready to invest':'Coming soon'}">${statusSvg(z,'zi')}</span>
+      <div class="zc-scrim"><div class="zc-reg">${z.city} · ${catName(z.cat)}</div><div class="zc-name">${z.shortName}</div></div>
     </div>
-    <div class="pfoot"><button class="icon-btn" onclick="event.stopPropagation();toast('Calling advisor…')">${phoneI}</button><button class="icon-btn" onclick="event.stopPropagation();toast('Opening WhatsApp…')">${waI}</button><button class="enquire" onclick="event.stopPropagation();openModal('query','${zoneId}')">Enquire Now</button></div>
+    <div class="zc-foot"><div class="zc-main">${zoneMetricHTML(z)}</div><div class="zc-stats">${zoneStatsHTML(z)}</div></div>
   </article>`;
 }
-function zoneCardHTML(z,wide){
-  const soon=z.status!=='ready';
-  return `<a class="zcard ${wide?'wide':''}" onclick="openZone('${z.id}')">
-    <div class="zimg" style="background-image:url('${z.img}')"></div>
-    <span class="zbadge">${statusSvg(z,'zi')}</span>
-    <div class="zbody"><div class="zregion">${z.region}</div><div class="zname">${z.shortName}</div>
-      <div class="zprice">${soon?`<span class="soon">${z.launchShort}</span>`:`From ${fmtK(z.priceFrom)} · ${z.projects.length} projects`}</div></div>
-  </a>`;
+
+/* ---------- EXPLORE: TOP BAR ---------- */
+function ddToggle(k){const el=$('#dd-'+k);const open=el.classList.contains('open');$$('.dd').forEach(d=>d.classList.remove('open'));if(!open)el.classList.add('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))$$('.dd').forEach(d=>d.classList.remove('open'));});
+function tgArr(key,val,on){const a=STATE[key];const i=a.indexOf(val);if(on&&i<0)a.push(val);if(!on&&i>=0)a.splice(i,1);STATE.loaded=6;refresh();}
+function setBudget(v){STATE.budget=v;STATE.loaded=6;refresh();$$('.dd').forEach(d=>d.classList.remove('open'));renderTopbar();}
+function setMore(key,on){STATE[key]=on;STATE.loaded=6;refresh();}
+function onSearch(v){STATE.q=v.trim();STATE.loaded=6;refresh();}
+function renderCats(){
+  const el=$('#cat-chips');if(!el)return;
+  el.innerHTML=CATS.map(([k,l])=>`<button class="cat-chip ${STATE.cats.includes(k)?'on':''}" onclick="toggleCat('${k}')">${l}</button>`).join('');
+}
+function toggleCat(k){const a=STATE.cats,i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);STATE.loaded=6;STATE.area=null;renderCats();refresh();if(SELECTED&&!zoneMatch(zoneById(SELECTED)))mapCardClose();}
+function renderTopbar(){
+  $('#ddp-budget').innerHTML=BUDGETS.map(([v,l])=>`<div class="dd-row" onclick="setBudget(${v})"><span class="dd-t" style="${STATE.budget===v?'color:var(--primary);font-weight:800':''}">${l}</span></div>`).join('');
+  updateDDLabels();
+}
+function budgetLabel(){const p=BUDGETS.find(b=>b[0]===STATE.budget);return p?p[1]:'Up to '+fmtK(STATE.budget);}
+function updateDDLabels(){
+  const chev='<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+  const set=(id,html,active,cnt)=>{const b=$('#ddb-'+id);if(!b)return;b.classList.toggle('has',!!active);b.innerHTML=html+(cnt?` <span class="cnt">${cnt}</span>`:'')+chev;};
+  set('budget',STATE.budget!=null?budgetLabel():'Budget',STATE.budget!=null,0);
+}
+function renderSortChips(){
+  const p=$('#ddp-sort');if(!p)return;
+  p.innerHTML=SORTS.map(([k,l])=>`<div class="dd-row" onclick="setSort('${k}')"><span class="dd-t" style="${STATE.sort===k?'color:var(--primary);font-weight:800':''}">${l}</span></div>`).join('');
+  const b=$('#ddb-sort');
+  if(b)b.innerHTML=((SORTS.find(s=>s[0]===STATE.sort)||[])[1]||'Recommended')+'<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+}
+function renderMapView(){
+  const p=$('#ddp-mapv');if(!p)return;
+  p.innerHTML=`<div class="dd-note">Show on map</div>`+MAPVIEWS.map(([k,l])=>`<div class="dd-row" onclick="setMapView('${k}')"><span class="dd-t" style="${STATE.mapv===k?'color:var(--primary);font-weight:800':''}">${l}</span></div>`).join('');
+  const b=$('#ddb-mapv');
+  if(b)b.innerHTML=`<span style="color:var(--g500);font-weight:600">Show</span> ${((MAPVIEWS.find(m=>m[0]===STATE.mapv)||[])[1]||'Investment amount')}<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
+}
+function setMapView(k){STATE.mapv=k;renderMapView();refreshBadges();$$('.dd').forEach(d=>d.classList.remove('open'));}
+function renderStage(){$('#stage-toggle').innerHTML=STAGES.map(([k,l])=>`<button class="${STATE.stage===k?'on':''}" onclick="setStage('${k}')">${l}</button>`).join('');}
+function setSort(k){STATE.sort=k;renderSortChips();renderDrawer();$$('.dd').forEach(d=>d.classList.remove('open'));}
+function setStage(k){STATE.stage=k;STATE.loaded=6;renderStage();refresh();}
+function loadMore(){STATE.loaded+=6;renderDrawer();}
+function refresh(){renderDrawer();updateDDLabels();mapSync();}
+
+/* ---------- EXPLORE: DRAWER ---------- */
+/* projects are a zone-level entity — they only appear once you've focused a single zone */
+function projectsForZone(z){
+  const d=ZGEO_DEF[z.id];
+  return PROJECTS.filter(p=>{
+    if(!projMatch(p))return false;
+    if(p.zoneId===z.id)return true;                 // tagged
+    if(d&&d.geom&&pointInZone(p.c,z.id))return true; // inside the polygon
+    if(d){const dx=p.c[0]-d.c[0],dy=p.c[1]-d.c[1];if(dx*dx+dy*dy<0.09)return true;} // nearby (~30km)
+    return false;
+  });
+}
+function renderDrawer(){
+  const list=$('#drawer-list');if(!list)return;
+  /* focus mode — one zone in view: show its projects, not the zone list */
+  if(FOCUS&&zoneById(FOCUS)&&zoneMatch(zoneById(FOCUS))){
+    const z=zoneById(FOCUS),projs=sortList(projectsForZone(z),'proj');
+    let h=`<div class="focus-bar"><button class="focus-back" onclick="clearFocus()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>All zones</button></div>`;
+    h+=`<div class="focus-zonecard">${zoneCardHTML(z)}</div>`;
+    h+=`<div class="focus-lbl">Inside / nearby projects${projs.length?` · ${projs.length}`:''}</div>`;
+    if(projs.length){
+      h+=projs.map(p=>projCardHTML(p,true)).join('');
+    }else{
+      h+=`<div class="empty-state"><div class="es-ic"><svg viewBox="0 0 24 24"><path d="M4 21V6.5l7-3.5 7 3.5V21M3 21h16M8.5 21v-4h5v4M8 9.5h.01M12 9.5h.01M8 13h.01M12 13h.01"/></svg></div><div class="es-t">No projects listed yet in ${z.shortName} — this zone is still in vision stage.</div></div>`;
+    }
+    list.innerHTML=h;
+    const zc=$('#zones-count');if(zc)zc.textContent=`${z.name} · ${projs.length} project${projs.length===1?'':'s'}`;
+    return;
+  }
+  /* browse mode — zones only */
+  const zAll=ZONES.filter(zoneMatch);
+  const zBatch=sortList(zAll.slice(0,STATE.loaded),'zone');
+  let h=zBatch.map(zoneCardHTML).join('')||`<div class="empty">No zones match these filters.</div>`;
+  if(zAll.length>STATE.loaded)h+=`<button class="load-more" onclick="loadMore()">Load ${Math.min(6,zAll.length-STATE.loaded)} more zones · ${zAll.length-STATE.loaded} remaining</button>`;
+  list.innerHTML=h;
+  const zc=$('#zones-count');if(zc)zc.textContent=`${zAll.length} zones · Saudi Arabia`;
 }
 
-/* ---------- RENDER SCREENS ---------- */
-function renderHome(){
-  const feat=ZONES.flatMap(z=>z.projects.map(p=>({p,z}))).filter(o=>o.p.price!=null).slice(0,6);
-  $('#home-rail').innerHTML=feat.map(o=>projCardHTML(o.p,o.z.id)).join('');
+/* ---------- MAP (MapLibre) ---------- */
+let MAP=null,MAP_READY=false,MARKERS={},PMARKERS={},SELECTED=null,SELECTED_P=null,BASE='dark',PROGRAMMATIC=false,USER_MOVE=false,PENDING=null,FOCUS=null;
+const STYLES={dark:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',light:'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json'};
+const Z_COLOR=['match',['get','status'],'ready','#35C17B','soon','#E8A33D','#888888'];
+function ensureMap(){
+  if(MAP||typeof maplibregl==='undefined')return;
+  MAP=new maplibregl.Map({container:'mbmap',style:STYLES.dark,center:[43.6,23.8],zoom:4.4,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
+  MAP.touchZoomRotate.disableRotation();
+  MAP.on('load',()=>{
+    setupLayers();buildMarkers();MAP_READY=true;mapSync();refreshBadges();fitAll(false);
+    MAP.on('click','zones-fill',e=>{if(e.features&&e.features[0])zoneTap(e.features[0].properties.id);});
+    MAP.on('mouseenter','zones-fill',()=>{MAP.getCanvas().style.cursor='pointer';});
+    MAP.on('mouseleave','zones-fill',()=>{MAP.getCanvas().style.cursor='';});
+    MAP.on('click',e=>{if(!e._stopped&&TEASER_PINNED){hideTeaser(true);}});
+    if(PENDING){const f=PENDING;PENDING=null;setTimeout(f,250);}
+  });
+  MAP.on('movestart',e=>{const t=e.originalEvent&&e.originalEvent.type;if(t&&t!=='resize')USER_MOVE=true;});
+  MAP.on('zoom',updateDensity);
+  MAP.on('moveend',()=>{
+    buildMarkers();
+    if(USER_MOVE){USER_MOVE=false;if(!PROGRAMMATIC){STATE.area=MAP.getBounds();STATE.loaded=6;}}
+    /* recompute which single zone (if any) now dominates the view */
+    const prev=FOCUS;FOCUS=computeFocus();
+    if(FOCUS!==prev){SELECTED=FOCUS;setSelectedState(FOCUS);markerSel();}
+    renderDrawer();
+  });
 }
-function renderChips(){$('#chips').innerHTML=CHIPS.map(([k,l])=>{const ic=k==='ready'?statusSvg({status:'ready'},'cicon'):k==='soon'?statusSvg({status:'soon'},'cicon'):'';return `<button class="chip ${FILTER===k?'active':''}" onclick="setFilter('${k}')">${ic}${l}</button>`;}).join('');}
-function renderZones(){const list=ZONES.filter(matchFilter);$('#zones-count').textContent=`${list.length} investment zones · Saudi Arabia`;$('#zgrid').innerHTML=list.map((z,i)=>zoneCardHTML(z,i===0&&list.length!==2)).join('')||`<div class="empty" style="grid-column:1/-1">No zones match this filter.</div>`;}
-function setFilter(f){FILTER=f;renderChips();renderZones();applyZoneFilter();if(SELECTED&&!matchFilter(zoneById(SELECTED)))mapCardClose();}
-function renderProjects(){const all=ZONES.flatMap(z=>z.projects.map(p=>({p,z})));$('#proj-count').textContent=`Showing ${all.length} projects across ${ZONES.length} zones`;$('#proj-grid').innerHTML=all.map(o=>projCardHTML(o.p,o.z.id)).join('');}
+function setupLayers(){
+  if(MAP.getSource('zones'))return;
+  MAP.addSource('zones',{type:'geojson',data:ZONE_FC});
+  MAP.addLayer({id:'zones-glow',type:'line',source:'zones',layout:{'line-join':'round'},paint:{'line-color':Z_COLOR,'line-width':11,'line-blur':9,'line-opacity':['case',['boolean',['feature-state','selected'],false],0.6,0]}});
+  MAP.addLayer({id:'zones-fill',type:'fill',source:'zones',paint:{'fill-color':Z_COLOR,'fill-opacity':['case',['boolean',['feature-state','selected'],false],0.34,['boolean',['feature-state','hover'],false],0.26,['match',['get','status'],'soon',0.10,0.16]]}});
+  MAP.addLayer({id:'zones-line-ready',type:'line',source:'zones',filter:['==',['get','status'],'ready'],layout:{'line-join':'round'},paint:{'line-color':'#35C17B','line-width':['case',['boolean',['feature-state','selected'],false],2.8,1.6]}});
+  MAP.addLayer({id:'zones-line-soon',type:'line',source:'zones',filter:['==',['get','status'],'soon'],layout:{'line-join':'round'},paint:{'line-color':'#E8A33D','line-width':['case',['boolean',['feature-state','selected'],false],2.8,1.6],'line-dasharray':[2.4,1.8]}});
+}
+function withProg(fn){PROGRAMMATIC=true;fn();MAP.once('idle',()=>{PROGRAMMATIC=false;});}
+/* one value per pill — falls back to the name rather than inventing a number */
+function zoneBadgeText(z){
+  const v=STATE.mapv;
+  if(v==='name')return z.shortName;
+  if(v==='roi'){const r=zROI(z);return r!=null?`~${r}%`:null;}
+  if(v==='yield')return z.yieldPct!=null?`${z.yieldPct}%`:null;
+  if(v==='gain')return z.gainPct!=null?`${z.gainPct}%`:null;
+  return z.priceFrom!=null?fmtK(z.priceFrom):null;
+}
+const ZONE_ICON='<svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg>';
+function zMarkerHTML(z){
+  const b=zoneBadgeText(z)||z.shortName;
+  return `<span class="pill-m"><svg class="zi ${z.status}" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg>${b}</span>`;
+}
+function pMarkerHTML(p){
+  const v=STATE.mapv;
+  const b=v==='name'?p.name:(v==='roi'||v==='yield'||v==='gain')?`~${p.roi}%`:fmtK(p.price);
+  return `<span class="pill-m">${bldgI}${b}</span>`;
+}
+function makeZoneMarker(z){
+  const d=ZGEO_DEF[z.id];if(!d)return null;
+  const el=document.createElement('div');el.className='zmarker';
+  el.innerHTML=zMarkerHTML(z);
+  el.addEventListener('click',ev=>{ev.stopPropagation();zoneTap(z.id);});
+  el.addEventListener('mouseenter',()=>showZoneTeaser(z,false));
+  el.addEventListener('mouseleave',scheduleHideTeaser);
+  return new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(d.c).addTo(MAP);
+}
+/* ---- grid clustering: headline zones stay pinned, the mass clubs into count bubbles ---- */
+const CLUST={};
+/* coarse cells when zoomed out (few big buckets) → fine cells up close (individual pins) */
+function cellSize(){const z=MAP.getZoom();return z<5.5?150:z<7?105:z<8.5?78:62;}
+function buildMarkers(){
+  if(!MAP)return;
+  const b=MAP.getBounds(), CELL=cellSize();
+  const inView=ZONES.filter(z=>{const d=ZGEO_DEF[z.id];return d&&zoneMatch(z)&&b.contains(d.c);});
+  const wantZ=new Set(), wantC={};
+  const cellKey=z=>{const pt=MAP.project(ZGEO_DEF[z.id].c);return Math.floor(pt.x/CELL)+'_'+Math.floor(pt.y/CELL);};
+  /* pinned (giga/economic) zones always get their own named pin — reserve their cell
+     so a cluster centroid can never be computed to land on top of a named pin */
+  const pinnedByCell={};
+  inView.forEach(z=>{
+    if(!z.pinned)return;
+    wantZ.add(z.id);
+    const k=cellKey(z);(pinnedByCell[k]=pinnedByCell[k]||[]).push(z.id);
+  });
+  const cells={};
+  inView.forEach(z=>{
+    if(z.pinned)return;
+    let k=cellKey(z);
+    if(pinnedByCell[k]){
+      /* this cell is taken by a named pin — spill into a free neighbour instead of overlapping it */
+      const [cx,cy]=k.split('_').map(Number);
+      const nbrs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]];
+      const free=nbrs.map(([dx,dy])=>`${cx+dx}_${cy+dy}`).find(nk=>!pinnedByCell[nk]);
+      k=free||k;
+    }
+    (cells[k]=cells[k]||[]).push(z);
+  });
+  Object.entries(cells).forEach(([k,mem])=>{
+    if(mem.length===1){wantZ.add(mem[0].id);return;}
+    const c=[mem.reduce((s,z)=>s+ZGEO_DEF[z.id].c[0],0)/mem.length,
+             mem.reduce((s,z)=>s+ZGEO_DEF[z.id].c[1],0)/mem.length];
+    wantC[k]={n:mem.length,members:mem,center:c};
+  });
+  if(SELECTED)wantZ.add(SELECTED);
+  /* diff individual zone pins */
+  Object.keys(MARKERS).forEach(id=>{if(!wantZ.has(id)){MARKERS[id].remove();delete MARKERS[id];}});
+  wantZ.forEach(id=>{if(!MARKERS[id]){const z=zoneById(id),m=z&&makeZoneMarker(z);if(m)MARKERS[id]=m;}});
+  /* clusters are screen-space, so rebuild them fresh each pass */
+  Object.keys(CLUST).forEach(k=>{CLUST[k].remove();delete CLUST[k];});
+  Object.entries(wantC).forEach(([k,info])=>{CLUST[k]=makeCluster(info);});
+  /* projects */
+  PROJECTS.forEach(p=>{
+    if(!PMARKERS[p.id]){const el=document.createElement('div');el.className='pmarker';el.innerHTML=pMarkerHTML(p);
+      el.addEventListener('click',ev=>{ev.stopPropagation();projTap(p.id);});
+      el.addEventListener('mouseenter',()=>showProjTeaser(p));
+      el.addEventListener('mouseleave',scheduleHideTeaser);
+      PMARKERS[p.id]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(p.c).addTo(MAP);}
+    PMARKERS[p.id].getElement().style.display=projMatch(p)?'':'none';});
+  resolveMarkerCollisions();
+  markerSel();
+}
+function makeCluster(info){
+  const el=document.createElement('div');el.className='cluster';el.title=`${info.n} zones — click to expand`;
+  el.innerHTML=`${ZONE_ICON}<b>${info.n>99?'99+':info.n}</b>`;
+  el.addEventListener('click',ev=>{ev.stopPropagation();zoomToCluster(info);});
+  return new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(info.center).addTo(MAP);
+}
+/* real zones can sit only a few km apart, and a cluster's centroid can land on a pinned
+   zone's pin — nudge the lower-priority chip sideways via pixel offset (never touches the
+   real LngLat) so two labels never paint on top of each other */
+const rectsOverlap=(a,b)=>!(a.r<b.l||a.l>b.r||a.b<b.t||a.t>b.b);
+/* MAP.project(lngLat) can momentarily disagree with the marker's actual rendered transform
+   right after a jump/fit — so collision math is based only on real, measured DOM rects,
+   never on a re-derived projection, which keeps "before" and "after" self-consistent */
+function resolveMarkerCollisions(){
+  if(!MAP)return;
+  const placed=[],pad=3;
+  function place(marker,hideable){
+    marker.getElement().style.display='';
+    marker.setOffset([0,0]);
+    const r=marker.getElement().getBoundingClientRect();
+    const base={l:r.left-pad,r:r.right+pad,t:r.top-pad,b:r.bottom+pad,cx:(r.left+r.right)/2,cy:(r.top+r.bottom)/2};
+    let ox=0,oy=0,rect=base;
+    /* average the escape vector away from every rect currently overlapped, not just the nearest —
+       a chip squeezed between several neighbours needs to move away from all of them at once */
+    for(let iter=0;iter<40;iter++){
+      rect={l:base.l+ox,r:base.r+ox,t:base.t+oy,b:base.b+oy,cx:base.cx+ox,cy:base.cy+oy};
+      const hits=placed.filter(p=>rectsOverlap(rect,p));
+      if(!hits.length)break;
+      let sx=0,sy=0;
+      hits.forEach(hit=>{
+        const dx=(rect.cx-(hit.l+hit.r)/2)||(iter%2?1:-1),dy=(rect.cy-(hit.t+hit.b)/2)||1;
+        const len=Math.hypot(dx,dy)||1;
+        const overlapX=Math.min(rect.r,hit.r)-Math.max(rect.l,hit.l);
+        const overlapY=Math.min(rect.b,hit.b)-Math.max(rect.t,hit.t);
+        const push=Math.max(overlapX,overlapY,6)+4;
+        sx+=(dx/len)*push;sy+=(dy/len)*push;
+      });
+      ox+=sx/hits.length;oy+=sy/hits.length;
+    }
+    /* last resort: a chip that truly can't find room hides rather than render on top of something else */
+    if(hideable&&placed.some(p=>rectsOverlap(rect,p))){marker.getElement().style.display='none';return;}
+    if(ox||oy)marker.setOffset([ox,oy]);
+    placed.push(rect);
+  }
+  /* zone pins keep their true position; projects yield to zones; clusters (aggregate, lowest priority) yield to both */
+  Object.values(MARKERS).forEach(m=>place(m,false));
+  Object.values(PMARKERS).forEach(m=>{if(getComputedStyle(m.getElement()).display!=='none')place(m,false);});
+  Object.values(CLUST).forEach(m=>place(m,true));
+}
+function zoomToCluster(info){
+  const b=new maplibregl.LngLatBounds();info.members.forEach(z=>b.extend(ZGEO_DEF[z.id].c));
+  const target=Math.min(MAP.getZoom()+3.2,13);
+  withProg(()=>MAP.fitBounds(b,{padding:70,maxZoom:target,duration:600}));
+  MAP.once('moveend',()=>{STATE.area=MAP.getBounds();STATE.loaded=6;renderDrawer();});
+}
+function refreshBadges(){
+  if(!MAP_READY)return;
+  ZONES.forEach(z=>{const m=MARKERS[z.id];if(m)m.getElement().innerHTML=zMarkerHTML(z);});
+  PROJECTS.forEach(p=>{const m=PMARKERS[p.id];if(m)m.getElement().innerHTML=pMarkerHTML(p);});
+}
+function mapSync(){
+  if(!MAP_READY)return;
+  const matched=ZONES.filter(zoneMatch);
+  /* skip the id-literal filter when nothing is narrowed — a 900-item expression is slow */
+  const showAll=matched.length===ZONES.length;
+  const inIds=showAll?null:['in',['get','id'],['literal',matched.map(z=>z.id)]];
+  const F=(base)=>showAll?base:(base?['all',base,inIds]:inIds);
+  if(MAP.getLayer('zones-fill'))MAP.setFilter('zones-fill',F(null));
+  if(MAP.getLayer('zones-glow'))MAP.setFilter('zones-glow',F(null));
+  if(MAP.getLayer('zones-line-ready'))MAP.setFilter('zones-line-ready',F(['==',['get','status'],'ready']));
+  if(MAP.getLayer('zones-line-soon'))MAP.setFilter('zones-line-soon',F(['==',['get','status'],'soon']));
+  buildMarkers();
+  updateDensity();
+}
+/* projects only surface once the map is close enough to read them */
+function updateDensity(){
+  if(!MAP)return;
+  const pane=document.querySelector('.mappane');if(!pane)return;
+  pane.classList.toggle('farp',MAP.getZoom()<6.8);
+}
+function fcById(id){const i=FC_INDEX[id];return i===undefined?null:ZONE_FC.features[i];}
+/* walks Polygon and MultiPolygon alike */
+function zoneBounds(id){const f=fcById(id);const b=new maplibregl.LngLatBounds();
+  if(!f)return b;const walk=c=>{if(typeof c[0]==='number')b.extend(c);else c.forEach(walk);};walk(f.geometry.coordinates);return b;}
+const BBOX_CACHE={};
+function zbbox(id){if(!(id in BBOX_CACHE)){const b=zoneBounds(id);BBOX_CACHE[id]=b.isEmpty()?null:b;}return BBOX_CACHE[id];}
+/* ray-cast point-in-polygon over a MultiPolygon (outer ring minus holes) */
+function pointInRing(pt,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))inside=!inside;}return inside;}
+function pointInZone(pt,id){const f=fcById(id);if(!f)return false;return f.geometry.coordinates.some(poly=>{if(!pointInRing(pt,poly[0]))return false;for(let k=1;k<poly.length;k++)if(pointInRing(pt,poly[k]))return false;return true;});}
+/* how much of the viewport a zone's bounding box covers on screen (0–1) */
+function zoneCover(id){const bb=zbbox(id);if(!bb||!MAP)return 0;const p1=MAP.project(bb.getNorthWest()),p2=MAP.project(bb.getSouthEast());const c=MAP.getContainer();const A=c.clientWidth*c.clientHeight;if(!A)return 0;return Math.min(1,Math.abs((p2.x-p1.x)*(p2.y-p1.y))/A);}
+/* the single zone that "dominates" the current view — drives focus mode */
+const FOCUS_COVER=0.16, FOCUS_ZOOM=9;
+function computeFocus(){
+  if(!MAP_READY||!ZONES.length)return null;
+  /* explicit tap holds focus while its zone is on-screen and you're zoomed in — size-independent */
+  if(SELECTED){const d=ZGEO_DEF[SELECTED];
+    if(d&&MAP.getZoom()>=FOCUS_ZOOM&&MAP.getBounds().contains(d.c))return SELECTED;}
+  /* un-tapped manual zoom: a zone must clearly dominate the viewport to auto-focus */
+  const b=MAP.getBounds(),ctr=MAP.getCenter().toArray();
+  let best=null,bestScore=0;
+  ZONES.forEach(z=>{const d=ZGEO_DEF[z.id];if(!d||!d.geom||!zoneMatch(z)||!b.contains(d.c))return;
+    const cov=zoneCover(z.id);if(cov<FOCUS_COVER)return;
+    /* prefer the zone actually under the map centre, else the biggest on screen */
+    const score=cov+(pointInZone(ctr,z.id)?1:0);
+    if(score>bestScore){bestScore=score;best=z.id;}});
+  return best;
+}
+function clearFocus(){FOCUS=null;SELECTED=null;SELECTED_P=null;setSelectedState(null);markerSel();hideTeaser(true);renderDrawer();fitAll(true);}
+function fitAll(anim){if(!MAP)return;const b=new maplibregl.LngLatBounds();
+  Object.values(ZGEO_DEF).forEach(d=>b.extend(d.c));
+  if(!Object.keys(ZGEO_DEF).length)b.extend([45,24]).extend([46,25]);
+  withProg(()=>MAP.fitBounds(b,{padding:{top:60,bottom:60,left:60,right:60},duration:anim?600:0}));}
+/* only touch the two features that change — looping 900 would stall the map */
+let PREV_SEL=null;
+function setSelectedState(id){
+  if(!MAP||!MAP.getSource||!MAP.getSource('zones')||!MAP.isStyleLoaded())return;
+  if(PREV_SEL!==null){try{MAP.setFeatureState({source:'zones',id:PREV_SEL},{selected:false});}catch(e){}}
+  const i=id?FC_INDEX[id]:undefined;
+  if(i!==undefined){try{MAP.setFeatureState({source:'zones',id:i},{selected:true});}catch(e){}}
+  PREV_SEL=i===undefined?null:i;}
+let HOVER_T=null;
+function hoverZone(id,on){
+  if(!MAP_READY)return;
+  if(MAP.getSource('zones')){const f=fcById(id);if(f)try{MAP.setFeatureState({source:'zones',id:f.id},{hover:!!on});}catch(e){}}
+  const m=MARKERS[id];if(m)m.getElement().classList.toggle('hov',!!on);
+  clearTimeout(HOVER_T);
+  if(on){const d=ZGEO_DEF[id];if(!d)return;
+    HOVER_T=setTimeout(()=>{withProg(()=>{d.geom?MAP.fitBounds(zoneBounds(id),{padding:{top:70,bottom:70,left:70,right:70},maxZoom:11,duration:700}):MAP.flyTo({center:d.c,zoom:10,duration:700});});},220);}
+}
+function hoverProj(id,on){
+  if(!MAP_READY)return;
+  const m=PMARKERS[id];if(m)m.getElement().classList.toggle('hov',!!on);
+  clearTimeout(HOVER_T);
+  if(on){const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+    HOVER_T=setTimeout(()=>{withProg(()=>MAP.flyTo({center:p.c,zoom:10,duration:700}));},220);}
+}
+function markerSel(){
+  ZONES.forEach(z=>{const m=MARKERS[z.id];if(m)m.getElement().classList.toggle('sel',SELECTED===z.id);});
+  PROJECTS.forEach(p=>{const m=PMARKERS[p.id];if(m)m.getElement().classList.toggle('sel',SELECTED_P===p.id);});
+  $$('.zc').forEach(c=>c.classList.toggle('sel',c.id==='zc-'+SELECTED));
+}
+function mapZoom(d){if(!MAP)return;USER_MOVE=true;d>0?MAP.zoomIn():MAP.zoomOut();}
+function toggleBase(){
+  if(!MAP)return;BASE=BASE==='dark'?'light':'dark';
+  MAP.setStyle(STYLES[BASE],{diff:false});
+  const onReady=()=>{if(!MAP.isStyleLoaded()){setTimeout(onReady,120);return;}setupLayers();mapSync();setSelectedState(SELECTED);};
+  MAP.once('styledata',onReady);
+}
+function collapseToggle(){const s=$('#split');s.classList.toggle('mapfull');const on=s.classList.contains('mapfull');$('#collapse-btn').title=on?'Back to split view':'Expand map';setTimeout(()=>{if(MAP)MAP.resize();},60);}
+function mapReset(){SELECTED=null;SELECTED_P=null;FOCUS=null;setSelectedState(null);markerSel();hideTeaser(true);STATE.area=null;renderDrawer();mapSync();fitAll(true);}
+/* ---- hover/click teaser popup, anchored at the pin ---- */
+let TEASER=null,TEASER_T=null,TEASER_PINNED=false;
+function ensureTeaser(){
+  if(TEASER)return;
+  TEASER=new maplibregl.Popup({closeButton:false,closeOnClick:false,anchor:'bottom',offset:22,maxWidth:'320px',className:'teaser-pop'});
+}
+function keepTeaser(){clearTimeout(TEASER_T);}
+function scheduleHideTeaser(){if(TEASER_PINNED)return;clearTimeout(TEASER_T);TEASER_T=setTimeout(()=>hideTeaser(),200);}
+function hideTeaser(force){if(force)TEASER_PINNED=false;if(TEASER_PINNED)return;if(TEASER)TEASER.remove();}
+function wireTeaserHover(){const el=TEASER&&TEASER.getElement();if(el){el.onmouseenter=keepTeaser;el.onmouseleave=scheduleHideTeaser;}}
+function locIcon(){return '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10z"/><circle cx="12" cy="10.6" r="2.4"/></svg>';}
+function gridIcon(){return '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17M15 3.5v17"/></svg>';}
+function showZoneTeaser(z,pinned){
+  if(!MAP)return;ensureTeaser();keepTeaser();
+  const pc=zProjects(z).length,r=zROI(z);
+  const price=z.priceFrom!=null
+    ?`${fmtK(z.priceFrom)}${r!=null?`<span class="roi">ROI <b>~${r}%</b></span>`:''}`
+    :`<span class="soon">${z.opens||'Coming soon'}</span>`;
+  TEASER.setLngLat(ZGEO_DEF[z.id].c).setHTML(
+    `<div class="tz" onclick="openZone('${z.id}')">
+      <div class="tz-img" style="background-image:url('${z.img}')"></div>
+      <div class="tz-body">
+        <div class="tz-price">${price}</div>
+        <div class="tz-name">${z.name}</div>
+        <div class="tz-row">${gridIcon()}${z.area}</div>
+        <div class="tz-row">${locIcon()}${z.city} · ${catName(z.cat)}${pc?` · ${pc} project${pc>1?'s':''}`:''}</div>
+        <button class="tz-cta" onclick="event.stopPropagation();openZone('${z.id}')">View full detail</button>
+      </div></div>`).addTo(MAP);
+  TEASER_PINNED=!!pinned;wireTeaserHover();
+}
+function showProjTeaser(p){
+  if(!MAP)return;ensureTeaser();keepTeaser();
+  TEASER.setLngLat(p.c).setHTML(
+    `<div class="tz" onclick="${p.zoneId?`openZone('${p.zoneId}')`:`openModal('query','')`}">
+      <div class="tz-img" style="background-image:url('${p.img}')"></div>
+      <div class="tz-body">
+        <div class="tz-price">${fmtK(p.price)}<span class="roi">ROI <b>~${p.roi}%</b></span></div>
+        <div class="tz-name">${p.name}</div>
+        <div class="tz-row">${locIcon()}${p.loc} · ${p.units} units</div>
+        <div class="tz-row"><span class="badge ${p.offplan?'plan':'ready'}" style="position:static">${p.offplan?'Off-Plan':'Ready'}</span></div>
+        <button class="tz-cta" onclick="event.stopPropagation();${p.zoneId?`openZone('${p.zoneId}')`:`openModal('query','')`}">${p.zoneId?'View full detail':'Enquire Now'}</button>
+      </div></div>`).addTo(MAP);
+  TEASER_PINNED=false;wireTeaserHover();
+}
+function zoneTap(id){
+  const z=zoneById(id);if(!z)return;
+  SELECTED=id;SELECTED_P=null;FOCUS=id;setSelectedState(id);markerSel();renderDrawer();
+  const d=ZGEO_DEF[id];
+  if(MAP&&d)withProg(()=>{d.geom?MAP.fitBounds(zoneBounds(id),{padding:{top:80,bottom:80,left:80,right:80},maxZoom:14.5,duration:650}):MAP.flyTo({center:d.c,zoom:12,duration:650});});
+  MAP.once('moveend',()=>showZoneTeaser(z,true));
+}
+function projTap(id){
+  const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+  SELECTED_P=id;SELECTED=null;setSelectedState(null);markerSel();
+  showProjTeaser(p);TEASER_PINNED=true;wireTeaserHover();
+}
+function viewOnMap(id){go('explore');SELECTED=null;const run=()=>zoneTap(id);MAP_READY?setTimeout(run,150):PENDING=run;}
+
+/* ---------- RENDER SCREENS ---------- */
+function renderHome(){$('#home-rail').innerHTML=PROJECTS.filter(p=>p.price!=null).slice(0,6).map(projCardHTML).join('');}
+function renderProjects(){$('#proj-count').textContent=`Showing ${PROJECTS.length} projects across Saudi Arabia`;$('#proj-grid').innerHTML=PROJECTS.map(projCardHTML).join('');}
 function renderServices(){$('#svc-grid').innerHTML=SERVICES.map(s=>`<div class="svc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="${s.icon}"/></svg></div><div>${s.premium?'<div class="prem">Premium</div>':''}<div class="nm">${s.n}</div></div></div><div class="d">${s.d}</div><div class="lnk" onclick="openModal('query')">${s.premium?'View Packages':'Learn more'} <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>`).join('');}
-function renderInvest(){const p=ZONES[0].projects[0];$('#inv-list').innerHTML=projCardHTML(p,'kaec');}
+function renderInvest(){$('#inv-list').innerHTML=projCardHTML(PROJECTS[0]);}
 function renderMore(){
   const items=[['Profile Settings','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],['Language · English','M3 5h12M9 3v2m1.5 0c0 5-3 8-7 10M5 9c0 3 3 5 7 6M15 21l4-9 4 9M17.5 17h5'],['Currency · USD','M12 2v20M17 6.5A4 4 0 0 0 13 4H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-3a4 4 0 0 1-4-2.5'],['Area · Riyadh','M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10z'],['Go to bayut.sa','M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'],['Logout','M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9']];
   $('#more-menu').innerHTML=items.map(([l,d])=>`<a onclick="toast('${l.split(' · ')[0]}')"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${l}<svg class="ch" viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke-width:2;stroke-linecap:round"><path d="m9 6 6 6-6 6"/></svg></a>`).join('');
 }
+
+/* ---------- ZONE DETAIL ---------- */
+let DMAP=null,GAL={idx:0,imgs:[]};
+function galShift(d){GAL.idx=(GAL.idx+d+GAL.imgs.length)%GAL.imgs.length;$('#gal-img').style.backgroundImage=`url('${GAL.imgs[GAL.idx]}')`;$('#gal-count').textContent=`${GAL.idx+1} / ${GAL.imgs.length}`;}
+function perfHTML(z){
+  if(z.yieldPct==null&&z.gainPct==null)return `<div class="perf-empty">Not enough nearby listings yet to estimate performance.</div>`;
+  const tile=(k,v,sub)=>`<div class="perf"><div class="pk">${k} <span class="est-tag">Estimate</span></div><div class="pv ${v!=null?'grn':''}">${v!=null?v+'%':'—'}</div><div class="ps">${v!=null?sub:'Not enough nearby listings yet'}</div></div>`;
+  return `<div class="perf-grid">${tile('Est. rental yield',z.yieldPct,'Annual, based on nearby listings')}${tile('Est. capital gain (12mo)',z.gainPct,'12-month price movement nearby')}</div>`;
+}
+function prowHTML(p){
+  return `<article class="prow" onclick="openModal('query','${p.zoneId||''}')">
+    <div class="prow-img" style="background-image:url('${p.img}')"></div>
+    <div class="prow-body"><div class="nm">${p.name}</div><div class="ty">${p.type}${p.developer?' · '+p.developer:''}</div><div class="loc">${pinI}${p.loc}</div></div>
+    <div class="prow-side"><span class="badge ${p.offplan?'plan':'ready'}">${p.offplan?'Off-Plan':'Ready'}</span><div class="price">${fmtK(p.price)}</div><div class="roi">ROI: <b>~${p.roi}%</b></div><div class="units">${p.units} units</div></div>
+  </article>`;
+}
 function renderDetail(z){
+  const tagged=zProjects(z);
+  GAL={idx:0,imgs:[...new Set([z.img,IMG.cityLights,IMG.glass,IMG.desert])]};
   const tl=z.timeline,first=tl[0],last=tl[tl.length-1];
   const done=tl.filter(s=>s[2]==='done').length;const prog=Math.max(14,Math.min(86,Math.round(done/tl.length*100)));
-  const fromVal=z.status==='ready'?fmtK(z.priceFrom):'—';
+  const others=ZONES.filter(o=>o.id!==z.id).slice(0,6);
+  const projSec=tagged.length
+    ? tagged.map(prowHTML).join('')
+    : `<div class="empty-state"><div class="es-ic"><svg viewBox="0 0 24 24"><path d="M4 21V6.5l7-3.5 7 3.5V21M3 21h16M8.5 21v-4h5v4M8 9.5h.01M12 9.5h.01M8 13h.01M12 13h.01"/></svg></div><div class="es-t">No projects listed yet — this zone is still in vision stage.</div></div>
+       <h3 class="dsub">Explore other zones</h3><div class="zrail">${others.map(zoneCardHTML).join('')}</div>`;
   $('#detail-body').innerHTML=`
   <div class="dwrap">
     <div class="dh">
-      <div class="dh-img" style="background-image:url('${z.img}')"></div>
-      <div class="dh-top"><button class="circ-btn" onclick="go('explore')"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><span class="dh-count">1 / ${ZONES.length}</span></div>
-      <div class="dh-info">${statusPill(z)}<h1>${z.name}</h1><div class="dh-region">${z.region}</div><div class="dh-sep"></div>
-        <button class="dh-map" onclick="go('explore');setMode('map');setTimeout(()=>blobTap('${z.id}'),450)"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg><span>View on map</span></button>
+      <div class="dh-img" id="gal-img" style="background-image:url('${GAL.imgs[0]}')"></div>
+      <div class="dh-top">
+        <button class="circ-btn" onclick="go('explore')"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <div class="gal-nav">
+          <button class="circ-btn" onclick="galShift(-1)"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span class="dh-count" id="gal-count">1 / ${GAL.imgs.length}</span>
+          <button class="circ-btn" onclick="galShift(1)"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="dh-info">${statusPill(z)}<h1>${z.name}</h1><div class="dh-region">${z.city} · ${catName(z.cat)}</div><div class="dh-sep"></div>
+        <button class="dh-map" onclick="viewOnMap('${z.id}')"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg><span>View on map</span></button>
       </div>
     </div>
     <div class="dstats2">
       <div class="dstat"><div class="v">${z.area}</div><div class="k">Total area</div></div>
-      <div class="dstat"><div class="v">${z.projects.length}</div><div class="k">Projects</div></div>
+      <div class="dstat"><div class="v">${tagged.length}</div><div class="k">Projects</div></div>
       <div class="dstat"><div class="v">${z.est}</div><div class="k">Est.</div></div>
-      <div class="dstat"><div class="v ${z.status==='ready'?'grn':''}">${fromVal}</div><div class="k">From</div></div>
+      <div class="dstat"><div class="v ${z.priceFrom!=null?'grn':''}">${z.priceFrom!=null?fmtK(z.priceFrom):'—'}</div><div class="k">From</div></div>
     </div>
     <div class="dsec"><h2>About</h2><p class="about-p">${z.about}</p></div>
+    <div class="dsec"><h2>Estimated performance</h2>${perfHTML(z)}</div>
+    <div class="dsec"><h2>Location</h2><div class="loc-list">
+      <div class="loc-row"><div class="li">${pinI}</div><div><div class="lk">Region</div><div class="lv">${z.city} · Saudi Arabia</div></div></div>
+      <div class="loc-row"><div class="li"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div><div><div class="lk">Nearest international airport</div><div class="lv">${z.airport} · ${z.airportDist}</div></div></div>
+      <div class="loc-row"><div class="li"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.3-6.5-10a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10-6.5 10z"/><circle cx="12" cy="10.6" r="2.4"/></svg></div><div><div class="lk">Nearby landmarks</div><div class="chips-tags">${z.landmarks.map(l=>`<span class="tag">${l}</span>`).join('')}</div></div></div>
+    </div></div>
+    <div class="dsec"><h2>Map</h2><div class="dmap-wrap" onclick="viewOnMap('${z.id}')"><div id="dmap"></div><span class="dmap-hint">Open full map</span></div></div>
     <div class="dsec"><h2>Timeline</h2><div class="tlh"><div class="tlh-track"><div class="tlh-fill" style="width:${prog}%"></div><span class="tlh-node" style="left:${prog}%"></span><span class="tlh-dot s0"></span><span class="tlh-dot s1"></span></div><div class="tlh-labels"><div class="tlh-l"><div class="t">${first[0]}</div><div class="d">${first[1]}</div></div><div class="tlh-l end"><div class="t">${last[0]}</div><div class="d">${last[1]}</div></div></div></div></div>
-    <div class="dsec"><h2>Projects</h2><div class="empty-state"><div class="es-ic"><svg viewBox="0 0 24 24"><path d="M4 21V6.5l7-3.5 7 3.5V21M3 21h16M8.5 21v-4h5v4M8 9.5h.01M12 9.5h.01M8 13h.01M12 13h.01"/></svg></div><div class="es-t">No projects listed yet — this zone is still in vision stage.</div></div></div>
+    <div class="dsec"><h2>Projects in ${z.shortName}</h2>${projSec}</div>
     <div class="detail-cta"><button class="cta" onclick="openModal('query','${z.id}')">Enquire Now</button></div>
   </div>`;
+  initDetailMap(z);
 }
-
-/* ---------- MAP (MapLibre) — same module as mobile ---------- */
-let MAP=null, MAP_READY=false, MARKERS={};
-const Z_COLOR=['match',['get','status'],'ready','#35C17B','soon','#E8A33D','#888888'];
-function ensureMap(){
-  if(MAP||typeof maplibregl==='undefined')return;
-  MAP=new maplibregl.Map({container:'mbmap',style:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',center:[43.6,23.8],zoom:4.4,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
-  MAP.touchZoomRotate.disableRotation();
-  MAP.on('load',()=>{
-    MAP.addSource('zones',{type:'geojson',data:ZONE_FC});
-    MAP.addLayer({id:'zones-glow',type:'line',source:'zones',layout:{'line-join':'round'},paint:{'line-color':Z_COLOR,'line-width':11,'line-blur':9,'line-opacity':['case',['boolean',['feature-state','selected'],false],0.6,0]}});
-    MAP.addLayer({id:'zones-fill',type:'fill',source:'zones',paint:{'fill-color':Z_COLOR,'fill-opacity':['case',['boolean',['feature-state','selected'],false],0.34,0.16]}});
-    MAP.addLayer({id:'zones-line',type:'line',source:'zones',layout:{'line-join':'round'},paint:{'line-color':Z_COLOR,'line-width':['case',['boolean',['feature-state','selected'],false],2.8,1.6]}});
-    MAP.on('click','zones-fill',e=>{if(e.features&&e.features[0])blobTap(e.features[0].properties.id);});
-    MAP.on('mouseenter','zones-fill',()=>{MAP.getCanvas().style.cursor='pointer';});
-    MAP.on('mouseleave','zones-fill',()=>{MAP.getCanvas().style.cursor='';});
-    MAP_READY=true;buildMarkers();applyZoneFilter();fitAll(false);
+function initDetailMap(z){
+  if(DMAP){try{DMAP.remove();}catch(e){}DMAP=null;}
+  if(typeof maplibregl==='undefined'||!document.getElementById('dmap'))return;
+  const d=ZGEO_DEF[z.id];if(!d)return;
+  const a=z.areaKm2||0;const zoom=!d.geom?11:a>=5000?6.6:a>=500?8.2:a>=50?9.6:a>=5?10.8:12;
+  DMAP=new maplibregl.Map({container:'dmap',style:STYLES[BASE],center:d.c,zoom,interactive:false,attributionControl:false});
+  requestAnimationFrame(()=>{if(DMAP)DMAP.resize();});
+  DMAP.on('load',()=>{
+    if(d.geom){
+      const paint={'line-color':z.status==='ready'?'#35C17B':'#E8A33D','line-width':2};
+      if(z.status==='soon')paint['line-dasharray']=[2.4,1.8];
+      DMAP.addSource('dz',{type:'geojson',data:fcById(z.id)});
+      DMAP.addLayer({id:'dz-fill',type:'fill',source:'dz',paint:{'fill-color':z.status==='ready'?'#35C17B':'#E8A33D','fill-opacity':z.status==='ready'?0.18:0.12}});
+      DMAP.addLayer({id:'dz-line',type:'line',source:'dz',layout:{'line-join':'round'},paint});
+    }
+    const el=document.createElement('div');el.className='zmarker';el.style.pointerEvents='none';el.innerHTML=zMarkerHTML(z);
+    new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(d.c).addTo(DMAP);
   });
 }
-function buildMarkers(){Object.values(MARKERS).forEach(m=>m.remove());MARKERS={};if(!MAP)return;
-  ZONES.forEach(z=>{const d=ZGEO_DEF[z.id];if(!d)return;const el=document.createElement('div');el.className='zmarker '+z.status;el.innerHTML=`<span class="b-lbl">${statusSvg(z,'bi')}${zShort(z)}</span>`;el.addEventListener('click',ev=>{ev.stopPropagation();blobTap(z.id);});MARKERS[z.id]=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(d.c).addTo(MAP);});
-  applyZoneFilter();if(SELECTED)setSelectedState(SELECTED);}
-function fcById(id){return ZONE_FC.features.find(f=>f.properties.id===id);}
-function zoneBounds(id){const b=new maplibregl.LngLatBounds();fcById(id).geometry.coordinates[0].forEach(c=>b.extend(c));return b;}
-function fitAll(anim){if(!MAP)return;const b=new maplibregl.LngLatBounds();ZONE_FC.features.forEach(f=>f.geometry.coordinates[0].forEach(c=>b.extend(c)));MAP.fitBounds(b,{padding:{top:60,bottom:60,left:60,right:60},duration:anim?600:0});}
-function applyZoneFilter(){if(!MAP||!MAP.getLayer||!MAP.getLayer('zones-fill'))return;const ids=ZONES.filter(matchFilter).map(z=>z.id);const f=['in',['get','id'],['literal',ids]];['zones-fill','zones-line','zones-glow'].forEach(l=>{if(MAP.getLayer(l))MAP.setFilter(l,f);});ZONES.forEach(z=>{const mk=MARKERS[z.id];if(mk)mk.getElement().style.display=matchFilter(z)?'':'none';});}
-function setSelectedState(id){if(!MAP||!MAP.getSource||!MAP.getSource('zones'))return;ZONE_FC.features.forEach(f=>{try{MAP.setFeatureState({source:'zones',id:f.id},{selected:f.properties.id===id});}catch(e){}});ZONES.forEach(z=>{const mk=MARKERS[z.id];if(mk)mk.getElement().classList.toggle('sel',z.id===id);});}
-function mapZoom(d){if(MAP)d>0?MAP.zoomIn():MAP.zoomOut();}
-function mapReset(){SELECTED=null;setSelectedState(null);$('#map-card').classList.remove('show');fitAll(true);}
-function blobTap(id){const z=zoneById(id);if(!z)return;SELECTED=id;setSelectedState(id);if(MAP)MAP.fitBounds(zoneBounds(id),{padding:{top:60,bottom:60,left:60,right:60},maxZoom:9.5,duration:650});
-  $('#map-card').innerHTML=`<div class="mc-thumb" style="background-image:url('${z.img}')"></div><div class="mc-body" onclick="openZone('${z.id}')"><div class="mc-top">${statusPill(z)}<button class="mc-close" onclick="event.stopPropagation();mapCardClose()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="mc-name">${zShort(z)}</div><div class="mc-meta">${zRegion(z)} · ${z.projects.length} projects</div><div class="mc-foot"><div class="mc-price">${z.status==='ready'?fmtK(z.priceFrom):`<span class="soon">${z.launchShort}</span>`}</div><button class="mc-view" onclick="event.stopPropagation();openZone('${z.id}')">View zone</button></div></div>`;
-  $('#map-card').classList.add('show');}
-function mapCardClose(){$('#map-card').classList.remove('show');SELECTED=null;setSelectedState(null);}
-function setMode(m){MODE=m;const isMap=m==='map';$('#map-wrap').classList.toggle('show',isMap);$('#zgrid').style.display=isMap?'none':'';updateTogglePill();if(isMap){ensureMap();requestAnimationFrame(()=>{if(MAP)MAP.resize();});}}
-function toggleView(){setMode(MODE==='list'?'map':'list');}
-function updateTogglePill(){const listIco='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';const mapIco='<svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg>';const el=$('#view-toggle');if(el)el.innerHTML=MODE==='list'?`Map ${mapIco}`:`List ${listIco}`;}
 
 /* ---------- MODALS ---------- */
-function openModal(which,zoneId){$('#veil').classList.add('show');$('#modal-'+which).classList.add('show');if(which==='query'){$('#q-zone').innerHTML='<option value="">All zones</option>'+ZONES.map(z=>`<option value="${z.id}" ${zoneId===z.id?'selected':''}>${z.name}</option>`).join('');}if(which==='roi')calcROI();}
+function openModal(which,zoneId){
+  $('#veil').classList.add('show');$('#modal-'+which).classList.add('show');
+  if(which==='query'){
+    $('#q-form').style.display='';$('#q-done').style.display='none';
+    $('#q-zone').innerHTML='<option value="">All zones</option>'+ZONES.map(z=>`<option value="${z.id}" ${zoneId===z.id?'selected':''}>${z.name}</option>`).join('');
+  }
+  if(which==='roi')calcROI();
+}
 function closeModals(){$('#veil').classList.remove('show');$$('.modal').forEach(m=>m.classList.remove('show'));}
-function submitQuery(){closeModals();$('#q-msg').value='';toast('Query sent — an advisor will reply within 24h');}
+function submitQuery(){$('#q-msg').value='';$('#q-form').style.display='none';$('#q-done').style.display='block';}
 function calcROI(){const p=+$('#roi-price').value,r=+$('#roi-rent').value,y=+$('#roi-years').value;$('#roi-price-v').textContent=fmtFull(p);$('#roi-rent-v').textContent=fmtFull(r);$('#roi-years-v').textContent=y;$('#roi-yield').textContent=((r*12/p)*100).toFixed(1)+'%';$('#roi-annual').textContent=fmtK(r*12).replace('$ ','');$('#roi-future').textContent=fmtK(p*Math.pow(1.06,y)).replace('$ ','');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals();});
+/* ---------- ZONE GEO + BOOT (real REGA data) ---------- */
+let ZGEO_DEF={}, ZONE_FC={type:'FeatureCollection',features:[]}, FC_INDEX={};
 
-/* ---------- ZONE GEO (MapLibre GeoJSON) ---------- */
-function _rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function genRing(lng,lat,rDeg,seed,n){const rnd=_rng(seed),kx=1/Math.cos(lat*Math.PI/180);const harm=[2,3,5].map(k=>[k,rnd()*6.283,0.10+rnd()*0.16]);const ring=[];for(let i=0;i<n;i++){const a=i/n*6.283;let r=rDeg;harm.forEach(([k,ph,am])=>{r*=1+am*Math.sin(k*a+ph);});ring.push([+(lng+r*kx*Math.cos(a)).toFixed(4),+(lat+r*Math.sin(a)).toFixed(4)]);}ring.push(ring[0].slice());return ring;}
-const ZGEO_DEF={kaec:{c:[39.08,22.42],r:0.30},silz:{c:[46.72,24.96],r:0.20},jazan:{c:[42.56,16.90],r:0.24},rak:{c:[49.20,27.52],r:0.22},neom:{c:[35.28,27.92],r:0.40},redsea:{c:[36.98,25.40],r:0.34},diriyah:{c:[46.58,24.73],r:0.15}};
-const ZONE_FC={type:'FeatureCollection',features:ZONES.map((z,i)=>{const d=ZGEO_DEF[z.id]||{c:[45,24],r:0.2};return {type:'Feature',id:i,properties:{id:z.id,status:z.status},geometry:{type:'Polygon',coordinates:[genRing(d.c[0],d.c[1],d.r,((i+1)*2654435761)>>>0,26)]}};})};
+/* tidy the REGA region label into the short form the cards use */
+const REGION_LABEL=r=>(r||'').replace(/\s*Region$/,'').replace('Al Madinah Al Munawwarah','Madinah')
+  .replace('Makkah Al Mukarramah','Makkah').replace('Eastern','Eastern Province').trim()||'Saudi Arabia';
+const AIRPORTS=[[/riyadh/i,'King Khalid International (RUH)'],[/makkah|jeddah/i,'King Abdulaziz International (JED)'],
+  [/madinah/i,'Prince Mohammad bin Abdulaziz (MED)'],[/eastern/i,'King Fahd International (DMM)'],
+  [/tabuk/i,'Red Sea International (RSI)'],[/jazan/i,'King Abdullah bin Abdulaziz (GIZ)'],
+  [/asir/i,'Abha International (AHB)'],[/qassim/i,'Prince Naif bin Abdulaziz (ELQ)'],[/hail/i,'Hail Regional (HAS)']];
+const CAT_BLURB={
+  giga:'a flagship national giga-project being delivered under Vision 2030',
+  economic:'a designated special economic zone with dedicated investment incentives',
+  holy:'a designated ownership zone within the Holy Cities',
+  geo:'a city-level designated zone where non-Saudis may hold property'};
 
-/* ---------- INIT ---------- */
-buildNav();renderHome();renderChips();renderZones();renderProjects();renderServices();renderInvest();renderMore();calcROI();updateTogglePill();
+function shorten(n){n=(n||'').trim();
+  if(n.length<=22)return n;
+  const cut=n.replace(/^(The|Al)\s+/i,'');
+  return cut.length<=22?cut:cut.slice(0,21).trim()+'…';}
+
+function hydrate(z){
+  const city=REGION_LABEL(z.region);
+  const ap=(AIRPORTS.find(([re])=>re.test(z.region))||[])[1]||'King Khalid International (RUH)';
+  const area=z.areaKm2==null?'—':z.areaKm2>=100?Math.round(z.areaKm2).toLocaleString('en-US')+' km²'
+    :z.areaKm2>=1?z.areaKm2.toFixed(1)+' km²':(z.areaKm2*1000).toFixed(0)+' ha';
+  const est=z.cat==='giga'?2030:z.cat==='economic'?2023:z.cat==='holy'?2024:2025;
+  const o=Object.assign({},z,{
+    shortName:shorten(z.name), city, area, est,
+    img:IMG[z.img]||IMG.cityLights,
+    opens:z.status==='soon'?`Opens Q${1+(z.name.length%4)}, ${est}`:null,
+    pinned:z.cat==='giga'||z.cat==='economic',
+    about:`<b>${z.name}</b> is ${CAT_BLURB[z.cat]}, located in ${city}.`+
+      (z.roiRegion?` Performance figures shown are the current 12-month averages for <b>${z.roiRegion}</b>.`
+                  :' Performance estimates will appear here once enough nearby listings are available.'),
+    airport:ap, airportDist:'—',
+    landmarks:[city,z.code?('REGA zone '+z.code):null,z.nameAr||null].filter(Boolean),
+    timeline:z.status==='soon'
+      ?[['Zone designated','2026','done'],['Investor registrations',`Q${1+(z.name.length%4)} ${est}`,'current'],['Full build-out',String(est+5),'next']]
+      :[['Zone designated','2026','done'],['Status: Operational','Today','current']]
+  });
+  return o;
+}
+
+async function boot(){
+  buildNav();renderServices();renderMore();calcROI();
+  let raw=[],geo={type:'FeatureCollection',features:[]};
+  try{
+    const [a,b]=await Promise.all([
+      fetch('assets/zones.json').then(r=>r.json()),
+      fetch('assets/zones.geo.json').then(r=>r.json())]);
+    raw=a;geo=b;
+  }catch(e){toast('Could not load zone data');console.error(e);}
+
+  ZONES=raw.map(hydrate);
+  ZONE_FC=geo;
+  geo.features.forEach(f=>{FC_INDEX[f.properties.id]=f.id;});
+  ZONES.forEach(z=>{ZGEO_DEF[z.id]={c:[z.lng,z.lat],geom:FC_INDEX[z.id]!==undefined};});
+
+  /* attach the mock projects to whichever real zone they sit inside/nearest to */
+  PROJECTS.forEach(p=>{
+    let best=null,bd=Infinity;
+    ZONES.forEach(z=>{const d=(z.lng-p.c[0])**2+(z.lat-p.c[1])**2;if(d<bd){bd=d;best=z;}});
+    if(best&&bd<1.5){p.zoneId=best.id;p.city=best.city;}
+  });
+
+  renderHome();renderCats();renderTopbar();renderSortChips();renderStage();renderMapView();
+  renderDrawer();renderProjects();renderInvest();
+}
+boot();
 </script>
 </body>
 </html>
